@@ -1,0 +1,4173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#F8F7FC',
+              100: '#EFECEB',
+              200: '#E2DDF8',
+              300: '#C4B5FD',
+              500: '#7C6DF8',
+              600: '#6D5DF6',
+              700: '#5847E0',
+              800: '#4636BC'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F7FC;
+      color: #0f172a;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    @media print {
+      header,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      main {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-800">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- =========================================================
+       HEADER, KPI CARDS & PRIMARY WORKSPACE TABS
+       ========================================================= -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-brand-200/80 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-xs">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Freelance Manager</h1>
+            <p class="text-xs text-slate-500">Multi-contract talent, renewals, fees &amp; sheets sync</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="openSettingsModal()"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition inline-flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openFreelancerModal()"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition inline-flex items-center gap-1.5 shadow-xs"
+          >
+            <span>+ Add Freelancer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/70 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Freelancers</p>
+          <p id="kpiTotalFreelancers" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">0</p>
+          <p id="kpiFreelancerSub" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">0 active • 0 nonaktif</p>
+        </div>
+
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/70 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Active Contracts</p>
+          <p id="kpiActiveContracts" class="text-xl sm:text-2xl font-bold text-brand-700 mt-1 tabular-nums">0</p>
+          <p id="kpiTotalContractsSub" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">0 total contracts</p>
+        </div>
+
+        <button
+          type="button"
+          onclick="switchTab('reminders', 'ENDING_SOON')"
+          class="text-left rounded-2xl border border-amber-200 bg-amber-50/70 hover:bg-amber-50 px-4 py-3 transition"
+        >
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Ending Soon</p>
+          <p id="kpiEndingSoon" class="text-xl sm:text-2xl font-bold text-amber-700 mt-1 tabular-nums">0</p>
+          <p id="kpiEndingSoonSub" class="text-[11px] text-amber-800/80 mt-0.5 tabular-nums">Incl. Will Renew &amp; ≤14d</p>
+        </button>
+
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/70 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Monthly/Active Fee (IDR)</p>
+          <p id="kpiActiveFeeIDR" class="text-lg sm:text-xl font-bold text-emerald-700 mt-1 tabular-nums">Rp 0</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Running &amp; Ending Soon contracts</p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <nav class="flex flex-wrap items-center gap-1.5 bg-brand-50 p-1 rounded-xl border border-brand-200/80" aria-label="Primary workspace tabs">
+          <button
+            id="tabBtnDatabase"
+            type="button"
+            onclick="switchTab('database')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-brand-800 shadow-2xs border border-brand-200/70 transition inline-flex items-center gap-1.5"
+          >
+            <span>Freelancer Database</span>
+            <span id="tabBadgeDatabase" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-brand-100 text-brand-800 tabular-nums">0</span>
+          </button>
+
+          <button
+            id="tabBtnReminders"
+            type="button"
+            onclick="switchTab('reminders')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition inline-flex items-center gap-1.5"
+          >
+            <span>Ending &amp; Renewal</span>
+            <span id="tabBadgeReminders" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 tabular-nums">0</span>
+          </button>
+
+          <button
+            id="tabBtnRates"
+            type="button"
+            onclick="switchTab('rates')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition inline-flex items-center gap-1.5"
+          >
+            <span>Fee &amp; Client Rate Sheets</span>
+          </button>
+        </nav>
+
+        <span id="headerSyncHint" class="text-xs text-slate-500 tabular-nums"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: FREELANCER DATABASE
+       ========================================================= -->
+  <main id="viewDatabase" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
+    <section class="bg-white rounded-2xl border border-brand-200/80 shadow-xs overflow-hidden">
+      <div class="p-4 border-b border-brand-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex-1 max-w-lg">
+          <input
+            type="text"
+            id="dbSearchInput"
+            oninput="renderDatabase()"
+            placeholder="Search name, ID, specialty, WhatsApp, project, company..."
+            class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="dbSpecialtyFilter" class="text-xs font-semibold text-slate-600">Spesialis:</label>
+          <select
+            id="dbSpecialtyFilter"
+            onchange="renderDatabase()"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="ALL">All Spesialis</option>
+          </select>
+
+          <label for="dbStatusFilter" class="text-xs font-semibold text-slate-600">Status:</label>
+          <select
+            id="dbStatusFilter"
+            onchange="renderDatabase()"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="ALL">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+
+          <button
+            type="button"
+            onclick="resetDatabaseFilters()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-brand-100 bg-brand-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <th class="py-3 px-4">Nama Freelance</th>
+              <th class="py-3 px-4">Spesialis</th>
+              <th class="py-3 px-4">Kontak WA</th>
+              <th class="py-3 px-4">Jumlah Kontrak</th>
+              <th class="py-3 px-4 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="databaseTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+
+      <div id="databaseEmptyState" class="hidden py-12 px-4 text-center">
+        <h3 class="text-sm font-semibold text-slate-900">No freelancers match your filters</h3>
+        <p class="text-xs text-slate-500 mt-1">Adjust search/filters or click <strong>+ Add Freelancer</strong>.</p>
+      </div>
+
+      <div class="px-4 py-3 bg-brand-50/50 border-t border-brand-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span id="databaseFooterCount" class="tabular-nums">Showing 0 freelancers</span>
+        <span>Click Nama Freelance to open full profile &amp; contracts</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: ENDING & RENEWAL
+       ========================================================= -->
+  <main id="viewReminders" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
+    <section class="bg-white rounded-2xl border border-brand-200/80 shadow-xs p-4 sm:p-5 print-card">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-brand-100">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Ending &amp; Renewal</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Lifecycle order: <strong>All Contract</strong>, <strong>Running Soon</strong>, <strong>Running</strong>, <strong>Ending Soon</strong> (incl. <strong>Will Renew</strong>), and <strong>Expired</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button
+            type="button"
+            onclick="copyReminderList()"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition"
+          >
+            Copy Reminder List
+          </button>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition"
+          >
+            Print
+          </button>
+        </div>
+      </div>
+
+      <!-- Ordered Tabs: All Contract, Running Soon, Running, Ending Soon, Expired -->
+      <div class="pt-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Contract lifecycle stages">
+          <button
+            id="scopeTabALL_CONTRACT"
+            type="button"
+            onclick="setReminderScope('ALL_CONTRACT')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white transition inline-flex items-center gap-1.5"
+          >
+            <span>All Contract</span>
+            <span id="scopeBadgeALL_CONTRACT" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-white/20 text-white tabular-nums">0</span>
+          </button>
+
+          <button
+            id="scopeTabRUNNING_SOON"
+            type="button"
+            onclick="setReminderScope('RUNNING_SOON')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition inline-flex items-center gap-1.5"
+          >
+            <span>Running Soon</span>
+            <span id="scopeBadgeRUNNING_SOON" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 tabular-nums">0</span>
+          </button>
+
+          <button
+            id="scopeTabRUNNING"
+            type="button"
+            onclick="setReminderScope('RUNNING')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition inline-flex items-center gap-1.5"
+          >
+            <span>Running</span>
+            <span id="scopeBadgeRUNNING" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900 tabular-nums">0</span>
+          </button>
+
+          <button
+            id="scopeTabENDING_SOON"
+            type="button"
+            onclick="setReminderScope('ENDING_SOON')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition inline-flex items-center gap-1.5"
+          >
+            <span>Ending Soon</span>
+            <span id="scopeBadgeENDING_SOON" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 tabular-nums">0</span>
+          </button>
+
+          <button
+            id="scopeTabEXPIRED"
+            type="button"
+            onclick="setReminderScope('EXPIRED')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition inline-flex items-center gap-1.5"
+          >
+            <span>Expired</span>
+            <span id="scopeBadgeEXPIRED" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-100 text-rose-900 tabular-nums">0</span>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            type="text"
+            id="reminderSearchInput"
+            oninput="renderReminders()"
+            placeholder="Search talent, project, contract no..."
+            class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 w-44 sm:w-52"
+          />
+
+          <select
+            id="reminderEntityFilter"
+            onchange="renderReminders()"
+            aria-label="Filter by Company"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="ALL">All Company</option>
+          </select>
+
+          <select
+            id="reminderPositionFilter"
+            onchange="renderReminders()"
+            aria-label="Filter by Posisi"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="ALL">All Posisi</option>
+          </select>
+
+          <select
+            id="reminderDecisionFilter"
+            onchange="renderReminders()"
+            aria-label="Filter by Renewal Decision"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="ALL">All Renewal Decision</option>
+            <option value="Pending">Pending</option>
+            <option value="Will Renew">Will Renew</option>
+            <option value="Renewed">Renewed</option>
+            <option value="Not Renewed">Not Renewed</option>
+          </select>
+
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium bg-brand-50 border border-brand-200 text-slate-700 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="reminderShowNonaktifToggle"
+              onchange="renderReminders()"
+              class="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+            />
+            <span>Show Nonaktif</span>
+          </label>
+
+          <button
+            type="button"
+            onclick="resetReminderFilters()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Clean Columns Per Row -->
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-brand-100 bg-brand-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <th class="py-3 px-3">Nama &amp; Kontak</th>
+              <th class="py-3 px-3">Project &amp; Posisi</th>
+              <th class="py-3 px-3">Company Entity</th>
+              <th class="py-3 px-3">Contract &amp; End Date</th>
+              <th class="py-3 px-3">Renewal Decision</th>
+              <th class="py-3 px-3">Rating (1-5)</th>
+              <th class="py-3 px-3 text-right no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="reminderTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+
+      <div id="reminderEmptyState" class="hidden py-10 text-center">
+        <p class="text-sm font-semibold text-slate-800">No contracts match these filters</p>
+        <p class="text-xs text-slate-500 mt-1">Adjust lifecycle tab, search, Company, Posisi, or Renewal Decision.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 3: FEE & CLIENT RATE SHEETS
+       ========================================================= -->
+  <main id="viewRates" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-brand-200/80 p-4 shadow-xs">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Monthly Retainers (IDR)</p>
+        <p id="rateMonthlyTotalIDR" class="text-xl sm:text-2xl font-bold text-emerald-700 mt-1 tabular-nums">Rp 0</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">Monthly cycle active contracts</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-brand-200/80 p-4 shadow-xs">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Project &amp; Retainer Fees (IDR)</p>
+        <p id="rateProjectTotalIDR" class="text-xl sm:text-2xl font-bold text-brand-700 mt-1 tabular-nums">Rp 0</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">Per Project &amp; Retainer contracts</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-brand-200/80 p-4 shadow-xs">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Combined Active Fee Total</p>
+        <p id="rateCombinedTotalIDR" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">Rp 0</p>
+        <p id="rateFilteredTalentCount" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">0 talent cards displayed</p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-brand-200/80 shadow-xs p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-brand-100">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Fee &amp; Client Rate Sheets</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Filter talent by <strong>Nama</strong> or <strong>Spesialis</strong>, inspect IDR rates &amp; pitch notes, copy rate/pitch cards, or export/backup CSV &amp; JSON.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="exportCSV()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition"
+          >
+            Export CSV
+          </button>
+
+          <button
+            type="button"
+            onclick="exportJSON()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition"
+          >
+            Backup JSON
+          </button>
+
+          <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition">
+            <span>Restore JSON</span>
+            <input type="file" id="importJsonInput" accept="application/json,.json" onchange="importJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="lg:col-span-2">
+          <input
+            type="text"
+            id="rateFilterNameInput"
+            oninput="renderRates()"
+            placeholder="Filter by Nama, brand, project, or pitch notes..."
+            class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </div>
+
+        <div>
+          <select
+            id="rateFilterSpecialty"
+            onchange="renderRates()"
+            aria-label="Filter rate cards by Spesialis"
+            class="w-full px-3 py-2 text-xs sm:text-sm font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="ALL">All Spesialis</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="w-full h-full inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-brand-50 border border-brand-200 text-slate-700 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="rateShowNonaktifToggle"
+              onchange="renderRates()"
+              class="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+            />
+            <span>Show Nonaktif</span>
+          </label>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            type="button"
+            onclick="resetRateFilters()"
+            class="w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <div id="rateCardsGrid" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div id="ratesEmptyState" class="hidden py-10 text-center">
+        <p class="text-sm font-semibold text-slate-800">No talent rate cards match these filters</p>
+        <p class="text-xs text-slate-500 mt-1">Try another Nama or Spesialis filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       DETAIL DRAWER
+       ========================================================= -->
+  <div id="detailDrawer" class="hidden fixed inset-0 z-40 bg-slate-900/45 flex justify-end">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl border-l border-brand-200 flex flex-col animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70 gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="drawerCode" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-brand-100 text-brand-800 border border-brand-200 shrink-0">FL-001</span>
+            <h3 id="drawerName" class="text-base sm:text-lg font-bold text-slate-900 truncate">Freelancer Name</h3>
+          </div>
+          <p id="drawerMeta" class="text-xs text-slate-500 mt-0.5 truncate"></p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="editFromDetailDrawer(activeDrawerFreelancerId)"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-brand-800 bg-brand-100 hover:bg-brand-200/80 border border-brand-200 transition"
+          >
+            Edit
+          </button>
+
+          <button
+            type="button"
+            onclick="closeDetailDrawer()"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+            aria-label="Close detail drawer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="detailDrawerBody" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADD / EDIT FREELANCER MODAL
+       ========================================================= -->
+  <div id="freelancerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-brand-200 shadow-xl w-full max-w-3xl my-8 overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70">
+        <div>
+          <h3 id="freelancerModalTitle" class="text-base sm:text-lg font-bold text-slate-900">+ Add Freelancer</h3>
+          <p id="freelancerModalSubtitle" class="text-xs text-slate-500">Select specialties and manage 1–5+ contracts per freelancer</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeFreelancerModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+          aria-label="Close freelancer modal"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="freelancerForm" onsubmit="handleFreelancerFormSubmit(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editingFreelancerId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="fFreelancerId" class="block text-xs font-semibold text-slate-700 mb-1">Freelancer ID</label>
+            <input
+              type="text"
+              id="fFreelancerId"
+              required
+              class="w-full px-3 py-2 text-sm font-mono font-semibold bg-brand-50/60 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div>
+            <label for="fFullName" class="block text-xs font-semibold text-slate-700 mb-1">Name *</label>
+            <input
+              type="text"
+              id="fFullName"
+              required
+              placeholder="e.g., Lanny Rahma Kusumawati"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div>
+            <label for="fWhatsApp" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp *</label>
+            <input
+              type="text"
+              id="fWhatsApp"
+              required
+              placeholder="+62 812-xxxx-xxxx"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div>
+            <label for="fEmail" class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+            <input
+              type="email"
+              id="fEmail"
+              placeholder="name@email.com"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="fPortfolioUrl" class="block text-xs font-semibold text-slate-700 mb-1">Portfolio Link</label>
+            <input
+              type="url"
+              id="fPortfolioUrl"
+              placeholder="https://behance.net/..."
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div id="editOnlyStatusSection" class="hidden">
+            <label for="fStatus" class="block text-xs font-semibold text-slate-700 mb-1">Status Freelance</label>
+            <select
+              id="fStatus"
+              onchange="toggleModalInactiveReason()"
+              class="w-full px-3 py-2 text-sm font-medium bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <option value="Active">Active</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+          </div>
+
+          <div id="modalInactiveReasonGroup" class="hidden">
+            <label for="fInactiveReason" class="block text-xs font-semibold text-slate-700 mb-1">Alasan Nonaktif</label>
+            <input
+              type="text"
+              id="fInactiveReason"
+              placeholder="e.g., Cuti / sabbatical / project selesai"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+        </div>
+
+        <!-- Multi-Select Specialty Chips + '+ Tambah Spesialis Baru' -->
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/50 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-800">Specialties (Multi-select)</label>
+              <p class="text-[11px] text-slate-500">Select one or more specialties (e.g., SMO + Copywriter)</p>
+            </div>
+            <span id="modalSpecialtyCountBadge" class="text-[11px] font-semibold text-brand-800 bg-brand-100 border border-brand-200 px-2.5 py-0.5 rounded-full">
+              0 selected
+            </span>
+          </div>
+
+          <div id="modalSpecialtyChips" class="flex flex-wrap gap-2"></div>
+
+          <div class="pt-2 border-t border-brand-200/60 flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              id="modalNewSpecialtyInput"
+              placeholder="+ Tambah Spesialis Baru (e.g., TikTok Ads, SEO)..."
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addNewSpecialtyInline();}"
+              class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <button
+              type="button"
+              onclick="addNewSpecialtyInline()"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shrink-0"
+            >
+              + Tambah Spesialis Baru
+            </button>
+          </div>
+        </div>
+
+        <!-- Brands / Entities Multi-Select Chips + Custom Brand -->
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/50 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-800">Brands / Entities Worked With</label>
+              <p class="text-[11px] text-slate-500">Select company entities or add custom brands</p>
+            </div>
+            <span id="modalBrandsCountBadge" class="text-[11px] font-semibold text-brand-800 bg-brand-100 border border-brand-200 px-2.5 py-0.5 rounded-full">
+              0 selected
+            </span>
+          </div>
+
+          <div id="modalBrandChips" class="flex flex-wrap gap-2"></div>
+
+          <div class="pt-2 border-t border-brand-200/60 flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              id="modalCustomBrandInput"
+              placeholder="+ Add custom brand or entity..."
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomBrandTag();}"
+              class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <button
+              type="button"
+              onclick="addCustomBrandTag()"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-800 border border-slate-200 hover:bg-slate-100 transition shrink-0"
+            >
+              + Add Brand
+            </button>
+          </div>
+        </div>
+
+        <!-- Client Pitch & Scope Notes (Edit Mode with Copy Support) -->
+        <div id="editPitchNotesSection" class="hidden rounded-2xl border border-brand-200 bg-brand-50/70 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="fPitchScopeNotes" class="text-xs font-bold text-brand-800">Client Pitch &amp; Scope Notes</label>
+            <button
+              type="button"
+              onclick="copyPitchFromEditor()"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-brand-700 border border-brand-200 hover:bg-brand-100/60 transition"
+            >
+              Copy Pitch Notes
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-600">
+            Document pitch positioning, scope boundaries, and client-ready highlights.
+          </p>
+          <textarea
+            id="fPitchScopeNotes"
+            rows="3"
+            placeholder="Pitch summary, key strengths, deliverables, and scope notes..."
+            class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-brand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+          ></textarea>
+        </div>
+
+        <!-- Multi-Contract Builder (1–5+ contracts per freelancer) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Contracts (1–5+ per Freelancer)</h4>
+              <p class="text-[11px] text-slate-500">Project/Title, Position/Role, Contract No., Company Entity, Dates, Link, IDR Fee, Billing Cycle, Renewal, Rating &amp; Note</p>
+            </div>
+            <button
+              type="button"
+              onclick="addContractRow()"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold text-brand-800 bg-brand-100 hover:bg-brand-200/80 border border-brand-200 transition"
+            >
+              + Add Contract
+            </button>
+          </div>
+
+          <div id="modalContractRowsContainer" class="space-y-3"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeFreelancerModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition">
+            Save Freelancer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: UPDATE RENEWAL & 1–5 STAR RATING
+       ========================================================= -->
+  <div id="renewalModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-brand-200 shadow-xl w-full max-w-lg my-8 overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Update Renewal &amp; Rating</h3>
+          <p id="renewalModalSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeRenewalModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+          aria-label="Close renewal modal"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="renewalModalForm" onsubmit="handleRenewalModalSubmit(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="renewalModalFreelancerId" />
+        <input type="hidden" id="renewalModalContractId" />
+
+        <div>
+          <label for="renewalModalDecision" class="block text-xs font-semibold text-slate-700 mb-1">Renewal Decision</label>
+          <select
+            id="renewalModalDecision"
+            onchange="onRenewalModalDecisionChange()"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="Pending">Pending</option>
+            <option value="Will Renew">Will Renew</option>
+            <option value="Renewed">Renewed</option>
+            <option value="Not Renewed">Not Renewed</option>
+          </select>
+        </div>
+
+        <!-- Mandatory New Start Date, New End Date & New Contract Link on Renewed -->
+        <div id="renewalModalRenewedBox" class="hidden rounded-2xl border border-sky-200 bg-sky-50/60 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-950">Renewed Contract Schedule &amp; Link</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-sky-800 bg-sky-100 px-2 py-0.5 rounded-full">
+              Required
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="renewalModalNewStartDate" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                New Start Date <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="date"
+                id="renewalModalNewStartDate"
+                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+
+            <div>
+              <label for="renewalModalNewEndDate" class="block text-[11px] font-semibold text-slate-700 mb-1">
+                New End Date <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="date"
+                id="renewalModalNewEndDate"
+                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="renewalModalNewLink" class="block text-[11px] font-semibold text-slate-700 mb-1">
+              New Contract Link <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="url"
+              id="renewalModalNewLink"
+              placeholder="https://drive.google.com/..."
+              class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          <div>
+            <label for="renewalModalNewNumber" class="block text-[11px] font-semibold text-slate-700 mb-1">
+              New Contract Number (Optional)
+            </label>
+            <input
+              type="text"
+              id="renewalModalNewNumber"
+              placeholder="e.g., PKWT-2026-ADD-01"
+              class="w-full px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+        </div>
+
+        <!-- 1–5 Star Rating -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-800">
+              Rating (1–5 Stars) <span id="renewalModalRatingReq" class="hidden text-rose-600">* Required</span>
+            </label>
+            <span id="renewalModalStarLabel" class="text-[11px] font-semibold text-amber-700">Not rated</span>
+          </div>
+
+          <input type="hidden" id="renewalModalStarValue" value="0" />
+
+          <div class="flex items-center gap-1 pt-1" role="radiogroup" aria-label="1 to 5 star rating">
+            <button type="button" data-star="1" onclick="setRenewalModalStars(1)" class="rm-star p-1.5 rounded-lg hover:bg-amber-100/70 transition text-slate-300" aria-label="1 star">
+              <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" data-star="2" onclick="setRenewalModalStars(2)" class="rm-star p-1.5 rounded-lg hover:bg-amber-100/70 transition text-slate-300" aria-label="2 stars">
+              <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" data-star="3" onclick="setRenewalModalStars(3)" class="rm-star p-1.5 rounded-lg hover:bg-amber-100/70 transition text-slate-300" aria-label="3 stars">
+              <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" data-star="4" onclick="setRenewalModalStars(4)" class="rm-star p-1.5 rounded-lg hover:bg-amber-100/70 transition text-slate-300" aria-label="4 stars">
+              <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" data-star="5" onclick="setRenewalModalStars(5)" class="rm-star p-1.5 rounded-lg hover:bg-amber-100/70 transition text-slate-300" aria-label="5 stars">
+              <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">1–5 star rating and reason note are required when Not Renewed.</p>
+        </div>
+
+        <div>
+          <label for="renewalModalNote" class="block text-xs font-semibold text-slate-700 mb-1">
+            Renewal / Reason Note <span id="renewalModalNoteReq" class="hidden text-rose-600">* Required</span>
+          </label>
+          <textarea
+            id="renewalModalNote"
+            rows="2"
+            placeholder="Reason for non-renewal or renewal notes..."
+            class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeRenewalModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition">
+            Save Update
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HAPUS FREELANCE CONFIRMATION MODAL
+       ========================================================= -->
+  <div id="deleteFreelancerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-6 space-y-4 animate-fade-in">
+      <div class="space-y-1.5">
+        <h3 class="text-base font-bold text-slate-900">Hapus Freelance</h3>
+        <p class="text-xs text-rose-700 font-semibold bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          Permanently deletes this freelancer and all associated contracts. This action cannot be undone.
+        </p>
+      </div>
+
+      <div id="deleteFreelancerDetails" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeDeleteFreelancerModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Cancel
+        </button>
+        <button id="confirmDeleteFreelancerBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+          Hapus Permanen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GENERIC CONFIRM MODAL
+       ========================================================= -->
+  <div id="genericConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm p-6 space-y-4 animate-fade-in">
+      <div>
+        <h3 id="genericConfirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+        <p id="genericConfirmMessage" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeGenericConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+          Cancel
+        </button>
+        <button id="genericConfirmActionBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SETTINGS MODAL (APPS SCRIPT SYNC, CODE.GS, LEAD DAYS, ENTITIES)
+       ========================================================= -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-brand-200 shadow-xl w-full max-w-3xl my-8 overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Settings</h3>
+          <p class="text-xs text-slate-500">Google Sheets Apps Script sync, lead days, company entities, backup &amp; sample reset</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeSettingsModal()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
+          aria-label="Close settings modal"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <div class="rounded-2xl border border-brand-200 bg-brand-50/50 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="settingsAppsScriptUrl" class="text-xs font-bold uppercase tracking-wider text-brand-800">
+              Google Apps Script Web App URL (.../exec)
+            </label>
+            <span id="settingsLastSyncText" class="text-[11px] font-medium text-slate-600 tabular-nums">Not synced yet</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="url"
+              id="settingsAppsScriptUrl"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+            <button
+              type="button"
+              onclick="saveAppsScriptUrl()"
+              class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shrink-0"
+            >
+              Save URL
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="settingsAutoSyncToggle"
+                onchange="toggleAutoSync(this.checked)"
+                class="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+              />
+              <span>Auto-Sync on Changes</span>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="copyAppsScriptTemplate()"
+                class="px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition"
+              >
+                Copy Code.gs
+              </button>
+
+              <button
+                type="button"
+                id="settingsPullBtn"
+                onclick="pullFromSheets()"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 transition"
+              >
+                Pull from Sheets
+              </button>
+
+              <button
+                type="button"
+                id="settingsPushBtn"
+                onclick="pushToSheets(false)"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition"
+              >
+                Push to Sheets
+              </button>
+            </div>
+          </div>
+
+          <p id="settingsSyncFeedback" class="text-xs text-slate-600 min-h-[18px]"></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-brand-200/80 bg-brand-50/40 p-4 space-y-4">
+            <div>
+              <label for="settingsLeadDaysInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                Reminder Lead Days
+              </label>
+              <p class="text-[11px] text-slate-500 mt-0.5">Flag contracts ending within N days (default: 14).</p>
+              <div class="flex items-center gap-2 pt-2">
+                <input
+                  type="number"
+                  id="settingsLeadDaysInput"
+                  min="1"
+                  max="365"
+                  value="14"
+                  onchange="updateLeadDays(this.value)"
+                  class="w-24 px-3 py-2 text-sm font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 tabular-nums"
+                />
+                <span class="text-xs font-medium text-slate-600">days</span>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Backup &amp; Sample Data</p>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onclick="exportJSON()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition"
+                >
+                  Backup JSON
+                </button>
+                <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">
+                  <span>Restore JSON</span>
+                  <input type="file" id="settingsRestoreJsonInput" accept="application/json,.json" onchange="importJSON(event)" class="hidden" />
+                </label>
+                <button
+                  type="button"
+                  onclick="confirmResetSampleData()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition"
+                >
+                  Reset Sample Data
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-brand-200/80 bg-brand-50/40 p-4 space-y-3">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Company Entities</h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">Manage company entities used in contracts &amp; filters.</p>
+            </div>
+
+            <div class="flex gap-2">
+              <input
+                type="text"
+                id="settingsNewEntityInput"
+                placeholder="Add company entity..."
+                onkeydown="if(event.key==='Enter'){event.preventDefault();addCompanyEntity();}"
+                class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+              <button
+                type="button"
+                onclick="addCompanyEntity()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shrink-0"
+              >
+                Add
+              </button>
+            </div>
+
+            <ul id="settingsEntityList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto pr-1"></ul>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // CONSTANTS & APPLICATION STATE
+    // =========================================================
+    const DEFAULT_ENTITIES = [
+      "PT. Jaring Semesta Berdaya",
+      "PT. RWE Bhinda",
+      "PT. Shankara Kreatif Semesta",
+      "PT. Ruang Daya Kreasi",
+      "PT. Ruang Berkarya Mulia",
+      "PT. Pijar Ilmu Nuswantara",
+      "PT. Javas Teknologi Integrator"
+    ];
+
+    const DEFAULT_SPECIALTIES = [
+      "SMO",
+      "Graphic Designer",
+      "Copywriter",
+      "Video Editor",
+      "Content Strategist",
+      "Paid Ads"
+    ];
+
+    const RENEWAL_DECISIONS = ["Pending", "Will Renew", "Renewed", "Not Renewed"];
+    const BILLING_CYCLES = ["Monthly", "Per Project", "Retainer"];
+
+    const STAR_LABELS = {
+      1: "1 ★ — Very Poor",
+      2: "2 ★★ — Below Average",
+      3: "3 ★★★ — Satisfactory",
+      4: "4 ★★★★ — Good",
+      5: "5 ★★★★★ — Excellent"
+    };
+
+    const STORAGE_KEY = "freelance_manager_state_v5";
+    const SHEETS_KEY = "freelance_manager_sheets_v5";
+
+    let state = {
+      reminderLeadDays: 14,
+      entities: [...DEFAULT_ENTITIES],
+      specialties: [...DEFAULT_SPECIALTIES],
+      freelancers: []
+    };
+
+    let sheetsCfg = {
+      webAppUrl: "",
+      autoSync: false,
+      lastSyncedAt: ""
+    };
+
+    let activeTab = "database"; // database | reminders | rates
+    let reminderScope = "ALL_CONTRACT"; // ALL_CONTRACT | RUNNING_SOON | RUNNING | ENDING_SOON | EXPIRED
+    let activeDrawerFreelancerId = null;
+    let modalSelectedSpecialties = [];
+    let modalSelectedBrands = [];
+    let genericConfirmFn = null;
+
+    // =========================================================
+    // NORMALIZATION & MODEL FACTORIES
+    // =========================================================
+    function normalizeFreelancerStatus(val) {
+      const s = String(val || "").trim().toLowerCase();
+      if (s === "nonaktif" || s === "inactive" || s === "non-aktif") return "Nonaktif";
+      return "Active";
+    }
+
+    function normalizeRenewalDecision(val) {
+      const s = String(val || "").trim();
+      if (s === "Pending Review" || !s) return "Pending";
+      return RENEWAL_DECISIONS.includes(s) ? s : "Pending";
+    }
+
+    function normalizeBillingCycle(val) {
+      const s = String(val || "").trim();
+      if (s === "Per Month") return "Monthly";
+      return BILLING_CYCLES.includes(s) ? s : "Monthly";
+    }
+
+    function parseList(raw) {
+      if (Array.isArray(raw)) {
+        return Array.from(new Set(raw.map((item) => String(item || "").trim()).filter(Boolean)));
+      }
+      if (typeof raw === "string") {
+        const trimmed = raw.trim();
+        if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+          try {
+            const arr = JSON.parse(trimmed);
+            if (Array.isArray(arr)) {
+              return Array.from(new Set(arr.map((item) => String(item || "").trim()).filter(Boolean)));
+            }
+          } catch (_) {
+            // Fall through to comma split
+          }
+        }
+        return Array.from(new Set(trimmed.split(",").map((item) => item.trim()).filter(Boolean)));
+      }
+      return [];
+    }
+
+    function makeContract(raw = {}) {
+      const ratingNum = Number(raw.projectRating ?? raw.rating ?? 0);
+      const validRating = Number.isFinite(ratingNum) && ratingNum >= 1 && ratingNum <= 5 ? Math.round(ratingNum) : 0;
+      const feeNum = Number(raw.feeAmount);
+
+      return {
+        id: raw.id || "ctr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+        chainId: String(raw.chainId || raw.renewalChainId || "").trim(),
+        renewedFromId: String(raw.renewedFromId || "").trim(),
+        projectName: String(raw.projectName || raw.project || "").trim(),
+        position: String(raw.position || raw.role || "").trim(),
+        companyEntity: String(raw.companyEntity || raw.company || state.entities[0] || DEFAULT_ENTITIES[0]).trim(),
+        contractNumber: String(raw.contractNumber || "").trim(),
+        startDate: String(raw.startDate || "").trim(),
+        endDate: String(raw.endDate || "").trim(),
+        contractLink: String(raw.contractLink || "").trim(),
+        feeAmount: Number.isFinite(feeNum) && feeNum >= 0 ? feeNum : 0,
+        billingCycle: normalizeBillingCycle(raw.billingCycle || raw.feeUnit),
+        renewalDecision: normalizeRenewalDecision(raw.renewalDecision || raw.renewalStatus),
+        projectRating: validRating,
+        renewalNote: String(raw.renewalNote ?? raw.nonRenewalReason ?? "").trim()
+      };
+    }
+
+    function makeFreelancer(raw = {}, idx = 0) {
+      const contracts = Array.isArray(raw.contracts) && raw.contracts.length > 0
+        ? raw.contracts.map((c) => makeContract(c))
+        : [makeContract()];
+
+      let specs = parseList(raw.specialties ?? raw.specialtiesJson);
+      if (specs.length === 0 && raw.specialty) {
+        specs = parseList(raw.specialty);
+      }
+
+      const brands = parseList(raw.brands ?? raw.brandsWorkedWith ?? raw.brandsJson);
+
+      specs.forEach((sp) => {
+        if (!state.specialties.includes(sp)) state.specialties.push(sp);
+      });
+
+      contracts.forEach((ct) => {
+        if (ct.companyEntity && !state.entities.includes(ct.companyEntity)) {
+          state.entities.push(ct.companyEntity);
+        }
+      });
+
+      return {
+        id: raw.id || "fl-" + Date.now().toString(36) + "-" + idx,
+        freelancerId: String(raw.freelancerId || raw.id || `FL-${String(idx + 1).padStart(3, "0")}`).trim(),
+        fullName: String(raw.fullName || raw.name || "").trim(),
+        status: normalizeFreelancerStatus(raw.status),
+        inactiveReason: String(raw.inactiveReason ?? raw.statusNote ?? "").trim(),
+        waContact: String(raw.waContact || raw.whatsapp || raw.contact || "").trim(),
+        email: String(raw.email || "").trim(),
+        portfolioLink: String(raw.portfolioLink || raw.portfolio || "").trim(),
+        brands,
+        pitchNotes: String(raw.pitchNotes || "").trim(),
+        contracts
+      };
+    }
+
+    // =========================================================
+    // DATE, CURRENCY & LIFECYCLE ENGINE
+    // =========================================================
+    function shiftISO(daysOffset) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + daysOffset);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseDateSafe(isoStr) {
+      if (!isoStr || typeof isoStr !== "string") return null;
+      const trimmed = isoStr.trim();
+      const m = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) {
+        const y = parseInt(m[1], 10);
+        const mo = parseInt(m[2], 10) - 1;
+        const d = parseInt(m[3], 10);
+        const dt = new Date(y, mo, d);
+        dt.setHours(0, 0, 0, 0);
+        return isNaN(dt.getTime()) ? null : dt;
+      }
+      const fb = new Date(trimmed);
+      if (isNaN(fb.getTime())) return null;
+      fb.setHours(0, 0, 0, 0);
+      return fb;
+    }
+
+    function formatDate(isoStr) {
+      const dt = parseDateSafe(isoStr);
+      if (!dt) return "—";
+      return dt.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function formatIDR(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n <= 0) return "Rate on Request";
+      return "Rp " + Math.round(n).toLocaleString("id-ID");
+    }
+
+    function formatWAHref(waStr) {
+      const digits = String(waStr || "").replace(/[^\d]/g, "");
+      if (!digits) return "";
+      const normalized = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
+      return `https://wa.me/${normalized}`;
+    }
+
+    function evaluateContract(contract, allContracts = []) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const startDt = parseDateSafe(contract.startDate);
+      const endDt = parseDateSafe(contract.endDate);
+      const decision = normalizeRenewalDecision(contract.renewalDecision);
+
+      const daysUntilStart = startDt
+        ? Math.round((startDt.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
+        : null;
+      const daysRemaining = endDt
+        ? Math.round((endDt.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
+        : null;
+
+      let baseStage = "Running";
+      if (startDt && daysUntilStart !== null && daysUntilStart > 0) {
+        baseStage = "Running Soon";
+      } else if (endDt && daysRemaining !== null && daysRemaining < 0) {
+        baseStage = "Expired";
+      } else if ((endDt && daysRemaining !== null && daysRemaining <= state.reminderLeadDays) || decision === "Will Renew") {
+        baseStage = "Ending Soon";
+      } else {
+        baseStage = "Running";
+      }
+
+      const supersededByRenewal = (allContracts || []).some((other) => {
+        if (!other || other.id === contract.id) return false;
+        const oStart = parseDateSafe(other.startDate);
+        const oEnd = parseDateSafe(other.endDate);
+        const oDaysStart = oStart ? Math.round((oStart.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)) : null;
+        const oDaysEnd = oEnd ? Math.round((oEnd.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)) : null;
+
+        const otherRunningSoon = Boolean(oStart && oDaysStart !== null && oDaysStart > 0);
+        const otherRunning = Boolean(
+          (!oStart || (oDaysStart !== null && oDaysStart <= 0)) &&
+          (!oEnd || (oDaysEnd !== null && oDaysEnd >= 0)) &&
+          normalizeRenewalDecision(other.renewalDecision) !== "Not Renewed"
+        );
+
+        if (!otherRunningSoon && !otherRunning) return false;
+
+        const directLink = Boolean(other.renewedFromId && other.renewedFromId === contract.id);
+        const chainLink = Boolean(
+          contract.chainId &&
+          other.chainId &&
+          contract.chainId === other.chainId &&
+          oStart &&
+          (
+            (startDt && oStart.getTime() > startDt.getTime()) ||
+            (endDt && oStart.getTime() >= endDt.getTime()) ||
+            decision === "Renewed"
+          )
+        );
+        const sameRoleLink = Boolean(
+          !contract.chainId &&
+          !other.chainId &&
+          decision === "Renewed" &&
+          String(other.projectName || "").trim().toLowerCase() === String(contract.projectName || "").trim().toLowerCase() &&
+          String(other.position || "").trim().toLowerCase() === String(contract.position || "").trim().toLowerCase() &&
+          oStart &&
+          ((startDt && oStart.getTime() > startDt.getTime()) || (endDt && oStart.getTime() >= endDt.getTime()))
+        );
+
+        return directLink || chainLink || sameRoleLink;
+      });
+
+      const lifecycleStage =
+        baseStage !== "Running Soon" && supersededByRenewal
+          ? "Expired"
+          : baseStage;
+
+      return {
+        ...contract,
+        renewalDecision: decision,
+        daysUntilStart,
+        daysRemaining,
+        supersededByRenewal,
+        lifecycleStage
+      };
+    }
+
+    function summarizeFreelancer(fl) {
+      const isNonaktif = normalizeFreelancerStatus(fl.status) === "Nonaktif";
+      const rawContracts = Array.isArray(fl.contracts) ? fl.contracts : [];
+      const evaluated = rawContracts.map((c) => evaluateContract(c, rawContracts));
+      const specialties = Array.isArray(fl.specialties) ? fl.specialties : [];
+      const brands = Array.isArray(fl.brands) ? fl.brands : [];
+
+      const activeContracts = isNonaktif
+        ? []
+        : evaluated.filter(
+            (c) =>
+              (c.lifecycleStage === "Running" || c.lifecycleStage === "Ending Soon") &&
+              c.renewalDecision !== "Not Renewed"
+          );
+
+      const endingSoonContracts = isNonaktif
+        ? []
+        : evaluated.filter((c) => c.lifecycleStage === "Ending Soon");
+
+      const monthlyFeeIDR = activeContracts
+        .filter((c) => c.billingCycle === "Monthly")
+        .reduce((sum, c) => sum + (Number(c.feeAmount) || 0), 0);
+
+      const projectRetainerFeeIDR = activeContracts
+        .filter((c) => c.billingCycle !== "Monthly")
+        .reduce((sum, c) => sum + (Number(c.feeAmount) || 0), 0);
+
+      const totalActiveFeeIDR = monthlyFeeIDR + projectRetainerFeeIDR;
+
+      return {
+        isNonaktif,
+        evaluated,
+        contractCount: evaluated.length,
+        activeContractCount: activeContracts.length,
+        endingSoonCount: endingSoonContracts.length,
+        monthlyFeeIDR,
+        projectRetainerFeeIDR,
+        totalActiveFeeIDR,
+        specialties,
+        brands
+      };
+    }
+
+    // =========================================================
+    // SEED DATA (INDONESIAN TALENT & CONTRACTS)
+    // =========================================================
+    function createSeedFreelancers() {
+      return [
+        makeFreelancer({
+          id: "fl-seed-1",
+          freelancerId: "FL-001",
+          fullName: "Lanny Rahma Kusumawati",
+          status: "Active",
+          inactiveReason: "",
+          waContact: "+62 812-2410-8831",
+          email: "lanny.rahma@gmail.com",
+          portfolioLink: "https://www.behance.net",
+          specialties: ["SMO", "Copywriter"],
+          brands: ["PT. Shankara Kreatif Semesta", "SIG", "Divilabs"],
+          pitchNotes: "Social media operations, editorial calendars, and campaign copy across SIG & Divilabs.",
+          contracts: [
+            makeContract({
+              id: "ctr-lanny-prev",
+              chainId: "chain-lanny-sig",
+              projectName: "SIG Social Media Operations",
+              position: "SMO",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-004",
+              startDate: shiftISO(-60),
+              endDate: shiftISO(-1),
+              contractLink: "https://drive.google.com",
+              feeAmount: 2000000,
+              billingCycle: "Monthly",
+              renewalDecision: "Renewed",
+              projectRating: 5,
+              renewalNote: "Predecessor contract automatically expired upon successor Running Soon / Running."
+            }),
+            makeContract({
+              id: "ctr-lanny-soon",
+              chainId: "chain-lanny-sig",
+              renewedFromId: "ctr-lanny-prev",
+              projectName: "SIG Social Media Operations",
+              position: "SMO",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-012",
+              startDate: shiftISO(4),
+              endDate: shiftISO(64),
+              contractLink: "https://drive.google.com",
+              feeAmount: 2200000,
+              billingCycle: "Monthly",
+              renewalDecision: "Renewed",
+              projectRating: 5,
+              renewalNote: "Scheduled renewal entering Running Soon until start date."
+            }),
+            makeContract({
+              id: "ctr-lanny-divilabs",
+              chainId: "chain-lanny-divilabs",
+              projectName: "Divilabs Content Push",
+              position: "SMO",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-015",
+              startDate: shiftISO(-25),
+              endDate: shiftISO(35),
+              contractLink: "https://drive.google.com",
+              feeAmount: 1000000,
+              billingCycle: "Monthly",
+              renewalDecision: "Pending",
+              projectRating: 4,
+              renewalNote: ""
+            })
+          ]
+        }),
+        makeFreelancer({
+          id: "fl-seed-2",
+          freelancerId: "FL-002",
+          fullName: "Muhammad Masro Ainun Najib",
+          status: "Active",
+          inactiveReason: "",
+          waContact: "+62 856-4812-9034",
+          email: "masro.najib@gmail.com",
+          portfolioLink: "https://www.dribbble.com",
+          specialties: ["Graphic Designer"],
+          brands: ["PT. Shankara Kreatif Semesta", "OCBC"],
+          pitchNotes: "Key visuals, social carousels, and brand assets tailored to financial & lifestyle campaigns.",
+          contracts: [
+            makeContract({
+              id: "ctr-masro-ocbc",
+              chainId: "chain-masro-ocbc",
+              projectName: "OCBC Campaign Visuals",
+              position: "Graphic Designer",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-019",
+              startDate: shiftISO(-30),
+              endDate: shiftISO(30),
+              contractLink: "https://drive.google.com",
+              feeAmount: 2000000,
+              billingCycle: "Monthly",
+              renewalDecision: "Pending",
+              projectRating: 4,
+              renewalNote: ""
+            })
+          ]
+        }),
+        makeFreelancer({
+          id: "fl-seed-3",
+          freelancerId: "FL-003",
+          fullName: "Saeful Rahman",
+          status: "Active",
+          inactiveReason: "",
+          waContact: "+62 813-2091-4458",
+          email: "saeful.rahman@gmail.com",
+          portfolioLink: "https://www.behance.net",
+          specialties: ["Graphic Designer"],
+          brands: ["PT. Shankara Kreatif Semesta", "SIG"],
+          pitchNotes: "Fast turnaround design production and corporate campaign visual adaptation.",
+          contracts: [
+            makeContract({
+              id: "ctr-saeful-sig",
+              chainId: "chain-saeful-sig",
+              projectName: "SIG Visual Production",
+              position: "Graphic Designer",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-022",
+              startDate: shiftISO(-40),
+              endDate: shiftISO(7),
+              contractLink: "https://drive.google.com",
+              feeAmount: 2800000,
+              billingCycle: "Monthly",
+              renewalDecision: "Will Renew",
+              projectRating: 5,
+              renewalNote: "Marked Will Renew under Ending Soon."
+            })
+          ]
+        }),
+        makeFreelancer({
+          id: "fl-seed-4",
+          freelancerId: "FL-004",
+          fullName: "Gabriela Mutiara Andravina",
+          status: "Active",
+          inactiveReason: "",
+          waContact: "+62 819-7721-3302",
+          email: "gabriela.andravina@gmail.com",
+          portfolioLink: "https://www.behance.net",
+          specialties: ["SMO"],
+          brands: ["PT. Shankara Kreatif Semesta", "Fungiderm"],
+          pitchNotes: "Community management, health-care social engagement, and monthly reporting.",
+          contracts: [
+            makeContract({
+              id: "ctr-gabriela-fungiderm",
+              chainId: "chain-gabriela-fungiderm",
+              projectName: "Fungiderm Social & Community",
+              position: "SMO",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-025",
+              startDate: shiftISO(-18),
+              endDate: shiftISO(42),
+              contractLink: "https://drive.google.com",
+              feeAmount: 1000000,
+              billingCycle: "Monthly",
+              renewalDecision: "Pending",
+              projectRating: 4,
+              renewalNote: ""
+            })
+          ]
+        }),
+        makeFreelancer({
+          id: "fl-seed-5",
+          freelancerId: "FL-005",
+          fullName: "Novia Intan Hikmawati",
+          status: "Active",
+          inactiveReason: "",
+          waContact: "+62 821-1904-6612",
+          email: "novia.hikmawati@gmail.com",
+          portfolioLink: "https://www.linkedin.com",
+          specialties: ["SMO", "Content Strategist"],
+          brands: ["PT. Ruang Daya Kreasi", "PT. SMI"],
+          pitchNotes: "Institutional social media strategy, stakeholder messaging, and monthly analytics.",
+          contracts: [
+            makeContract({
+              id: "ctr-novia-smi",
+              chainId: "chain-novia-smi",
+              projectName: "PT. SMI Social Management",
+              position: "SMO",
+              companyEntity: "PT. Ruang Daya Kreasi",
+              contractNumber: "PKWT-2026-030",
+              startDate: shiftISO(-45),
+              endDate: shiftISO(10),
+              contractLink: "https://drive.google.com",
+              feeAmount: 2500000,
+              billingCycle: "Monthly",
+              renewalDecision: "Pending",
+              projectRating: 4,
+              renewalNote: ""
+            })
+          ]
+        }),
+        makeFreelancer({
+          id: "fl-seed-6",
+          freelancerId: "FL-006",
+          fullName: "Indra Gunawan",
+          status: "Nonaktif",
+          inactiveReason: "Paused after campaign wrap-up",
+          waContact: "+62 852-9011-3420",
+          email: "indra.gunawan@gmail.com",
+          portfolioLink: "https://www.behance.net",
+          specialties: ["SMO"],
+          brands: ["PT. Ruang Daya Kreasi", "PT SMI"],
+          pitchNotes: "Social media campaign execution and channel coordination.",
+          contracts: [
+            makeContract({
+              id: "ctr-indra-smi",
+              chainId: "chain-indra-smi",
+              projectName: "PT SMI Campaign Operations",
+              position: "SMO",
+              companyEntity: "PT. Ruang Daya Kreasi",
+              contractNumber: "PKWT-2026-031",
+              startDate: shiftISO(-50),
+              endDate: shiftISO(5),
+              contractLink: "https://drive.google.com",
+              feeAmount: 4000000,
+              billingCycle: "Monthly",
+              renewalDecision: "Will Renew",
+              projectRating: 4,
+              renewalNote: "Freelancer currently marked Nonaktif."
+            })
+          ]
+        })
+      ];
+    }
+
+    // =========================================================
+    // STORAGE & APPS SCRIPT SYNC
+    // =========================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          state.freelancers = createSeedFreelancers();
+          saveState(true);
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          const lead = parseInt(parsed.reminderLeadDays, 10);
+          state.reminderLeadDays = Number.isFinite(lead) && lead >= 1 && lead <= 365 ? lead : 14;
+          state.entities = Array.isArray(parsed.entities) && parsed.entities.length > 0
+            ? Array.from(new Set([...DEFAULT_ENTITIES, ...parsed.entities.map((e) => String(e || "").trim()).filter(Boolean)]))
+            : [...DEFAULT_ENTITIES];
+          state.specialties = Array.isArray(parsed.specialties) && parsed.specialties.length > 0
+            ? Array.from(new Set([...DEFAULT_SPECIALTIES, ...parsed.specialties.map((s) => String(s || "").trim()).filter(Boolean)]))
+            : [...DEFAULT_SPECIALTIES];
+          state.freelancers = Array.isArray(parsed.freelancers)
+            ? parsed.freelancers.map((f, i) => makeFreelancer(f, i))
+            : createSeedFreelancers();
+        } else {
+          state.freelancers = createSeedFreelancers();
+        }
+      } catch (err) {
+        console.error("Error loading state:", err);
+        state.freelancers = createSeedFreelancers();
+      }
+    }
+
+    function saveState(skipRemoteSync = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("Failed to save local state:", err);
+      }
+      if (!skipRemoteSync && sheetsCfg.webAppUrl && sheetsCfg.autoSync) {
+        pushToSheets(true);
+      }
+    }
+
+    function loadSheetsCfg() {
+      try {
+        const raw = localStorage.getItem(SHEETS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          sheetsCfg.webAppUrl = String(parsed.webAppUrl || "").trim();
+          sheetsCfg.autoSync = Boolean(parsed.autoSync);
+          sheetsCfg.lastSyncedAt = String(parsed.lastSyncedAt || "");
+        }
+      } catch (err) {
+        console.error("Failed to load Sheets config:", err);
+      }
+      updateSettingsUI();
+    }
+
+    function saveSheetsCfg() {
+      try {
+        localStorage.setItem(SHEETS_KEY, JSON.stringify(sheetsCfg));
+      } catch (err) {
+        console.error("Failed to save Sheets config:", err);
+      }
+      updateSettingsUI();
+    }
+
+    function updateSettingsUI() {
+      const urlInput = document.getElementById("settingsAppsScriptUrl");
+      const autoCheck = document.getElementById("settingsAutoSyncToggle");
+      const leadInput = document.getElementById("settingsLeadDaysInput");
+      const syncText = document.getElementById("settingsLastSyncText");
+      const headerHint = document.getElementById("headerSyncHint");
+
+      if (urlInput && document.activeElement !== urlInput) {
+        urlInput.value = sheetsCfg.webAppUrl || "";
+      }
+      if (autoCheck) autoCheck.checked = Boolean(sheetsCfg.autoSync);
+      if (leadInput && document.activeElement !== leadInput) {
+        leadInput.value = state.reminderLeadDays;
+      }
+
+      const syncLabel = sheetsCfg.lastSyncedAt
+        ? new Date(sheetsCfg.lastSyncedAt).toLocaleString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        : "Not synced yet";
+
+      if (syncText) {
+        syncText.textContent = sheetsCfg.webAppUrl ? `Last synced: ${syncLabel}` : "Local storage only";
+      }
+      if (headerHint) {
+        headerHint.textContent = sheetsCfg.webAppUrl
+          ? `Sheets connected • ${sheetsCfg.autoSync ? "Auto-Sync ON" : "Manual"} • ${syncLabel}`
+          : "Local storage active • Configure Sheets in Settings";
+      }
+    }
+
+    function serializeForSheets() {
+      return state.freelancers.map((fl) => ({
+        id: fl.freelancerId || fl.id,
+        name: fl.fullName || "",
+        status: normalizeFreelancerStatus(fl.status),
+        inactiveReason: fl.inactiveReason || "",
+        whatsapp: fl.waContact || "",
+        email: fl.email || "",
+        portfolio: fl.portfolioLink || "",
+        specialties: Array.isArray(fl.specialties) ? fl.specialties : [],
+        specialtiesJson: JSON.stringify(Array.isArray(fl.specialties) ? fl.specialties : []),
+        brands: Array.isArray(fl.brands) ? fl.brands : [],
+        brandsJson: JSON.stringify(Array.isArray(fl.brands) ? fl.brands : []),
+        pitchNotes: fl.pitchNotes || "",
+        contracts: (fl.contracts || []).map((ct) => ({
+          id: ct.id || "",
+          chainId: ct.chainId || "",
+          renewedFromId: ct.renewedFromId || "",
+          projectName: ct.projectName || "",
+          position: ct.position || "",
+          company: ct.companyEntity || "",
+          contractNumber: ct.contractNumber || "",
+          startDate: ct.startDate || "",
+          endDate: ct.endDate || "",
+          contractLink: ct.contractLink || "",
+          feeAmount: Number(ct.feeAmount || 0),
+          billingCycle: normalizeBillingCycle(ct.billingCycle),
+          renewalStatus: normalizeRenewalDecision(ct.renewalDecision),
+          rating: ct.projectRating >= 1 && ct.projectRating <= 5 ? Number(ct.projectRating) : null,
+          renewalNote: ct.renewalNote || ""
+        }))
+      }));
+    }
+
+    async function pullFromSheets(silent = false) {
+      const url = sheetsCfg.webAppUrl;
+      const fb = document.getElementById("settingsSyncFeedback");
+      if (!url) {
+        if (!silent) showToast("Save a Google Apps Script Web App URL first", "error");
+        return;
+      }
+
+      const btn = document.getElementById("settingsPullBtn");
+      if (btn) btn.disabled = true;
+      if (fb && !silent) fb.textContent = "Pulling data from Google Sheets...";
+
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: "GET", redirect: "follow" });
+        const data = await res.json();
+        if (!data || !data.ok || !Array.isArray(data.freelancers)) {
+          throw new Error(data && data.error ? data.error : "Invalid response from Apps Script");
+        }
+
+        if (data.settings && typeof data.settings === "object") {
+          const lead = parseInt(data.settings.reminderLeadDays, 10);
+          if (Number.isFinite(lead) && lead >= 1 && lead <= 365) {
+            state.reminderLeadDays = lead;
+          }
+          if (Array.isArray(data.settings.entities) && data.settings.entities.length > 0) {
+            state.entities = Array.from(new Set([...DEFAULT_ENTITIES, ...data.settings.entities.map((e) => String(e || "").trim()).filter(Boolean)]));
+          }
+        }
+
+        if (Array.isArray(data.specialties) && data.specialties.length > 0) {
+          state.specialties = Array.from(new Set([...DEFAULT_SPECIALTIES, ...data.specialties.map((s) => String(s || "").trim()).filter(Boolean)]));
+        }
+
+        state.freelancers = data.freelancers.map((item, idx) =>
+          makeFreelancer(
+            {
+              id: "fl-sheet-" + (item.id || idx + 1),
+              freelancerId: item.id || `FL-${String(idx + 1).padStart(3, "0")}`,
+              fullName: item.name || "",
+              status: item.status || "Active",
+              inactiveReason: item.inactiveReason || "",
+              waContact: item.whatsapp || "",
+              email: item.email || "",
+              portfolioLink: item.portfolio || "",
+              specialties: item.specialties || item.specialtiesJson || [],
+              brands: item.brands || item.brandsJson || [],
+              pitchNotes: item.pitchNotes || "",
+              contracts: Array.isArray(item.contracts) ? item.contracts : []
+            },
+            idx
+          )
+        );
+
+        saveState(true);
+        refreshFilters();
+        renderAll();
+
+        sheetsCfg.lastSyncedAt = new Date().toISOString();
+        saveSheetsCfg();
+        if (fb && !silent) fb.textContent = `Pulled ${state.freelancers.length} freelancer(s) successfully.`;
+        if (!silent) showToast("Pulled from Google Sheets");
+      } catch (err) {
+        console.error("Pull error:", err);
+        if (fb && !silent) fb.textContent = `Pull failed: ${err.message}`;
+        if (!silent) showToast(`Pull failed: ${err.message}`, "error");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function pushToSheets(silent = false) {
+      const url = sheetsCfg.webAppUrl;
+      const fb = document.getElementById("settingsSyncFeedback");
+      if (!url) {
+        if (!silent) showToast("Save a Google Apps Script Web App URL first", "error");
+        return;
+      }
+
+      const btn = document.getElementById("settingsPushBtn");
+      if (btn) btn.disabled = true;
+      if (fb && !silent) fb.textContent = "Pushing data to Google Sheets...";
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            freelancers: serializeForSheets(),
+            specialties: state.specialties,
+            settings: {
+              reminderLeadDays: state.reminderLeadDays,
+              entities: state.entities
+            }
+          }),
+          redirect: "follow"
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          throw new Error(data && data.error ? data.error : "Push rejected by Apps Script");
+        }
+
+        sheetsCfg.lastSyncedAt = data.syncedAt || new Date().toISOString();
+        saveSheetsCfg();
+        if (fb && !silent) fb.textContent = `Pushed ${data.freelancersCount ?? state.freelancers.length} freelancer(s) to Google Sheets.`;
+        if (!silent) showToast("Pushed to Google Sheets");
+      } catch (err) {
+        console.error("Push error:", err);
+        if (fb && !silent) fb.textContent = `Push failed: ${err.message}`;
+        if (!silent) showToast(`Push failed: ${err.message}`, "error");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function copyAppsScriptTemplate() {
+      const code = `const SHEET_FREELANCERS = "Freelancers_DB";
+const SHEET_CONTRACTS = "Contracts_Detail";
+const SHEET_META = "Meta_Config";
+
+function parseJsonArray(val) {
+  if (Array.isArray(val)) return val.map(String).map(function(s){return s.trim();}).filter(Boolean);
+  var s = String(val || "").trim();
+  if (!s) return [];
+  if (s.charAt(0) === "[") {
+    try {
+      var arr = JSON.parse(s);
+      if (Array.isArray(arr)) return arr.map(String).map(function(x){return x.trim();}).filter(Boolean);
+    } catch (e) {}
+  }
+  return s.split(",").map(function(x){return x.trim();}).filter(Boolean);
+}
+
+function doGet(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var flSheet = ss.getSheetByName(SHEET_FREELANCERS);
+    var ctSheet = ss.getSheetByName(SHEET_CONTRACTS);
+    var metaSheet = ss.getSheetByName(SHEET_META);
+    var flMap = {};
+    var orderedIds = [];
+
+    if (flSheet && flSheet.getLastRow() > 1) {
+      var rows = flSheet.getRange(2, 1, flSheet.getLastRow() - 1, 12).getValues();
+      rows.forEach(function(r) {
+        var id = String(r[0] || "").trim();
+        if (!id) return;
+        flMap[id] = {
+          id: id,
+          name: String(r[1] || "").trim(),
+          status: String(r[2] || "Active").trim(),
+          inactiveReason: String(r[3] || "").trim(),
+          whatsapp: String(r[4] || "").trim(),
+          email: String(r[5] || "").trim(),
+          portfolio: String(r[6] || "").trim(),
+          specialties: parseJsonArray(r[7]),
+          brands: parseJsonArray(r[8]),
+          pitchNotes: String(r[9] || "").trim(),
+          contracts: []
+        };
+        orderedIds.push(id);
+      });
+    }
+
+    if (ctSheet && ctSheet.getLastRow() > 1) {
+      var cRows = ctSheet.getRange(2, 1, ctSheet.getLastRow() - 1, 16).getValues();
+      cRows.forEach(function(r) {
+        var flId = String(r[1] || "").trim();
+        if (!flId || !flMap[flId]) return;
+        flMap[flId].contracts.push({
+          id: String(r[0] || "").trim(),
+          chainId: String(r[2] || "").trim(),
+          renewedFromId: String(r[3] || "").trim(),
+          projectName: String(r[4] || "").trim(),
+          position: String(r[5] || "").trim(),
+          company: String(r[6] || "").trim(),
+          contractNumber: String(r[7] || "").trim(),
+          startDate: String(r[8] || "").trim(),
+          endDate: String(r[9] || "").trim(),
+          contractLink: String(r[10] || "").trim(),
+          feeAmount: Number(r[11] || 0),
+          billingCycle: String(r[12] || "Monthly").trim(),
+          renewalStatus: String(r[13] || "Pending").trim(),
+          rating: r[14] ? Number(r[14]) : null,
+          renewalNote: String(r[15] || "").trim()
+        });
+      });
+    }
+
+    var settings = { reminderLeadDays: 14, entities: [] };
+    var specialties = [];
+    if (metaSheet && metaSheet.getLastRow() > 1) {
+      var mRows = metaSheet.getRange(2, 1, metaSheet.getLastRow() - 1, 2).getValues();
+      mRows.forEach(function(mr) {
+        var k = String(mr[0] || "").trim();
+        var v = String(mr[1] || "").trim();
+        if (k === "reminderLeadDays") settings.reminderLeadDays = Number(v) || 14;
+        if (k === "entitiesJson") settings.entities = parseJsonArray(v);
+        if (k === "specialtiesJson") specialties = parseJsonArray(v);
+      });
+    }
+
+    var freelancers = orderedIds.map(function(id) { return flMap[id]; });
+
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        ok: true,
+        freelancers: freelancers,
+        specialties: specialties,
+        settings: settings
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    var body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    var list = Array.isArray(body.freelancers) ? body.freelancers : [];
+    var specialties = Array.isArray(body.specialties) ? body.specialties : [];
+    var settings = body.settings && typeof body.settings === "object" ? body.settings : {};
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    var flSheet = ss.getSheetByName(SHEET_FREELANCERS) || ss.insertSheet(SHEET_FREELANCERS);
+    var ctSheet = ss.getSheetByName(SHEET_CONTRACTS) || ss.insertSheet(SHEET_CONTRACTS);
+    var metaSheet = ss.getSheetByName(SHEET_META) || ss.insertSheet(SHEET_META);
+
+    flSheet.clearContents();
+    ctSheet.clearContents();
+    metaSheet.clearContents();
+
+    flSheet.appendRow([
+      "Freelancer ID", "Name", "Status", "Inactive Reason", "WhatsApp", "Email",
+      "Portfolio", "SpecialtiesJson", "BrandsJson", "Pitch & Scope Notes", "Specialties", "Brands"
+    ]);
+    ctSheet.appendRow([
+      "Contract ID", "Freelancer ID", "Chain ID", "Renewed From ID", "Project", "Position",
+      "Company", "Contract No.", "Start Date", "End Date", "Contract Link", "Fee Amount",
+      "Billing Cycle", "Renewal Decision", "Rating", "Renewal Note"
+    ]);
+    metaSheet.appendRow(["Key", "Value"]);
+
+    var flOut = [];
+    var ctOut = [];
+
+    list.forEach(function(f) {
+      var specs = parseJsonArray(f.specialtiesJson || f.specialties);
+      var brands = parseJsonArray(f.brandsJson || f.brands);
+      flOut.push([
+        f.id || "",
+        f.name || "",
+        f.status || "Active",
+        f.inactiveReason || "",
+        f.whatsapp || "",
+        f.email || "",
+        f.portfolio || "",
+        JSON.stringify(specs),
+        JSON.stringify(brands),
+        f.pitchNotes || "",
+        specs.join(", "),
+        brands.join(", ")
+      ]);
+      (f.contracts || []).forEach(function(c) {
+        ctOut.push([
+          c.id || "",
+          f.id || "",
+          c.chainId || "",
+          c.renewedFromId || "",
+          c.projectName || "",
+          c.position || "",
+          c.company || "",
+          c.contractNumber || "",
+          c.startDate || "",
+          c.endDate || "",
+          c.contractLink || "",
+          Number(c.feeAmount || 0),
+          c.billingCycle || "Monthly",
+          c.renewalStatus || "Pending",
+          c.rating || "",
+          c.renewalNote || ""
+        ]);
+      });
+    });
+
+    if (flOut.length > 0) flSheet.getRange(2, 1, flOut.length, 12).setValues(flOut);
+    if (ctOut.length > 0) ctSheet.getRange(2, 1, ctOut.length, 16).setValues(ctOut);
+
+    var metaOut = [
+      ["reminderLeadDays", String(settings.reminderLeadDays || 14)],
+      ["entitiesJson", JSON.stringify(settings.entities || [])],
+      ["specialtiesJson", JSON.stringify(specialties)],
+      ["updatedAt", new Date().toISOString()]
+    ];
+    metaSheet.getRange(2, 1, metaOut.length, 2).setValues(metaOut);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        ok: true,
+        freelancersCount: flOut.length,
+        syncedAt: new Date().toISOString()
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+      copyPlainText(code);
+      showToast("Copied Code.gs template");
+    }
+
+    // =========================================================
+    // NAVIGATION & FILTER CONTROLS
+    // =========================================================
+    function switchTab(tabName, forcedReminderScope = null) {
+      activeTab = tabName;
+      if (forcedReminderScope) {
+        reminderScope = forcedReminderScope;
+      }
+
+      const map = {
+        database: { view: document.getElementById("viewDatabase"), btn: document.getElementById("tabBtnDatabase") },
+        reminders: { view: document.getElementById("viewReminders"), btn: document.getElementById("tabBtnReminders") },
+        rates: { view: document.getElementById("viewRates"), btn: document.getElementById("tabBtnRates") }
+      };
+
+      Object.entries(map).forEach(([key, pair]) => {
+        if (!pair.view || !pair.btn) return;
+        if (key === tabName) {
+          pair.view.classList.remove("hidden");
+          pair.btn.className =
+            "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-brand-800 shadow-2xs border border-brand-200/70 transition inline-flex items-center gap-1.5";
+        } else {
+          pair.view.classList.add("hidden");
+          pair.btn.className =
+            "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition inline-flex items-center gap-1.5";
+        }
+      });
+
+      renderAll();
+    }
+
+    function refreshFilters() {
+      const specs = Array.from(new Set(state.specialties || DEFAULT_SPECIALTIES));
+      ["dbSpecialtyFilter", "rateFilterSpecialty"].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = `<option value="ALL">All Spesialis</option>`;
+        specs.forEach((sp) => {
+          const opt = document.createElement("option");
+          opt.value = sp;
+          opt.textContent = sp;
+          sel.appendChild(opt);
+        });
+        sel.value = Array.from(sel.options).some((o) => o.value === prev) ? prev : "ALL";
+      });
+
+      const entSel = document.getElementById("reminderEntityFilter");
+      if (entSel) {
+        const prev = entSel.value;
+        entSel.innerHTML = `<option value="ALL">All Company</option>`;
+        state.entities.forEach((ent) => {
+          const opt = document.createElement("option");
+          opt.value = ent;
+          opt.textContent = ent;
+          entSel.appendChild(opt);
+        });
+        entSel.value = Array.from(entSel.options).some((o) => o.value === prev) ? prev : "ALL";
+      }
+
+      const posSel = document.getElementById("reminderPositionFilter");
+      if (posSel) {
+        const prev = posSel.value;
+        const posSet = new Set(state.specialties);
+        state.freelancers.forEach((fl) => {
+          (fl.contracts || []).forEach((ct) => {
+            if (ct.position) posSet.add(ct.position.trim());
+          });
+        });
+        posSel.innerHTML = `<option value="ALL">All Posisi</option>`;
+        Array.from(posSet).sort().forEach((pos) => {
+          const opt = document.createElement("option");
+          opt.value = pos;
+          opt.textContent = pos;
+          posSel.appendChild(opt);
+        });
+        posSel.value = Array.from(posSel.options).some((o) => o.value === prev) ? prev : "ALL";
+      }
+    }
+
+    function resetDatabaseFilters() {
+      document.getElementById("dbSearchInput").value = "";
+      document.getElementById("dbSpecialtyFilter").value = "ALL";
+      document.getElementById("dbStatusFilter").value = "ALL";
+      renderDatabase();
+    }
+
+    function resetReminderFilters() {
+      reminderScope = "ALL_CONTRACT";
+      document.getElementById("reminderSearchInput").value = "";
+      document.getElementById("reminderEntityFilter").value = "ALL";
+      document.getElementById("reminderPositionFilter").value = "ALL";
+      document.getElementById("reminderDecisionFilter").value = "ALL";
+      document.getElementById("reminderShowNonaktifToggle").checked = false;
+      renderReminders();
+    }
+
+    function resetRateFilters() {
+      document.getElementById("rateFilterNameInput").value = "";
+      document.getElementById("rateFilterSpecialty").value = "ALL";
+      document.getElementById("rateShowNonaktifToggle").checked = false;
+      renderRates();
+    }
+
+    // =========================================================
+    // RENDERING: KPIs, DATABASE, ENDING & RENEWAL, RATE SHEETS
+    // =========================================================
+    function renderAll() {
+      updateKPIs();
+      renderDatabase();
+      renderReminders();
+      renderRates();
+      if (activeDrawerFreelancerId) {
+        const exists = state.freelancers.some((f) => f.id === activeDrawerFreelancerId);
+        if (exists) renderDetailDrawerBody(activeDrawerFreelancerId);
+        else closeDetailDrawer();
+      }
+    }
+
+    function updateKPIs() {
+      let totalContracts = 0;
+      let activeContracts = 0;
+      let endingSoonCount = 0;
+      let activeFeeIDR = 0;
+      let nonaktifCount = 0;
+
+      state.freelancers.forEach((fl) => {
+        const sum = summarizeFreelancer(fl);
+        if (sum.isNonaktif) nonaktifCount++;
+        totalContracts += sum.contractCount;
+        activeContracts += sum.activeContractCount;
+        endingSoonCount += sum.endingSoonCount;
+        activeFeeIDR += sum.totalActiveFeeIDR;
+      });
+
+      const activeCount = state.freelancers.length - nonaktifCount;
+
+      document.getElementById("tabBadgeDatabase").textContent = String(state.freelancers.length);
+      document.getElementById("tabBadgeReminders").textContent = String(endingSoonCount);
+
+      document.getElementById("kpiTotalFreelancers").textContent = String(state.freelancers.length);
+      document.getElementById("kpiFreelancerSub").textContent = `${activeCount} active • ${nonaktifCount} nonaktif`;
+      document.getElementById("kpiActiveContracts").textContent = String(activeContracts);
+      document.getElementById("kpiTotalContractsSub").textContent = `${totalContracts} total contracts`;
+      document.getElementById("kpiEndingSoon").textContent = String(endingSoonCount);
+      document.getElementById("kpiEndingSoonSub").textContent = `Incl. Will Renew & ≤${state.reminderLeadDays}d`;
+      document.getElementById("kpiActiveFeeIDR").textContent = activeFeeIDR > 0 ? formatIDR(activeFeeIDR) : "Rp 0";
+    }
+
+    function renderDatabase() {
+      const q = (document.getElementById("dbSearchInput")?.value || "").trim().toLowerCase();
+      const specFilter = document.getElementById("dbSpecialtyFilter")?.value || "ALL";
+      const statusFilter = document.getElementById("dbStatusFilter")?.value || "ALL";
+
+      const filtered = state.freelancers.filter((fl) => {
+        const st = normalizeFreelancerStatus(fl.status);
+        if (statusFilter !== "ALL" && st !== statusFilter) return false;
+        const sum = summarizeFreelancer(fl);
+        if (specFilter !== "ALL" && !sum.specialties.includes(specFilter)) return false;
+        if (!q) return true;
+
+        const cHay = sum.evaluated
+          .map((c) => `${c.projectName} ${c.position} ${c.companyEntity} ${c.contractNumber}`)
+          .join(" ");
+        const hay = [
+          fl.fullName,
+          fl.freelancerId,
+          fl.waContact,
+          fl.email,
+          st,
+          fl.inactiveReason,
+          sum.specialties.join(" "),
+          sum.brands.join(" "),
+          cHay
+        ]
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      const tbody = document.getElementById("databaseTableBody");
+      const emptyEl = document.getElementById("databaseEmptyState");
+      document.getElementById("databaseFooterCount").textContent =
+        `Showing ${filtered.length} of ${state.freelancers.length} freelancers`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      tbody.innerHTML = filtered
+        .map((fl) => {
+          const sum = summarizeFreelancer(fl);
+          const specBadges = sum.specialties.length > 0
+            ? sum.specialties
+                .map((sp) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-800 border border-brand-200">${escapeHtml(sp)}</span>`)
+                .join(" ")
+            : `<span class="text-xs text-slate-400">—</span>`;
+
+          const nonaktifBadge = sum.isNonaktif
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 border border-slate-300">Nonaktif</span>`
+            : "";
+
+          const waHref = formatWAHref(fl.waContact);
+          const waDisplay = waHref
+            ? `<a href="${escapeAttr(waHref)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-medium tabular-nums">${escapeHtml(fl.waContact)}</a>`
+            : `<span class="text-slate-700 tabular-nums">${escapeHtml(fl.waContact || "—")}</span>`;
+
+          return `
+            <tr class="${sum.isNonaktif ? "bg-slate-50/80 opacity-85 hover:opacity-100" : "hover:bg-brand-50/35"} transition">
+              <td class="py-3.5 px-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openDetailDrawer('${escapeAttr(fl.id)}')"
+                    class="text-left font-semibold ${sum.isNonaktif ? "text-slate-600 hover:text-slate-900" : "text-brand-700 hover:text-brand-900"} hover:underline underline-offset-2 transition"
+                  >
+                    ${escapeHtml(fl.fullName || "Unnamed")}
+                  </button>
+                  ${nonaktifBadge}
+                </div>
+                <p class="text-[11px] font-mono text-slate-400 mt-0.5">${escapeHtml(fl.freelancerId)}</p>
+              </td>
+              <td class="py-3.5 px-4">
+                <div class="flex flex-wrap gap-1.5">${specBadges}</div>
+              </td>
+              <td class="py-3.5 px-4 text-xs sm:text-sm">
+                ${waDisplay}
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-50 text-brand-900 border border-brand-200/70 tabular-nums">
+                  ${sum.contractCount} Kontrak
+                </span>
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="relative inline-block text-left" data-row-menu>
+                  <button
+                    type="button"
+                    aria-label="Aksi"
+                    aria-expanded="false"
+                    onclick="toggleRowMenu(event, '${escapeAttr(fl.id)}')"
+                    class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-brand-100/70 border border-transparent hover:border-brand-200 transition inline-flex items-center justify-center"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <circle cx="12" cy="5" r="2"></circle>
+                      <circle cx="12" cy="12" r="2"></circle>
+                      <circle cx="12" cy="19" r="2"></circle>
+                    </svg>
+                  </button>
+
+                  <div
+                    id="rowMenu-${escapeAttr(fl.id)}"
+                    role="menu"
+                    class="row-action-menu hidden absolute right-0 mt-1.5 w-32 rounded-xl bg-white border border-brand-200 shadow-lg py-1 z-30 text-left animate-fade-in"
+                  >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onclick="closeAllRowMenus(); openDetailDrawer('${escapeAttr(fl.id)}')"
+                      class="w-full px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50 block text-left transition"
+                    >
+                      Detail
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onclick="closeAllRowMenus(); openFreelancerModal('${escapeAttr(fl.id)}')"
+                      class="w-full px-3.5 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 block text-left transition"
+                    >
+                      Edit
+                    </button>
+                    <div class="my-1 border-t border-slate-100"></div>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onclick="closeAllRowMenus(); openDeleteFreelancerModal('${escapeAttr(fl.id)}')"
+                      class="w-full px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 block text-left transition"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleRowMenu(event, freelancerId) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById(`rowMenu-${freelancerId}`);
+      const btn = event?.currentTarget;
+      const wasOpen = menu && !menu.classList.contains("hidden");
+      closeAllRowMenus();
+      if (menu && !wasOpen) {
+        menu.classList.remove("hidden");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    function closeAllRowMenus() {
+      document.querySelectorAll(".row-action-menu").forEach((el) => el.classList.add("hidden"));
+      document.querySelectorAll('[aria-label="Aksi"]').forEach((el) => el.setAttribute("aria-expanded", "false"));
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-row-menu]")) {
+        closeAllRowMenus();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllRowMenus();
+      }
+    });
+
+    // =========================================================
+    // ENDING & RENEWAL
+    // =========================================================
+    function setReminderScope(scope) {
+      reminderScope = scope;
+      renderReminders();
+    }
+
+    function updateReminderScopeTabStyles(counts) {
+      const order = ["ALL_CONTRACT", "RUNNING_SOON", "RUNNING", "ENDING_SOON", "EXPIRED"];
+      const inactiveClasses = {
+        ALL_CONTRACT: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-slate-700 border border-brand-200/80 hover:bg-brand-100/70 transition inline-flex items-center gap-1.5",
+        RUNNING_SOON: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition inline-flex items-center gap-1.5",
+        RUNNING: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition inline-flex items-center gap-1.5",
+        ENDING_SOON: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition inline-flex items-center gap-1.5",
+        EXPIRED: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition inline-flex items-center gap-1.5"
+      };
+
+      order.forEach((key) => {
+        const btn = document.getElementById(`scopeTab${key}`);
+        const badge = document.getElementById(`scopeBadge${key}`);
+        if (badge) badge.textContent = String(counts[key] ?? 0);
+        if (!btn) return;
+
+        if (key === reminderScope) {
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-2xs transition inline-flex items-center gap-1.5";
+          if (badge) badge.className = "px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-white/20 text-white tabular-nums";
+        } else {
+          btn.className = inactiveClasses[key];
+          if (badge) badge.className = "px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-white/80 text-slate-800 tabular-nums";
+        }
+      });
+    }
+
+    function getStageRank(stage) {
+      if (stage === "Running Soon") return 1;
+      if (stage === "Running") return 2;
+      if (stage === "Ending Soon") return 3;
+      if (stage === "Expired") return 4;
+      return 5;
+    }
+
+    function getFilteredReminderRows() {
+      const q = (document.getElementById("reminderSearchInput")?.value || "").trim().toLowerCase();
+      const entityFilter = document.getElementById("reminderEntityFilter")?.value || "ALL";
+      const positionFilter = document.getElementById("reminderPositionFilter")?.value || "ALL";
+      const decisionFilter = document.getElementById("reminderDecisionFilter")?.value || "ALL";
+      const showNonaktif = document.getElementById("reminderShowNonaktifToggle")?.checked ?? false;
+
+      const baseRows = [];
+      state.freelancers.forEach((fl) => {
+        const st = normalizeFreelancerStatus(fl.status);
+        if (!showNonaktif && st === "Nonaktif") return;
+        const sum = summarizeFreelancer(fl);
+
+        sum.evaluated.forEach((ct) => {
+          if (entityFilter !== "ALL" && ct.companyEntity !== entityFilter) return;
+          if (positionFilter !== "ALL" && ct.position !== positionFilter) return;
+          if (decisionFilter !== "ALL" && ct.renewalDecision !== decisionFilter) return;
+
+          if (q) {
+            const hay = `${fl.fullName} ${fl.freelancerId} ${fl.waContact} ${ct.projectName} ${ct.position} ${ct.companyEntity} ${ct.contractNumber}`.toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+
+          baseRows.push({
+            freelancerId: fl.id,
+            freelancerCode: fl.freelancerId,
+            fullName: fl.fullName,
+            freelancerStatus: st,
+            waContact: fl.waContact,
+            ...ct
+          });
+        });
+      });
+
+      const counts = {
+        ALL_CONTRACT: baseRows.length,
+        RUNNING_SOON: baseRows.filter((r) => r.lifecycleStage === "Running Soon").length,
+        RUNNING: baseRows.filter((r) => r.lifecycleStage === "Running").length,
+        ENDING_SOON: baseRows.filter((r) => r.lifecycleStage === "Ending Soon").length,
+        EXPIRED: baseRows.filter((r) => r.lifecycleStage === "Expired").length
+      };
+
+      const filtered = baseRows.filter((r) => {
+        if (reminderScope === "RUNNING_SOON") return r.lifecycleStage === "Running Soon";
+        if (reminderScope === "RUNNING") return r.lifecycleStage === "Running";
+        if (reminderScope === "ENDING_SOON") return r.lifecycleStage === "Ending Soon";
+        if (reminderScope === "EXPIRED") return r.lifecycleStage === "Expired";
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const rankDiff = getStageRank(a.lifecycleStage) - getStageRank(b.lifecycleStage);
+        if (rankDiff !== 0) return rankDiff;
+        if (a.lifecycleStage === "Running Soon" && b.lifecycleStage === "Running Soon") {
+          return (a.daysUntilStart ?? 99999) - (b.daysUntilStart ?? 99999);
+        }
+        return (a.daysRemaining ?? 99999) - (b.daysRemaining ?? 99999);
+      });
+
+      return { rows: filtered, counts };
+    }
+
+    function renderReminders() {
+      const { rows, counts } = getFilteredReminderRows();
+      updateReminderScopeTabStyles(counts);
+
+      const tbody = document.getElementById("reminderTableBody");
+      const emptyEl = document.getElementById("reminderEmptyState");
+
+      if (rows.length === 0) {
+        tbody.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      tbody.innerHTML = rows
+        .map((r) => {
+          let stageBadgeClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
+          let stageText = "Running";
+
+          if (r.lifecycleStage === "Running Soon") {
+            stageBadgeClass = "bg-sky-50 text-sky-800 border-sky-200";
+            stageText = r.daysUntilStart !== null && r.daysUntilStart > 0
+              ? `Running Soon (in ${r.daysUntilStart}d)`
+              : "Running Soon";
+          } else if (r.lifecycleStage === "Ending Soon") {
+            stageBadgeClass = "bg-amber-50 text-amber-800 border-amber-200";
+            stageText = r.daysRemaining !== null
+              ? `Ending Soon (${r.daysRemaining}d left)`
+              : "Ending Soon";
+          } else if (r.lifecycleStage === "Expired") {
+            stageBadgeClass = "bg-rose-50 text-rose-700 border-rose-200";
+            stageText = r.supersededByRenewal
+              ? "Expired (Renewed Successor Active)"
+              : (r.daysRemaining !== null ? `Expired (${Math.abs(r.daysRemaining)}d ago)` : "Expired");
+          } else {
+            stageBadgeClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
+            stageText = r.daysRemaining !== null ? `Running (${r.daysRemaining}d left)` : "Running";
+          }
+
+          const willRenewBadge = r.renewalDecision === "Will Renew"
+            ? `<span class="inline-block mt-1 ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">Will Renew</span>`
+            : "";
+
+          const safeLink = sanitizeUrl(r.contractLink);
+          const linkHtml = safeLink
+            ? `<a href="${escapeAttr(safeLink)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 ml-1 text-[11px] font-semibold text-brand-700 hover:underline">Contract ↗</a>`
+            : "";
+
+          const starsHtml = r.projectRating >= 1 && r.projectRating <= 5
+            ? `<span class="text-amber-500 font-bold tabular-nums">${"★".repeat(r.projectRating)}<span class="text-slate-300">${"★".repeat(5 - r.projectRating)}</span> <span class="text-xs text-slate-700 ml-1">${r.projectRating}/5</span></span>`
+            : `<span class="text-xs text-slate-400">—</span>`;
+
+          return `
+            <tr class="${r.freelancerStatus === "Nonaktif" ? "bg-slate-50/70 opacity-85 hover:opacity-100" : "hover:bg-brand-50/30"} transition">
+              <td class="py-3 px-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="openDetailDrawer('${escapeAttr(r.freelancerId)}')"
+                    class="font-semibold text-brand-700 hover:underline text-left"
+                  >
+                    ${escapeHtml(r.fullName)}
+                  </button>
+                  ${r.freelancerStatus === "Nonaktif" ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Nonaktif</span>` : ""}
+                </div>
+                <p class="text-[11px] text-slate-500 tabular-nums">${escapeHtml(r.waContact || "—")}</p>
+              </td>
+              <td class="py-3 px-3">
+                <p class="font-semibold text-slate-900">${escapeHtml(r.projectName || "Untitled Project")}</p>
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-brand-50 text-brand-800 border border-brand-200/70">
+                  ${escapeHtml(r.position || "—")}
+                </span>
+              </td>
+              <td class="py-3 px-3 text-xs text-slate-700">
+                ${escapeHtml(r.companyEntity || "—")}
+              </td>
+              <td class="py-3 px-3 text-xs tabular-nums">
+                <p class="font-mono text-slate-800">${escapeHtml(r.contractNumber || "No No.")}</p>
+                <p class="text-[11px] text-slate-500">${formatDate(r.startDate)} → ${formatDate(r.endDate)}</p>
+              </td>
+              <td class="py-3 px-3">
+                <div>${getRenewalBadge(r.renewalDecision)}</div>
+                <div class="mt-1">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${stageBadgeClass}">
+                    ${escapeHtml(stageText)}
+                  </span>${willRenewBadge}${linkHtml}
+                </div>
+                ${r.renewalNote ? `<p class="text-[11px] text-slate-500 mt-1 max-w-[220px] truncate" title="${escapeAttr(r.renewalNote)}">${escapeHtml(r.renewalNote)}</p>` : ""}
+              </td>
+              <td class="py-3 px-3">${starsHtml}</td>
+              <td class="py-3 px-3 text-right no-print">
+                <button
+                  type="button"
+                  onclick="openRenewalModal('${escapeAttr(r.freelancerId)}', '${escapeAttr(r.id)}')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 text-brand-800 hover:bg-brand-100 border border-brand-200 transition"
+                >
+                  Update
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function getRenewalBadge(decision) {
+      const d = normalizeRenewalDecision(decision);
+      if (d === "Will Renew") {
+        return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Will Renew</span>`;
+      }
+      if (d === "Renewed") {
+        return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200">Renewed</span>`;
+      }
+      if (d === "Not Renewed") {
+        return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Not Renewed</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Pending</span>`;
+    }
+
+    // =========================================================
+    // FEE & CLIENT RATE SHEETS
+    // =========================================================
+    function renderRates() {
+      const nameQ = (document.getElementById("rateFilterNameInput")?.value || "").trim().toLowerCase();
+      const specFilter = document.getElementById("rateFilterSpecialty")?.value || "ALL";
+      const showNonaktif = document.getElementById("rateShowNonaktifToggle")?.checked ?? false;
+
+      const filtered = state.freelancers.filter((fl) => {
+        const st = normalizeFreelancerStatus(fl.status);
+        if (!showNonaktif && st === "Nonaktif") return false;
+        const sum = summarizeFreelancer(fl);
+        if (specFilter !== "ALL" && !sum.specialties.includes(specFilter)) return false;
+        if (!nameQ) return true;
+        const cText = sum.evaluated.map((c) => `${c.projectName} ${c.position} ${c.companyEntity}`).join(" ");
+        const hay = `${fl.fullName} ${fl.freelancerId} ${sum.brands.join(" ")} ${fl.pitchNotes} ${cText}`.toLowerCase();
+        return hay.includes(nameQ);
+      });
+
+      let monthlyIDR = 0;
+      let projectIDR = 0;
+      filtered.forEach((fl) => {
+        const sum = summarizeFreelancer(fl);
+        monthlyIDR += sum.monthlyFeeIDR;
+        projectIDR += sum.projectRetainerFeeIDR;
+      });
+      const combinedIDR = monthlyIDR + projectIDR;
+
+      document.getElementById("rateMonthlyTotalIDR").textContent = monthlyIDR > 0 ? formatIDR(monthlyIDR) : "Rp 0";
+      document.getElementById("rateProjectTotalIDR").textContent = projectIDR > 0 ? formatIDR(projectIDR) : "Rp 0";
+      document.getElementById("rateCombinedTotalIDR").textContent = combinedIDR > 0 ? formatIDR(combinedIDR) : "Rp 0";
+      document.getElementById("rateFilteredTalentCount").textContent = `${filtered.length} talent card(s) displayed`;
+
+      const grid = document.getElementById("rateCardsGrid");
+      const emptyEl = document.getElementById("ratesEmptyState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map((fl) => {
+          const sum = summarizeFreelancer(fl);
+          const rowsHtml = sum.evaluated
+            .map(
+              (c) => `
+                <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-slate-100 last:border-b-0">
+                  <div class="min-w-0">
+                    <p class="font-semibold text-slate-800 truncate">${escapeHtml(c.projectName || "Project")}</p>
+                    <p class="text-[11px] text-slate-500">${escapeHtml(c.position || "—")} • ${escapeHtml(c.billingCycle)}</p>
+                  </div>
+                  <span class="font-bold text-slate-900 tabular-nums shrink-0">${formatIDR(c.feeAmount)}</span>
+                </div>
+              `
+            )
+            .join("");
+
+          const statusBadge = sum.isNonaktif
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Nonaktif</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Active</span>`;
+
+          return `
+            <div class="rounded-2xl border border-brand-200/80 ${sum.isNonaktif ? "bg-slate-50/80 opacity-85 hover:opacity-100" : "bg-white"} p-4 shadow-xs flex flex-col justify-between gap-4 transition">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-mono font-semibold text-slate-400">${escapeHtml(fl.freelancerId)}</span>
+                      ${statusBadge}
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 mt-0.5">
+                      <button type="button" onclick="openDetailDrawer('${escapeAttr(fl.id)}')" class="hover:text-brand-700 hover:underline text-left">
+                        ${escapeHtml(fl.fullName)}
+                      </button>
+                    </h3>
+                    <p class="text-xs text-brand-700 font-medium">${escapeHtml(sum.specialties.join(" • ") || "—")}</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Active Fee</span>
+                    <p class="text-sm font-bold text-emerald-700 tabular-nums">${sum.totalActiveFeeIDR > 0 ? formatIDR(sum.totalActiveFeeIDR) : "—"}</p>
+                  </div>
+                </div>
+
+                ${sum.brands.length > 0 ? `<p class="text-[11px] text-slate-500"><strong class="text-slate-700">Brands:</strong> ${escapeHtml(sum.brands.join(", "))}</p>` : ""}
+
+                <div class="rounded-xl bg-brand-50/50 border border-brand-100 px-3 py-1">
+                  ${rowsHtml}
+                </div>
+
+                ${fl.pitchNotes ? `<p class="text-xs text-slate-600 bg-brand-50/70 border border-brand-200/70 rounded-xl p-2.5">${escapeHtml(fl.pitchNotes)}</p>` : ""}
+              </div>
+
+              <button
+                type="button"
+                onclick="copyRateAndPitchCard('${escapeAttr(fl.id)}')"
+                class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition"
+              >
+                Copy Rate &amp; Pitch Card
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================
+    // DETAIL DRAWER
+    // =========================================================
+    function openDetailDrawer(freelancerId) {
+      const fl = state.freelancers.find((f) => f.id === freelancerId);
+      if (!fl) return;
+      activeDrawerFreelancerId = freelancerId;
+      renderDetailDrawerBody(freelancerId);
+      document.getElementById("detailDrawer").classList.remove("hidden");
+    }
+
+    function closeDetailDrawer() {
+      activeDrawerFreelancerId = null;
+      document.getElementById("detailDrawer").classList.add("hidden");
+    }
+
+    function editFromDetailDrawer(freelancerId) {
+      if (!freelancerId) return;
+      closeDetailDrawer();
+      openFreelancerModal(freelancerId);
+    }
+
+    function renderDetailDrawerBody(freelancerId) {
+      const fl = state.freelancers.find((f) => f.id === freelancerId);
+      if (!fl) return;
+      const sum = summarizeFreelancer(fl);
+
+      document.getElementById("drawerCode").textContent = fl.freelancerId || "FL-000";
+      document.getElementById("drawerName").textContent = fl.fullName || "Unnamed";
+      document.getElementById("drawerMeta").textContent =
+        `${sum.isNonaktif ? "Nonaktif" : "Active"} • ${sum.specialties.join(", ") || "No specialty"} • ${sum.contractCount} contract(s)`;
+
+      const safePortfolio = sanitizeUrl(fl.portfolioLink);
+      const specBadges = sum.specialties.length > 0
+        ? sum.specialties.map((s) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-800 border border-brand-200">${escapeHtml(s)}</span>`).join(" ")
+        : `<span class="text-slate-400">—</span>`;
+
+      const brandBadges = sum.brands.length > 0
+        ? sum.brands.map((b) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(b)}</span>`).join(" ")
+        : `<span class="text-slate-400">—</span>`;
+
+      const contractsHtml = sum.evaluated
+        .map((ct, idx) => {
+          const safeContractLink = sanitizeUrl(ct.contractLink);
+          const ratingHtml = ct.projectRating >= 1 && ct.projectRating <= 5
+            ? `<span class="text-amber-500 font-bold tabular-nums">${"★".repeat(ct.projectRating)}<span class="text-slate-300">${"★".repeat(5 - ct.projectRating)}</span></span> <span class="text-xs font-semibold text-slate-700">${ct.projectRating}/5</span>`
+            : `<span class="text-xs text-slate-400">Not rated</span>`;
+
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Contract #${idx + 1}</span>
+                  <h5 class="text-sm font-bold text-slate-900">${escapeHtml(ct.projectName || "Untitled Project")}</h5>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-brand-50 text-brand-800">${escapeHtml(ct.position || "—")}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(ct.companyEntity || "—")}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-50 text-slate-700 border border-slate-200">${escapeHtml(ct.lifecycleStage)}</span>
+                    ${getRenewalBadge(ct.renewalDecision)}
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="openRenewalModal('${escapeAttr(fl.id)}', '${escapeAttr(ct.id)}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition"
+                  >
+                    Update Renewal / Rating
+                  </button>
+                  <button
+                    type="button"
+                    onclick="confirmDeleteContract('${escapeAttr(fl.id)}', '${escapeAttr(ct.id)}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
+                <div><span class="text-slate-500">Contract No.:</span> <strong class="font-mono text-slate-800">${escapeHtml(ct.contractNumber || "—")}</strong></div>
+                <div><span class="text-slate-500">Period:</span> <strong class="text-slate-800 tabular-nums">${formatDate(ct.startDate)} → ${formatDate(ct.endDate)}</strong></div>
+                <div><span class="text-slate-500">Fee:</span> <strong class="text-emerald-700 tabular-nums">${formatIDR(ct.feeAmount)}</strong> <span class="text-slate-500">(${escapeHtml(ct.billingCycle)})</span></div>
+                <div><span class="text-slate-500">Rating:</span> ${ratingHtml}</div>
+              </div>
+
+              ${safeContractLink ? `<a href="${escapeAttr(safeContractLink)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-brand-700 hover:underline">Open Contract Link ↗</a>` : ""}
+              ${ct.renewalNote ? `<p class="text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5"><strong>Renewal / Reason Note:</strong> ${escapeHtml(ct.renewalNote)}</p>` : ""}
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("detailDrawerBody").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="editFromDetailDrawer('${escapeAttr(fl.id)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-brand-800 bg-brand-100 hover:bg-brand-200/80 border border-brand-200 transition"
+          >
+            Edit
+          </button>
+
+          <button
+            type="button"
+            onclick="openFreelancerModal('${escapeAttr(fl.id)}', true)"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition"
+          >
+            + Add Contract
+          </button>
+
+          <button
+            type="button"
+            onclick="openDeleteFreelancerModal('${escapeAttr(fl.id)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition"
+          >
+            Hapus Freelance
+          </button>
+        </div>
+
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/50 p-4 space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><span class="text-slate-500">ID:</span> <strong class="font-mono text-slate-900">${escapeHtml(fl.freelancerId)}</strong></div>
+            <div>
+              <span class="text-slate-500">Status:</span>
+              <strong class="${sum.isNonaktif ? "text-slate-700" : "text-emerald-700"}">${sum.isNonaktif ? "Nonaktif" : "Active"}</strong>
+              ${sum.isNonaktif && fl.inactiveReason ? `<span class="text-slate-500"> — ${escapeHtml(fl.inactiveReason)}</span>` : ""}
+            </div>
+            <div><span class="text-slate-500">Kontak WA:</span> <strong class="text-slate-900 tabular-nums">${escapeHtml(fl.waContact || "—")}</strong></div>
+            <div><span class="text-slate-500">Email:</span> <strong class="text-slate-900">${escapeHtml(fl.email || "—")}</strong></div>
+            <div><span class="text-slate-500">Portfolio:</span> ${safePortfolio ? `<a href="${escapeAttr(safePortfolio)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 font-semibold hover:underline">${escapeHtml(fl.portfolioLink)}</a>` : `<span class="text-slate-400">—</span>`}</div>
+          </div>
+
+          <div class="pt-2 border-t border-brand-200/60 space-y-1.5">
+            <span class="block text-[11px] font-semibold text-slate-500">Spesialis</span>
+            <div class="flex flex-wrap gap-1.5">${specBadges}</div>
+          </div>
+
+          <div class="pt-2 border-t border-brand-200/60 space-y-1.5">
+            <span class="block text-[11px] font-semibold text-slate-500">Brands / Entities</span>
+            <div class="flex flex-wrap gap-1.5">${brandBadges}</div>
+          </div>
+
+          <div class="pt-2 border-t border-brand-200/60 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-800">Client Pitch &amp; Scope Notes</span>
+              <button
+                type="button"
+                onclick="copyPitchNotes('${escapeAttr(fl.id)}')"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-brand-700 border border-brand-200 hover:bg-brand-100/60 transition"
+              >
+                Copy Pitch Notes
+              </button>
+            </div>
+            <p class="text-slate-700 leading-relaxed whitespace-pre-line">${fl.pitchNotes ? escapeHtml(fl.pitchNotes) : `<span class="text-slate-400 italic">No Client Pitch & Scope Notes yet. Click Edit to add.</span>`}</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Contracts (${sum.contractCount})</h4>
+          ${contractsHtml}
+        </div>
+      `;
+    }
+
+    function copyPitchNotes(freelancerId) {
+      const fl = state.freelancers.find((f) => f.id === freelancerId);
+      if (!fl) return;
+      if (!fl.pitchNotes) {
+        showToast("No pitch notes saved yet", "error");
+        return;
+      }
+      copyPlainText(fl.pitchNotes);
+      showToast(`Copied pitch notes for ${fl.fullName}`);
+    }
+
+    function copyPitchFromEditor() {
+      const txt = String(document.getElementById("fPitchScopeNotes")?.value || "").trim();
+      if (!txt) {
+        showToast("Enter pitch & scope notes first", "error");
+        return;
+      }
+      copyPlainText(txt);
+      showToast("Copied pitch & scope notes");
+    }
+
+    // =========================================================
+    // ADD / EDIT FREELANCER MODAL
+    // =========================================================
+    function getNextFreelancerCode() {
+      let maxN = 0;
+      state.freelancers.forEach((f) => {
+        const m = String(f.freelancerId || "").match(/FL-(\d+)/i);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (Number.isFinite(n) && n > maxN) maxN = n;
+        }
+      });
+      return "FL-" + String(maxN + 1).padStart(3, "0");
+    }
+
+    function toggleModalInactiveReason() {
+      const st = document.getElementById("fStatus")?.value;
+      const grp = document.getElementById("modalInactiveReasonGroup");
+      if (grp) grp.classList.toggle("hidden", st !== "Nonaktif");
+    }
+
+    function openFreelancerModal(freelancerId = null, appendNewContract = false) {
+      const form = document.getElementById("freelancerForm");
+      form.reset();
+
+      const statusSec = document.getElementById("editOnlyStatusSection");
+      const pitchSection = document.getElementById("editPitchNotesSection");
+      const container = document.getElementById("modalContractRowsContainer");
+      container.innerHTML = "";
+
+      if (freelancerId) {
+        const fl = state.freelancers.find((f) => f.id === freelancerId);
+        if (!fl) return;
+
+        document.getElementById("freelancerModalTitle").textContent = "Edit Freelancer";
+        document.getElementById("freelancerModalSubtitle").textContent = `Editing ${fl.freelancerId} • ${fl.fullName}`;
+        document.getElementById("editingFreelancerId").value = fl.id;
+        document.getElementById("fFreelancerId").value = fl.freelancerId || getNextFreelancerCode();
+        document.getElementById("fFullName").value = fl.fullName || "";
+        document.getElementById("fWhatsApp").value = fl.waContact || "";
+        document.getElementById("fEmail").value = fl.email || "";
+        document.getElementById("fPortfolioUrl").value = fl.portfolioLink || "";
+        document.getElementById("fStatus").value = normalizeFreelancerStatus(fl.status);
+        document.getElementById("fInactiveReason").value = fl.inactiveReason || "";
+        document.getElementById("fPitchScopeNotes").value = fl.pitchNotes || "";
+
+        statusSec.classList.remove("hidden");
+        pitchSection.classList.remove("hidden");
+
+        modalSelectedSpecialties = Array.isArray(fl.specialties) ? [...fl.specialties] : [];
+        modalSelectedBrands = Array.isArray(fl.brands) ? [...fl.brands] : [];
+
+        const list = Array.isArray(fl.contracts) && fl.contracts.length > 0 ? [...fl.contracts] : [makeContract()];
+        if (appendNewContract) list.push(makeContract());
+        list.forEach((ct) => addContractRow(ct));
+      } else {
+        document.getElementById("freelancerModalTitle").textContent = "+ Add Freelancer";
+        document.getElementById("freelancerModalSubtitle").textContent = "Select specialties and add 1–5+ contracts";
+        document.getElementById("editingFreelancerId").value = "";
+        document.getElementById("fFreelancerId").value = getNextFreelancerCode();
+        document.getElementById("fStatus").value = "Active";
+        document.getElementById("fInactiveReason").value = "";
+        document.getElementById("fPitchScopeNotes").value = "";
+
+        statusSec.classList.add("hidden");
+        pitchSection.classList.add("hidden");
+
+        modalSelectedSpecialties = [];
+        modalSelectedBrands = [];
+        addContractRow(makeContract());
+      }
+
+      toggleModalInactiveReason();
+      renderModalSpecialtyChips();
+      renderModalBrandChips();
+      document.getElementById("freelancerModal").classList.remove("hidden");
+    }
+
+    function closeFreelancerModal() {
+      document.getElementById("freelancerModal").classList.add("hidden");
+    }
+
+    function renderModalSpecialtyChips() {
+      const container = document.getElementById("modalSpecialtyChips");
+      const badge = document.getElementById("modalSpecialtyCountBadge");
+      if (!container) return;
+
+      const allSpecs = Array.from(new Set([...state.specialties, ...modalSelectedSpecialties]));
+      container.innerHTML = allSpecs
+        .map((sp) => {
+          const active = modalSelectedSpecialties.includes(sp);
+          return `
+            <button
+              type="button"
+              onclick="toggleModalSpecialty('${escapeAttr(sp)}')"
+              class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                active
+                  ? "bg-brand-600 text-white border-brand-600 shadow-2xs"
+                  : "bg-white text-slate-700 border-slate-200 hover:border-brand-300"
+              }"
+            >
+              ${escapeHtml(sp)} ${active ? "✓" : ""}
+            </button>
+          `;
+        })
+        .join("");
+
+      if (badge) badge.textContent = `${modalSelectedSpecialties.length} selected`;
+    }
+
+    function toggleModalSpecialty(sp) {
+      if (modalSelectedSpecialties.includes(sp)) {
+        modalSelectedSpecialties = modalSelectedSpecialties.filter((x) => x !== sp);
+      } else {
+        modalSelectedSpecialties.push(sp);
+      }
+      renderModalSpecialtyChips();
+    }
+
+    function addNewSpecialtyInline() {
+      const input = document.getElementById("modalNewSpecialtyInput");
+      const val = String(input?.value || "").trim();
+      if (!val) {
+        showToast("Enter a new specialty name", "error");
+        return;
+      }
+      if (!state.specialties.some((s) => s.toLowerCase() === val.toLowerCase())) {
+        state.specialties.push(val);
+      }
+      if (!modalSelectedSpecialties.includes(val)) {
+        modalSelectedSpecialties.push(val);
+      }
+      input.value = "";
+      saveState();
+      refreshFilters();
+      renderModalSpecialtyChips();
+      showToast(`Added specialty "${val}"`);
+    }
+
+    function renderModalBrandChips() {
+      const container = document.getElementById("modalBrandChips");
+      const badge = document.getElementById("modalBrandsCountBadge");
+      if (!container) return;
+
+      const allBrands = Array.from(new Set([...state.entities, ...modalSelectedBrands]));
+      container.innerHTML = allBrands
+        .map((br) => {
+          const active = modalSelectedBrands.includes(br);
+          return `
+            <button
+              type="button"
+              onclick="toggleModalBrand('${escapeAttr(br)}')"
+              class="px-3 py-1 rounded-full text-xs font-medium border transition ${
+                active
+                  ? "bg-brand-700 text-white border-brand-700 shadow-2xs"
+                  : "bg-white text-slate-700 border-slate-200 hover:border-brand-300"
+              }"
+            >
+              ${escapeHtml(br)} ${active ? "✓" : ""}
+            </button>
+          `;
+        })
+        .join("");
+
+      if (badge) badge.textContent = `${modalSelectedBrands.length} selected`;
+    }
+
+    function toggleModalBrand(br) {
+      if (modalSelectedBrands.includes(br)) {
+        modalSelectedBrands = modalSelectedBrands.filter((x) => x !== br);
+      } else {
+        modalSelectedBrands.push(br);
+      }
+      renderModalBrandChips();
+    }
+
+    function addCustomBrandTag() {
+      const input = document.getElementById("modalCustomBrandInput");
+      const val = String(input?.value || "").trim();
+      if (!val) {
+        showToast("Enter a brand or entity name", "error");
+        return;
+      }
+      if (!modalSelectedBrands.includes(val)) {
+        modalSelectedBrands.push(val);
+      }
+      input.value = "";
+      renderModalBrandChips();
+      showToast(`Added brand "${val}"`);
+    }
+
+    function addContractRow(contractData = {}) {
+      const ct = makeContract(contractData);
+      const container = document.getElementById("modalContractRowsContainer");
+      const idx = container.children.length + 1;
+
+      const entityOpts = state.entities
+        .map((ent) => `<option value="${escapeAttr(ent)}" ${ct.companyEntity === ent ? "selected" : ""}>${escapeHtml(ent)}</option>`)
+        .join("");
+
+      const cycleOpts = BILLING_CYCLES
+        .map((bc) => `<option value="${escapeAttr(bc)}" ${ct.billingCycle === bc ? "selected" : ""}>${escapeHtml(bc)}</option>`)
+        .join("");
+
+      const decisionOpts = RENEWAL_DECISIONS
+        .map((rd) => `<option value="${escapeAttr(rd)}" ${ct.renewalDecision === rd ? "selected" : ""}>${escapeHtml(rd)}</option>`)
+        .join("");
+
+      const ratingOpts = [0, 1, 2, 3, 4, 5]
+        .map((r) => `<option value="${r}" ${ct.projectRating === r ? "selected" : ""}>${r === 0 ? "No Rating" : `${r} ★`}</option>`)
+        .join("");
+
+      const isRenewed = ct.renewalDecision === "Renewed";
+
+      const row = document.createElement("div");
+      row.className = "modal-contract-row rounded-2xl border border-brand-200/80 bg-brand-50/40 p-4 space-y-3";
+      row.dataset.contractId = ct.id;
+      row.dataset.chainId = ct.chainId || ("chain-" + ct.id);
+      row.dataset.renewedFromId = ct.renewedFromId || "";
+
+      row.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="modal-contract-label text-xs font-bold text-slate-700">Contract #${idx}</span>
+          <button
+            type="button"
+            onclick="removeContractRow(this)"
+            class="text-xs font-semibold text-rose-600 hover:text-rose-800"
+          >
+            Remove
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Project / Title *</label>
+            <input type="text" class="mc-project w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.projectName)}" placeholder="Project Name" required />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Position / Role *</label>
+            <input type="text" class="mc-position w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.position)}" placeholder="e.g., SMO, Graphic Designer" required />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Company Entity</label>
+            <select class="mc-entity w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl">${entityOpts}</select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Contract Number</label>
+            <input type="text" class="mc-number w-full px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.contractNumber)}" placeholder="PKWT-..." />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Start Date</label>
+            <input type="date" class="mc-start w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.startDate)}" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">End Date</label>
+            <input type="date" class="mc-end w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.endDate)}" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Contract Link</label>
+            <input type="url" class="mc-link w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.contractLink)}" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Fee / Rate (IDR)</label>
+            <input type="number" min="0" step="1000" class="mc-fee w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl tabular-nums" value="${escapeAttr(ct.feeAmount)}" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Billing Cycle</label>
+            <select class="mc-cycle w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl">${cycleOpts}</select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Renewal Decision</label>
+            <select class="mc-decision w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" onchange="onModalRowDecisionChange(this)">${decisionOpts}</select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Rating (1–5)</label>
+            <select class="mc-rating w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl">${ratingOpts}</select>
+          </div>
+        </div>
+
+        <div class="mc-renewed-panel ${isRenewed ? "" : "hidden"} rounded-xl border border-sky-200 bg-sky-50/60 p-3 space-y-2.5">
+          <p class="text-[11px] font-bold text-sky-950">Renewed Succession Details (Required: New Start Date, New End Date &amp; New Contract Link)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-700 mb-1">New Start Date *</label>
+              <input type="date" class="mc-new-start w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg" value="${escapeAttr(ct.startDate)}" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-700 mb-1">New End Date *</label>
+              <input type="date" class="mc-new-end w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg" value="${escapeAttr(ct.endDate)}" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-700 mb-1">New Contract Link *</label>
+              <input type="url" class="mc-new-link w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg" value="${escapeAttr(ct.contractLink)}" placeholder="https://..." />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-700 mb-1">New Contract No.</label>
+              <input type="text" class="mc-new-number w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg" value="${escapeAttr(ct.contractNumber)}" placeholder="Optional" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-700 mb-1">Renewal / Reason Note</label>
+          <input type="text" class="mc-note w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.renewalNote)}" placeholder="Reason or notes..." />
+        </div>
+      `;
+
+      container.appendChild(row);
+      renumberContractRows();
+    }
+
+    function onModalRowDecisionChange(selectEl) {
+      const row = selectEl?.closest(".modal-contract-row");
+      if (!row) return;
+      const isRenewed = normalizeRenewalDecision(selectEl.value) === "Renewed";
+      const panel = row.querySelector(".mc-renewed-panel");
+      if (panel) panel.classList.toggle("hidden", !isRenewed);
+
+      if (isRenewed) {
+        const sVal = row.querySelector(".mc-start")?.value || "";
+        const eVal = row.querySelector(".mc-end")?.value || "";
+        const lVal = row.querySelector(".mc-link")?.value || "";
+        const nVal = row.querySelector(".mc-number")?.value || "";
+        const ns = row.querySelector(".mc-new-start");
+        const ne = row.querySelector(".mc-new-end");
+        const nl = row.querySelector(".mc-new-link");
+        const nn = row.querySelector(".mc-new-number");
+        if (ns && !ns.value && sVal) ns.value = sVal;
+        if (ne && !ne.value && eVal) ne.value = eVal;
+        if (nl && !nl.value && lVal) nl.value = lVal;
+        if (nn && !nn.value && nVal) nn.value = nVal;
+      }
+    }
+
+    function removeContractRow(btn) {
+      const container = document.getElementById("modalContractRowsContainer");
+      if (container.children.length <= 1) {
+        showToast("At least 1 contract row is required", "error");
+        return;
+      }
+      const row = btn.closest(".modal-contract-row");
+      if (row) row.remove();
+      renumberContractRows();
+    }
+
+    function renumberContractRows() {
+      document.querySelectorAll("#modalContractRowsContainer .modal-contract-row").forEach((row, i) => {
+        const lbl = row.querySelector(".modal-contract-label");
+        if (lbl) lbl.textContent = `Contract #${i + 1}`;
+      });
+    }
+
+    function handleFreelancerFormSubmit(event) {
+      event.preventDefault();
+      try {
+        const editingId = document.getElementById("editingFreelancerId").value.trim();
+        const code = document.getElementById("fFreelancerId").value.trim() || getNextFreelancerCode();
+        const name = document.getElementById("fFullName").value.trim();
+        const wa = document.getElementById("fWhatsApp").value.trim();
+        const email = document.getElementById("fEmail").value.trim();
+        const portfolio = document.getElementById("fPortfolioUrl").value.trim();
+        const status = editingId ? normalizeFreelancerStatus(document.getElementById("fStatus").value) : "Active";
+        const inactiveReason = status === "Nonaktif" ? document.getElementById("fInactiveReason").value.trim() : "";
+        const pitchNotes = editingId ? document.getElementById("fPitchScopeNotes").value.trim() : "";
+
+        if (!name || !wa) {
+          showToast("Name and WhatsApp are required", "error");
+          return;
+        }
+
+        const existingFl = editingId ? state.freelancers.find((f) => f.id === editingId) : null;
+        const prevMap = new Map(((existingFl && existingFl.contracts) || []).map((c) => [c.id, c]));
+
+        const rowEls = Array.from(document.querySelectorAll("#modalContractRowsContainer .modal-contract-row"));
+        const builtContracts = [];
+
+        for (let i = 0; i < rowEls.length; i++) {
+          const row = rowEls[i];
+          const cId = row.dataset.contractId;
+          const prev = prevMap.get(cId);
+          const chainId = row.dataset.chainId || (prev && prev.chainId) || ("chain-" + cId);
+          const projectName = row.querySelector(".mc-project")?.value || "";
+          const position = row.querySelector(".mc-position")?.value || "";
+          const companyEntity = row.querySelector(".mc-entity")?.value || "";
+          const contractNumber = row.querySelector(".mc-number")?.value || "";
+          let startDate = row.querySelector(".mc-start")?.value || "";
+          let endDate = row.querySelector(".mc-end")?.value || "";
+          let contractLink = row.querySelector(".mc-link")?.value || "";
+          const feeAmount = row.querySelector(".mc-fee")?.value || 0;
+          const billingCycle = row.querySelector(".mc-cycle")?.value || "Monthly";
+          const decision = normalizeRenewalDecision(row.querySelector(".mc-decision")?.value || "Pending");
+          const rating = parseInt(row.querySelector(".mc-rating")?.value || "0", 10) || 0;
+          const note = row.querySelector(".mc-note")?.value || "";
+
+          if (decision === "Not Renewed") {
+            if (!(rating >= 1 && rating <= 5)) {
+              showToast(`Please select a 1–5 star rating for Not Renewed contract "${projectName || position}"`, "error");
+              return;
+            }
+            if (!note.trim()) {
+              showToast(`Please enter a reason note for Not Renewed contract "${projectName || position}"`, "error");
+              return;
+            }
+          }
+
+          if (decision === "Renewed") {
+            const newStart = String(row.querySelector(".mc-new-start")?.value || "").trim();
+            const newEnd = String(row.querySelector(".mc-new-end")?.value || "").trim();
+            const newLink = String(row.querySelector(".mc-new-link")?.value || "").trim();
+            const newNo = String(row.querySelector(".mc-new-number")?.value || "").trim();
+
+            if (!newStart || !newEnd || !newLink) {
+              showToast(`For "${projectName || position}" (Renewed), New Start Date, New End Date, and New Contract Link are required`, "error");
+              return;
+            }
+
+            const scheduleChanged = Boolean(
+              prev &&
+              (prev.startDate !== newStart || prev.endDate !== newEnd || prev.contractLink !== newLink) &&
+              (prev.startDate || prev.endDate)
+            );
+
+            if (scheduleChanged) {
+              builtContracts.push(
+                makeContract({
+                  ...prev,
+                  chainId,
+                  renewalDecision: "Renewed",
+                  projectRating: rating >= 1 && rating <= 5 ? rating : prev.projectRating,
+                  renewalNote: note.trim() || prev.renewalNote
+                })
+              );
+
+              builtContracts.push(
+                makeContract({
+                  id: "ctr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6) + "-" + i,
+                  chainId,
+                  renewedFromId: prev.id,
+                  projectName,
+                  position,
+                  companyEntity,
+                  contractNumber: newNo || contractNumber,
+                  startDate: newStart,
+                  endDate: newEnd,
+                  contractLink: newLink,
+                  feeAmount,
+                  billingCycle,
+                  renewalDecision: "Renewed",
+                  projectRating: rating,
+                  renewalNote: note.trim()
+                })
+              );
+              continue;
+            }
+
+            startDate = newStart;
+            endDate = newEnd;
+            contractLink = newLink;
+            if (newNo) row.querySelector(".mc-number").value = newNo;
+          }
+
+          builtContracts.push(
+            makeContract({
+              id: cId,
+              chainId,
+              renewedFromId: row.dataset.renewedFromId || (prev && prev.renewedFromId) || "",
+              projectName,
+              position,
+              companyEntity,
+              contractNumber: (decision === "Renewed" ? row.querySelector(".mc-new-number")?.value : contractNumber) || contractNumber,
+              startDate,
+              endDate,
+              contractLink,
+              feeAmount,
+              billingCycle,
+              renewalDecision: decision,
+              projectRating: rating,
+              renewalNote: note.trim()
+            })
+          );
+        }
+
+        if (editingId) {
+          const idx = state.freelancers.findIndex((f) => f.id === editingId);
+          if (idx >= 0) {
+            state.freelancers[idx] = makeFreelancer(
+              {
+                ...state.freelancers[idx],
+                freelancerId: code,
+                fullName: name,
+                status,
+                inactiveReason,
+                waContact: wa,
+                email,
+                portfolioLink: portfolio,
+                specialties: [...modalSelectedSpecialties],
+                brands: [...modalSelectedBrands],
+                pitchNotes,
+                contracts: builtContracts
+              },
+              idx
+            );
+          }
+          showToast(`Updated ${name}`);
+        } else {
+          const created = makeFreelancer(
+            {
+              freelancerId: code,
+              fullName: name,
+              status: "Active",
+              inactiveReason: "",
+              waContact: wa,
+              email,
+              portfolioLink: portfolio,
+              specialties: [...modalSelectedSpecialties],
+              brands: [...modalSelectedBrands],
+              pitchNotes: "",
+              contracts: builtContracts
+            },
+            state.freelancers.length
+          );
+          state.freelancers.push(created);
+          showToast(`Added ${name}`);
+        }
+
+        saveState();
+        refreshFilters();
+        renderAll();
+        closeFreelancerModal();
+      } catch (err) {
+        console.error("Failed to save freelancer:", err);
+        showToast("Error saving freelancer", "error");
+      }
+    }
+
+    // =========================================================
+    // RENEWAL & 1–5 STAR RATING MODAL
+    // =========================================================
+    function openRenewalModal(freelancerId, contractId) {
+      const fl = state.freelancers.find((f) => f.id === freelancerId);
+      const ct = fl ? (fl.contracts || []).find((c) => c.id === contractId) : null;
+      if (!fl || !ct) return;
+
+      document.getElementById("renewalModalFreelancerId").value = fl.id;
+      document.getElementById("renewalModalContractId").value = ct.id;
+      document.getElementById("renewalModalSubtitle").textContent =
+        `${fl.fullName} • ${ct.projectName || "Project"} (${ct.position || "—"})`;
+
+      document.getElementById("renewalModalDecision").value = normalizeRenewalDecision(ct.renewalDecision);
+      document.getElementById("renewalModalNewStartDate").value = ct.startDate || "";
+      document.getElementById("renewalModalNewEndDate").value = ct.endDate || "";
+      document.getElementById("renewalModalNewLink").value = ct.contractLink || "";
+      document.getElementById("renewalModalNewNumber").value = ct.contractNumber || "";
+      document.getElementById("renewalModalNote").value = ct.renewalNote || "";
+
+      setRenewalModalStars(ct.projectRating || 0);
+      onRenewalModalDecisionChange();
+      document.getElementById("renewalModal").classList.remove("hidden");
+    }
+
+    function closeRenewalModal() {
+      document.getElementById("renewalModal").classList.add("hidden");
+    }
+
+    function setRenewalModalStars(val) {
+      const n = Number(val) || 0;
+      document.getElementById("renewalModalStarValue").value = String(n);
+      document.getElementById("renewalModalStarLabel").textContent =
+        n >= 1 && n <= 5 ? STAR_LABELS[n] : "Not rated";
+
+      document.querySelectorAll("#renewalModal .rm-star").forEach((btn) => {
+        const starVal = parseInt(btn.dataset.star, 10);
+        if (starVal <= n) {
+          btn.classList.remove("text-slate-300");
+          btn.classList.add("text-amber-400");
+        } else {
+          btn.classList.remove("text-amber-400");
+          btn.classList.add("text-slate-300");
+        }
+      });
+    }
+
+    function onRenewalModalDecisionChange() {
+      const decision = document.getElementById("renewalModalDecision").value;
+      const isNotRenewed = decision === "Not Renewed";
+      const isRenewed = decision === "Renewed";
+
+      document.getElementById("renewalModalRatingReq").classList.toggle("hidden", !isNotRenewed);
+      document.getElementById("renewalModalNoteReq").classList.toggle("hidden", !isNotRenewed);
+      document.getElementById("renewalModalRenewedBox").classList.toggle("hidden", !isRenewed);
+    }
+
+    function handleRenewalModalSubmit(event) {
+      event.preventDefault();
+      const flId = document.getElementById("renewalModalFreelancerId").value;
+      const ctId = document.getElementById("renewalModalContractId").value;
+      const decision = normalizeRenewalDecision(document.getElementById("renewalModalDecision").value);
+      const rating = parseInt(document.getElementById("renewalModalStarValue").value, 10) || 0;
+      const note = document.getElementById("renewalModalNote").value.trim();
+
+      const newStart = String(document.getElementById("renewalModalNewStartDate")?.value || "").trim();
+      const newEnd = String(document.getElementById("renewalModalNewEndDate")?.value || "").trim();
+      const newLink = String(document.getElementById("renewalModalNewLink")?.value || "").trim();
+      const newNo = String(document.getElementById("renewalModalNewNumber")?.value || "").trim();
+
+      if (decision === "Not Renewed") {
+        if (!(rating >= 1 && rating <= 5)) {
+          showToast("Please select a 1–5 star rating for Not Renewed", "error");
+          return;
+        }
+        if (!note) {
+          showToast("Please enter a reason note for Not Renewed", "error");
+          return;
+        }
+      }
+
+      if (decision === "Renewed") {
+        if (!newStart || !newEnd || !newLink) {
+          showToast("New Start Date, New End Date, and New Contract Link are required when Renewed", "error");
+          return;
+        }
+      }
+
+      const fl = state.freelancers.find((f) => f.id === flId);
+      const ct = fl ? (fl.contracts || []).find((c) => c.id === ctId) : null;
+      if (!fl || !ct) return;
+
+      if (decision === "Renewed") {
+        const chainId = ct.chainId || ("chain-" + ct.id);
+        ct.chainId = chainId;
+        ct.renewalDecision = "Renewed";
+        if (rating >= 1 && rating <= 5) ct.projectRating = rating;
+        if (note) ct.renewalNote = note;
+
+        const scheduleChanged =
+          ct.startDate !== newStart ||
+          ct.endDate !== newEnd ||
+          ct.contractLink !== newLink;
+
+        if (scheduleChanged && (ct.startDate || ct.endDate)) {
+          const successor = makeContract({
+            chainId,
+            renewedFromId: ct.id,
+            projectName: ct.projectName,
+            position: ct.position,
+            companyEntity: ct.companyEntity,
+            contractNumber: newNo || ct.contractNumber,
+            startDate: newStart,
+            endDate: newEnd,
+            contractLink: newLink,
+            feeAmount: ct.feeAmount,
+            billingCycle: ct.billingCycle,
+            renewalDecision: "Renewed",
+            projectRating: rating >= 1 && rating <= 5 ? rating : ct.projectRating,
+            renewalNote: note || ct.renewalNote
+          });
+          const pos = fl.contracts.findIndex((c) => c.id === ctId);
+          fl.contracts.splice(pos + 1, 0, successor);
+        } else {
+          ct.startDate = newStart;
+          ct.endDate = newEnd;
+          ct.contractLink = newLink;
+          if (newNo) ct.contractNumber = newNo;
+          if (note) ct.renewalNote = note;
+        }
+      } else {
+        ct.renewalDecision = decision;
+        if (rating >= 1 && rating <= 5) ct.projectRating = rating;
+        ct.renewalNote = note;
+      }
+
+      saveState();
+      renderAll();
+      closeRenewalModal();
+      showToast(`Updated renewal for ${fl.fullName}`);
+    }
+
+    // =========================================================
+    // HAPUS FREELANCE & CONTRACT CONFIRMATION
+    // =========================================================
+    function openDeleteFreelancerModal(freelancerId) {
+      const fl = state.freelancers.find((f) => f.id === freelancerId);
+      if (!fl) return;
+      const cCount = Array.isArray(fl.contracts) ? fl.contracts.length : 0;
+
+      document.getElementById("deleteFreelancerDetails").innerHTML = `
+        <p><strong>Nama:</strong> ${escapeHtml(fl.fullName || "Unnamed")}</p>
+        <p><strong>ID:</strong> <span class="font-mono">${escapeHtml(fl.freelancerId)}</span></p>
+        <p><strong>Jumlah Kontrak:</strong> ${cCount} kontrak</p>
+      `;
+
+      document.getElementById("confirmDeleteFreelancerBtn").onclick = () => {
+        state.freelancers = state.freelancers.filter((f) => f.id !== freelancerId);
+        if (activeDrawerFreelancerId === freelancerId) closeDetailDrawer();
+        closeDeleteFreelancerModal();
+        saveState();
+        refreshFilters();
+        renderAll();
+        showToast(`Deleted ${fl.fullName || "freelancer"}`);
+      };
+
+      document.getElementById("deleteFreelancerModal").classList.remove("hidden");
+    }
+
+    function closeDeleteFreelancerModal() {
+      document.getElementById("deleteFreelancerModal").classList.add("hidden");
+    }
+
+    function confirmDeleteContract(freelancerId, contractId) {
+      const fl = state.freelancers.find((f) => f.id === freelancerId);
+      const ct = fl ? (fl.contracts || []).find((c) => c.id === contractId) : null;
+      if (!fl || !ct) return;
+
+      openGenericConfirm(
+        "Delete Contract",
+        `Delete contract "${ct.projectName || "Untitled Project"}" (${ct.position || "—"}) for ${fl.fullName}?`,
+        () => {
+          if (fl.contracts.length <= 1) {
+            showToast("Freelancer must keep at least 1 contract, or use Hapus Freelance", "error");
+            return;
+          }
+          fl.contracts = fl.contracts.filter((c) => c.id !== contractId);
+          saveState();
+          refreshFilters();
+          renderAll();
+          showToast("Contract deleted");
+        }
+      );
+    }
+
+    function openGenericConfirm(title, message, onConfirm) {
+      genericConfirmFn = onConfirm;
+      document.getElementById("genericConfirmTitle").textContent = title;
+      document.getElementById("genericConfirmMessage").textContent = message;
+      document.getElementById("genericConfirmActionBtn").onclick = () => {
+        const fn = genericConfirmFn;
+        closeGenericConfirmModal();
+        if (typeof fn === "function") fn();
+      };
+      document.getElementById("genericConfirmModal").classList.remove("hidden");
+    }
+
+    function closeGenericConfirmModal() {
+      genericConfirmFn = null;
+      document.getElementById("genericConfirmModal").classList.add("hidden");
+    }
+
+    // =========================================================
+    // SETTINGS MODAL
+    // =========================================================
+    function openSettingsModal() {
+      const fb = document.getElementById("settingsSyncFeedback");
+      if (fb) fb.textContent = "";
+      renderSettingsEntityList();
+      updateSettingsUI();
+      document.getElementById("settingsModal").classList.remove("hidden");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settingsModal").classList.add("hidden");
+    }
+
+    function saveAppsScriptUrl() {
+      const raw = String(document.getElementById("settingsAppsScriptUrl")?.value || "").trim();
+      const fb = document.getElementById("settingsSyncFeedback");
+      if (raw && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(raw)) {
+        if (fb) fb.textContent = "Invalid URL: must be a Google Apps Script Web App URL ending in /exec.";
+        showToast("Web App URL must end in /exec", "error");
+        return;
+      }
+      sheetsCfg.webAppUrl = raw;
+      saveSheetsCfg();
+      if (fb) fb.textContent = raw ? "Web App URL saved." : "Web App URL cleared.";
+      showToast(raw ? "Saved Web App URL" : "Cleared Web App URL");
+    }
+
+    function toggleAutoSync(checked) {
+      sheetsCfg.autoSync = Boolean(checked);
+      saveSheetsCfg();
+      showToast(checked ? "Auto-Sync enabled" : "Auto-Sync disabled");
+    }
+
+    function updateLeadDays(val) {
+      const n = parseInt(val, 10);
+      if (!Number.isFinite(n) || n < 1 || n > 365) {
+        document.getElementById("settingsLeadDaysInput").value = state.reminderLeadDays;
+        showToast("Lead days must be between 1 and 365", "error");
+        return;
+      }
+      state.reminderLeadDays = n;
+      saveState();
+      renderAll();
+      showToast(`Reminder lead days set to ${n}`);
+    }
+
+    function renderSettingsEntityList() {
+      const ul = document.getElementById("settingsEntityList");
+      if (!ul) return;
+      ul.innerHTML = state.entities
+        .map(
+          (ent) => `
+            <li class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+              <span class="truncate">${escapeHtml(ent)}</span>
+              <button
+                type="button"
+                onclick="removeCompanyEntity('${escapeAttr(ent)}')"
+                class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition shrink-0"
+              >
+                Remove
+              </button>
+            </li>
+          `
+        )
+        .join("");
+    }
+
+    function addCompanyEntity() {
+      const input = document.getElementById("settingsNewEntityInput");
+      const val = String(input?.value || "").trim();
+      if (!val) {
+        showToast("Enter a company entity name", "error");
+        return;
+      }
+      if (!state.entities.some((e) => e.toLowerCase() === val.toLowerCase())) {
+        state.entities.push(val);
+        saveState();
+        refreshFilters();
+        renderSettingsEntityList();
+        renderModalBrandChips();
+        showToast(`Added entity "${val}"`);
+      }
+      input.value = "";
+    }
+
+    function removeCompanyEntity(ent) {
+      if (state.entities.length <= 1) {
+        showToast("At least 1 company entity is required", "error");
+        return;
+      }
+      state.entities = state.entities.filter((x) => x !== ent);
+      saveState();
+      refreshFilters();
+      renderSettingsEntityList();
+      renderModalBrandChips();
+      showToast(`Removed "${ent}"`);
+    }
+
+    function confirmResetSampleData() {
+      openGenericConfirm(
+        "Reset Sample Data",
+        "Restore default seed data and reset specialties/entities to defaults?",
+        () => {
+          state.reminderLeadDays = 14;
+          state.entities = [...DEFAULT_ENTITIES];
+          state.specialties = [...DEFAULT_SPECIALTIES];
+          state.freelancers = createSeedFreelancers();
+          saveState();
+          refreshFilters();
+          renderAll();
+          updateSettingsUI();
+          showToast("Sample data restored");
+        }
+      );
+    }
+
+    // =========================================================
+    // COPY, CSV EXPORT & JSON BACKUP / RESTORE
+    // =========================================================
+    function copyReminderList() {
+      const { rows } = getFilteredReminderRows();
+      if (rows.length === 0) {
+        showToast("No contracts in current list to copy");
+        return;
+      }
+      const lines = rows.map((r, i) => {
+        const timing = r.lifecycleStage === "Running Soon" && r.daysUntilStart !== null
+          ? `Running Soon (starts in ${r.daysUntilStart}d)`
+          : r.daysRemaining === null
+            ? "No end date"
+            : r.daysRemaining < 0
+              ? `Expired (${Math.abs(r.daysRemaining)}d ago)`
+              : `${r.lifecycleStage} (${r.daysRemaining}d left)`;
+        const starStr = r.projectRating >= 1 && r.projectRating <= 5 ? ` | Rating: ${r.projectRating}/5★` : "";
+        return `${i + 1}. ${r.fullName} (${r.waContact || "-"}) — ${r.projectName || "Project"} [${r.position || "-"}] @ ${r.companyEntity} | ${timing} | ${r.renewalDecision}${starStr}`;
+      });
+      copyPlainText(lines.join("\n"));
+      showToast(`Copied ${rows.length} reminder item(s)`);
+    }
+
+    function copyRateAndPitchCard(freelancerId) {
+      const fl = state.freelancers.find((f) => f.id === freelancerId);
+      if (!fl) return;
+      const sum = summarizeFreelancer(fl);
+      const rateLines = sum.evaluated.map(
+        (c) => `- ${c.projectName || "Project"} (${c.position || "-"}): ${formatIDR(c.feeAmount)} / ${c.billingCycle}`
+      );
+      const text = [
+        `${fl.fullName} (${fl.freelancerId})`,
+        `Status: ${sum.isNonaktif ? "Nonaktif" : "Active"}`,
+        `Spesialis: ${sum.specialties.join(", ") || "-"}`,
+        sum.brands.length > 0 ? `Brands: ${sum.brands.join(", ")}` : "",
+        fl.portfolioLink ? `Portfolio: ${fl.portfolioLink}` : "",
+        rateLines.length > 0 ? `Rates:\n${rateLines.join("\n")}` : "",
+        fl.pitchNotes ? `Pitch & Scope Notes:\n${fl.pitchNotes}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      copyPlainText(text);
+      showToast(`Copied rate & pitch card for ${fl.fullName}`);
+    }
+
+    function exportCSV() {
+      const headers = [
+        "Freelancer ID",
+        "Nama Freelance",
+        "Status",
+        "Alasan Nonaktif",
+        "Spesialis",
+        "Kontak WA",
+        "Email",
+        "Portfolio Link",
+        "Brands / Entities",
+        "Project / Title",
+        "Position / Role",
+        "Company Entity",
+        "Contract Number",
+        "Start Date",
+        "End Date",
+        "Contract Link",
+        "Fee / Rate (IDR)",
+        "Billing Cycle",
+        "Lifecycle Stage",
+        "Renewal Decision",
+        "Rating (1-5)",
+        "Renewal / Reason Note",
+        "Client Pitch & Scope Notes"
+      ];
+      const rows = [];
+      state.freelancers.forEach((fl) => {
+        const sum = summarizeFreelancer(fl);
+        sum.evaluated.forEach((ct) => {
+          rows.push(
+            [
+              fl.freelancerId,
+              fl.fullName,
+              normalizeFreelancerStatus(fl.status),
+              fl.inactiveReason || "",
+              sum.specialties.join(", "),
+              fl.waContact,
+              fl.email,
+              fl.portfolioLink,
+              sum.brands.join(", "),
+              ct.projectName,
+              ct.position,
+              ct.companyEntity,
+              ct.contractNumber,
+              ct.startDate,
+              ct.endDate,
+              ct.contractLink,
+              ct.feeAmount || 0,
+              ct.billingCycle,
+              ct.lifecycleStage,
+              ct.renewalDecision,
+              ct.projectRating || "",
+              ct.renewalNote,
+              fl.pitchNotes
+            ]
+              .map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`)
+              .join(",")
+          );
+        });
+      });
+
+      downloadBlob(
+        [headers.join(","), ...rows].join("\n"),
+        `freelance_manager_${shiftISO(0)}.csv`,
+        "text/csv;charset=utf-8;"
+      );
+      showToast("Exported CSV");
+    }
+
+    function exportJSON() {
+      const payload = {
+        app: "Freelance Manager",
+        exportedAt: new Date().toISOString(),
+        state
+      };
+      downloadBlob(
+        JSON.stringify(payload, null, 2),
+        `freelance_manager_backup_${shiftISO(0)}.json`,
+        "application/json"
+      );
+      showToast("Exported JSON backup");
+    }
+
+    function importJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target?.result || ""));
+          const rawState = parsed.state || parsed.data || parsed;
+          const rawList = Array.isArray(rawState.freelancers)
+            ? rawState.freelancers
+            : Array.isArray(parsed)
+              ? parsed
+              : null;
+
+          if (!rawList) {
+            showToast("Invalid JSON backup format", "error");
+            return;
+          }
+
+          const lead = parseInt(rawState.reminderLeadDays, 10);
+          if (Number.isFinite(lead) && lead >= 1 && lead <= 365) {
+            state.reminderLeadDays = lead;
+          }
+          if (Array.isArray(rawState.entities) && rawState.entities.length > 0) {
+            state.entities = Array.from(new Set([...DEFAULT_ENTITIES, ...rawState.entities.map((x) => String(x || "").trim()).filter(Boolean)]));
+          }
+          if (Array.isArray(rawState.specialties) && rawState.specialties.length > 0) {
+            state.specialties = Array.from(new Set([...DEFAULT_SPECIALTIES, ...rawState.specialties.map((x) => String(x || "").trim()).filter(Boolean)]));
+          }
+          state.freelancers = rawList.map((f, idx) => makeFreelancer(f, idx));
+          saveState();
+          refreshFilters();
+          renderAll();
+          updateSettingsUI();
+          showToast(`Restored ${state.freelancers.length} freelancer(s)`);
+        } catch (err) {
+          console.error("JSON import error:", err);
+          showToast("Failed to restore JSON backup", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================
+    // UTILITIES
+    // =========================================================
+    function copyPlainText(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    function sanitizeUrl(urlStr) {
+      const s = String(urlStr || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(val) {
+      return escapeHtml(val).replace(/`/g, "&#096;");
+    }
+
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const dot = type === "error" ? "bg-rose-400" : "bg-emerald-400";
+      toast.className =
+        "pointer-events-auto bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 animate-fade-in";
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // =========================================================
+    // BOOTSTRAP
+    // =========================================================
+    try {
+      loadState();
+      loadSheetsCfg();
+      refreshFilters();
+      renderAll();
+      if (sheetsCfg.webAppUrl) {
+        pullFromSheets(true);
+      }
+    } catch (err) {
+      console.error("Bootstrap error:", err);
+      showToast("Recovered safely from startup error", "error");
+    }
+  </script>
+</body>
+</html>
