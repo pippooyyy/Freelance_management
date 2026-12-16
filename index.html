@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
+    // Configure Tailwind theme tokens for soft lavender palette and Inter font
     tailwind.config = {
       theme: {
         extend: {
@@ -79,11 +80,11 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased bg-lavender-bg text-ink-primary selection:bg-lavender-accentSoft selection:text-lavender-accent">
 
-  <!-- Toast Notification Stack -->
+  <!-- Toast Stack -->
   <div id="toastStack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print" aria-live="polite"></div>
 
   <!-- =========================================================
-       TOP HEADER, KPI CARDS & WORKSPACE TABS
+       TOP HEADER, KPI STRIP & WORKSPACE TABS
        ========================================================= -->
   <header class="bg-white/95 backdrop-blur-xs border-b border-lavender-border sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
@@ -125,7 +126,7 @@
         </div>
       </div>
 
-      <!-- 4 KPI Cards -->
+      <!-- KPI Strip -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-2xl border border-lavender-border bg-lavender-soft/60 px-4 py-3">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">Total Freelancers</p>
@@ -150,7 +151,29 @@
         </button>
 
         <div class="rounded-2xl border border-lavender-border bg-lavender-soft/60 px-4 py-3">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">Total Monthly/Active Fee (IDR)</p>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">Total Monthly/Active Fee (IDR)</p>
+            <button
+              type="button"
+              id="toggleTotalFeeVisibilityBtn"
+              onclick="toggleTotalFeeVisibility()"
+              aria-label="Hide Total Monthly/Active Fee"
+              aria-pressed="false"
+              title="Hide / Show nominal fee"
+              class="p-1 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-white/85 transition inline-flex items-center justify-center"
+            >
+              <svg id="feeEyeOpenIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="feeEyeClosedIcon" class="hidden w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
           <p id="kpiActiveFeeIDR" class="text-lg sm:text-xl font-bold text-emerald-700 mt-1 tabular-nums">Rp 0</p>
           <p class="text-[11px] text-ink-secondary mt-0.5 tabular-nums">Running &amp; Ending Soon contracts</p>
         </div>
@@ -195,7 +218,7 @@
   </header>
 
   <!-- =========================================================
-       VIEW 1: FREELANCER DATABASE
+       TAB 1: FREELANCER DATABASE
        ========================================================= -->
   <main id="viewDatabase" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-up">
     <section class="bg-white rounded-2xl border border-lavender-border shadow-xs overflow-hidden">
@@ -271,7 +294,7 @@
   </main>
 
   <!-- =========================================================
-       VIEW 2: ENDING & RENEWAL
+       TAB 2: ENDING & RENEWAL
        ========================================================= -->
   <main id="viewReminders" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-up">
     <section class="bg-white rounded-2xl border border-lavender-border shadow-xs p-4 sm:p-5">
@@ -441,7 +464,7 @@
   </main>
 
   <!-- =========================================================
-       VIEW 3: FEE & CLIENT RATE SHEETS
+       TAB 3: FEE & CLIENT RATE SHEETS
        ========================================================= -->
   <main id="viewRates" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-up">
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -469,7 +492,7 @@
         <div>
           <h2 class="text-base font-bold text-ink-primary">Fee &amp; Client Rate Sheets</h2>
           <p class="text-xs text-ink-secondary mt-0.5">
-            Filter by <strong>Nama</strong> and <strong>Spesialis</strong>, copy rate cards or pitch notes, and export/restore CSV or JSON.
+            Filter by <strong>Nama</strong>, <strong>Spesialis</strong>, and <strong>Show Nonaktif</strong>, copy rate cards or pitch notes, and export/restore CSV or JSON.
           </p>
         </div>
 
@@ -711,7 +734,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <label class="block text-xs font-bold text-ink-primary">Specialties (Multi-select)</label>
-              <p class="text-[11px] text-ink-secondary">Pick one or more specialties or add a new one</p>
+              <p class="text-[11px] text-ink-secondary">Select one or more specialties or add a new one</p>
             </div>
             <span id="modalSpecialtyCountBadge" class="text-[11px] font-semibold text-lavender-accent bg-lavender-accentSoft border border-lavender-border px-2.5 py-0.5 rounded-full">
               0 selected
@@ -1085,7 +1108,7 @@
                 onclick="pullFromSheets()"
                 class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-ink-primary border border-lavender-border hover:bg-lavender-soft transition"
               >
-                Test Connection / Pull from Sheets
+                Pull from Sheets
               </button>
 
               <button
@@ -1245,6 +1268,7 @@
 
     let state = {
       reminderLeadDays: 20,
+      hideTotalFee: false,
       entities: [...DEFAULT_ENTITIES],
       specialties: [...DEFAULT_SPECIALTIES],
       sampleDataCleared: true,
@@ -1304,7 +1328,7 @@
               return Array.from(new Set(parsed.map((item) => toSafeString(item)).filter(Boolean)));
             }
           } catch (_) {
-            // Fallback to comma split
+            // Fallback to comma-separated split
           }
         }
         return Array.from(new Set(trimmed.split(",").map((part) => part.trim()).filter(Boolean)));
@@ -1420,7 +1444,7 @@
     }
 
     // =========================================================
-    // LOCAL TIME DATE HELPERS & LIFECYCLE ENGINE
+    // LOCAL DATE HELPERS & LIFECYCLE ENGINE
     // =========================================================
     function getTodayLocalMidnight() {
       const now = new Date();
@@ -1607,7 +1631,7 @@
     }
 
     // =========================================================
-    // INDONESIAN SAMPLE DATA GENERATOR (OPTIONAL VIA SETTINGS)
+    // SAMPLE DATA BUILDER (ONLY USED WHEN LOADED VIA SETTINGS)
     // =========================================================
     function buildSampleFreelancers() {
       return [
@@ -1834,7 +1858,7 @@
     }
 
     // =========================================================
-    // STORAGE & APPS SCRIPT SYNC
+    // STORAGE & GOOGLE APPS SCRIPT SYNC
     // =========================================================
     function loadState() {
       try {
@@ -1842,6 +1866,7 @@
         if (!raw) {
           state = {
             reminderLeadDays: 20,
+            hideTotalFee: false,
             entities: [...DEFAULT_ENTITIES],
             specialties: [...DEFAULT_SPECIALTIES],
             sampleDataCleared: true,
@@ -1860,6 +1885,7 @@
 
         const lead = parseInt(parsed.reminderLeadDays, 10);
         state.reminderLeadDays = Number.isFinite(lead) && lead >= 1 && lead <= 365 ? lead : 20;
+        state.hideTotalFee = Boolean(parsed.hideTotalFee);
         state.entities = Array.isArray(parsed.entities) && parsed.entities.length > 0
           ? Array.from(new Set([...DEFAULT_ENTITIES, ...parsed.entities.map((e) => toSafeString(e)).filter(Boolean)]))
           : [...DEFAULT_ENTITIES];
@@ -2010,7 +2036,7 @@
 
       try {
         if (btn) btn.disabled = true;
-        if (fb && !silent) fb.textContent = "Testing connection & pulling data from Google Sheets...";
+        if (fb && !silent) fb.textContent = "Pulling data from Google Sheets...";
 
         const res = await fetch(url, { method: "GET", cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -2077,7 +2103,7 @@
         refreshAllSelects();
         renderAll();
 
-        if (fb) fb.textContent = `Connected! Pulled ${state.freelancers.length} freelancer(s) from Google Sheets.`;
+        if (fb) fb.textContent = `Pulled ${state.freelancers.length} freelancer(s) from Google Sheets.`;
         if (!silent) showToast(`Pulled ${state.freelancers.length} freelancer(s)`);
       } catch (err) {
         console.error("Pull from Sheets failed:", err);
@@ -2225,7 +2251,7 @@
     }
 
     // =========================================================
-    // NAVIGATION & FILTERS
+    // NAVIGATION, FILTERS & KPI VISIBILITY TOGGLE
     // =========================================================
     function switchTab(tabName, nextReminderScope = null) {
       activeTab = tabName;
@@ -2343,18 +2369,35 @@
       renderRates();
     }
 
-    // =========================================================
-    // RENDERING: KPIs, DATABASE, ENDING & RENEWAL, RATE SHEETS
-    // =========================================================
+    function toggleTotalFeeVisibility() {
+      state.hideTotalFee = !Boolean(state.hideTotalFee);
+      saveState(true);
+      updateKPIs();
+    }
+
+    function syncTotalFeeVisibilityUI() {
+      const hidden = Boolean(state.hideTotalFee);
+      const btn = document.getElementById("toggleTotalFeeVisibilityBtn");
+      const openIcon = document.getElementById("feeEyeOpenIcon");
+      const closedIcon = document.getElementById("feeEyeClosedIcon");
+
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(hidden));
+        btn.setAttribute("aria-label", hidden ? "Show Total Monthly/Active Fee" : "Hide Total Monthly/Active Fee");
+        btn.setAttribute("title", hidden ? "Show nominal fee" : "Hide nominal fee");
+      }
+      if (openIcon) openIcon.classList.toggle("hidden", hidden);
+      if (closedIcon) closedIcon.classList.toggle("hidden", !hidden);
+    }
+
     function renderAll() {
       updateKPIs();
-      renderDatabase();
-      renderReminders();
-      renderRates();
-      if (activeDrawerFreelancerId) {
-        const found = state.freelancers.some((f) => f.id === activeDrawerFreelancerId);
-        if (found) renderDetailDrawer(activeDrawerFreelancerId);
-        else closeDetailDrawer();
+      if (activeTab === "database") {
+        renderDatabase();
+      } else if (activeTab === "reminders") {
+        renderReminders();
+      } else if (activeTab === "rates") {
+        renderRates();
       }
     }
 
@@ -2385,9 +2428,15 @@
       document.getElementById("kpiTotalContractsSub").textContent = `${totalContracts} total contracts`;
       document.getElementById("kpiEndingSoon").textContent = String(endingSoonCount);
       document.getElementById("kpiEndingSoonSub").textContent = `Incl. Will Renew & ≤${state.reminderLeadDays}d`;
-      document.getElementById("kpiActiveFeeIDR").textContent = formatIDR(activeFeeIDR);
+      document.getElementById("kpiActiveFeeIDR").textContent = state.hideTotalFee
+        ? "Rp ••••••••"
+        : formatIDR(activeFeeIDR);
+      syncTotalFeeVisibilityUI();
     }
 
+    // =========================================================
+    // FREELANCER DATABASE & THREE-DOT ACTION MENU
+    // =========================================================
     function renderDatabase() {
       const q = toSafeString(document.getElementById("dbSearchInput")?.value).toLowerCase();
       const specFilter = document.getElementById("dbSpecialtyFilter")?.value || "ALL";
@@ -3524,7 +3573,7 @@
             const newNo = toSafeString(row.querySelector(".mc-new-number")?.value);
 
             if (!newStart || !newEnd || !newLink) {
-              showToast(`New Start Date, New End Date, and New Contract Link are required when Renewed`, "error");
+              showToast("New Start Date, New End Date, and New Contract Link are required when Renewed", "error");
               return;
             }
 
