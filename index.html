@@ -16,15 +16,15 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           },
           colors: {
-            lavender: {
-              50: '#f5f3ff',
-              100: '#ede9fe',
-              200: '#ddd6fe',
-              300: '#c4b5fd',
-              500: '#8b5cf6',
-              600: '#7c3aed',
-              700: '#6d28d9',
-              800: '#5b21b6'
+            brand: {
+              50: '#F8F7FC',
+              100: '#EFECEB',
+              200: '#E2DDF8',
+              300: '#C4B5FD',
+              500: '#7C6DF8',
+              600: '#6D5DF6',
+              700: '#5847E0',
+              800: '#4636BC'
             }
           }
         }
@@ -32,10 +32,9 @@
     };
   </script>
   <style>
-    /* Light-first soft lavender & off-white canvas */
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #faf9ff;
+      background-color: #F8F7FC;
       color: #0f172a;
     }
 
@@ -79,19 +78,19 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-lavender-100 selection:text-lavender-800">
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-800">
 
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
   <!-- =========================================================
-       HEADER, KPI CARDS & MAIN TABS
+       HEADER, KPI CARDS & PRIMARY WORKSPACE TABS
        ========================================================= -->
-  <header class="bg-white/95 backdrop-blur-xs border-b border-lavender-200/80 sticky top-0 z-30 no-print">
+  <header class="bg-white/95 backdrop-blur-xs border-b border-brand-200/80 sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-lavender-600 text-white flex items-center justify-center shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-xs">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
               <polyline points="2 17 12 22 22 17"></polyline>
@@ -108,11 +107,11 @@
           <button
             type="button"
             onclick="openSettingsModal()"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-lavender-50/70 border border-lavender-200 hover:bg-lavender-100/70 transition inline-flex items-center gap-1.5"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition inline-flex items-center gap-1.5"
           >
-            <svg class="w-4 h-4 text-lavender-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
             <span>Settings</span>
           </button>
@@ -120,7 +119,7 @@
           <button
             type="button"
             onclick="openFreelancerModal()"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-lavender-600 hover:bg-lavender-700 transition inline-flex items-center gap-1.5 shadow-xs"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition inline-flex items-center gap-1.5 shadow-xs"
           >
             <span>+ Add Freelancer</span>
           </button>
@@ -129,46 +128,46 @@
 
       <!-- 4 KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/50 px-4 py-3">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/70 px-4 py-3">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Freelancers</p>
           <p id="kpiTotalFreelancers" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">0</p>
           <p id="kpiFreelancerSub" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">0 active • 0 nonaktif</p>
         </div>
 
-        <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/50 px-4 py-3">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/70 px-4 py-3">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Active Contracts</p>
-          <p id="kpiActiveContracts" class="text-xl sm:text-2xl font-bold text-lavender-700 mt-1 tabular-nums">0</p>
+          <p id="kpiActiveContracts" class="text-xl sm:text-2xl font-bold text-brand-700 mt-1 tabular-nums">0</p>
           <p id="kpiTotalContractsSub" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">0 total contracts</p>
         </div>
 
         <button
           type="button"
           onclick="switchTab('reminders', 'ENDING_SOON')"
-          class="text-left rounded-2xl border border-amber-200 bg-amber-50/60 hover:bg-amber-50 px-4 py-3 transition"
+          class="text-left rounded-2xl border border-amber-200 bg-amber-50/70 hover:bg-amber-50 px-4 py-3 transition"
         >
           <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-800">Ending Soon</p>
           <p id="kpiEndingSoon" class="text-xl sm:text-2xl font-bold text-amber-700 mt-1 tabular-nums">0</p>
           <p id="kpiEndingSoonSub" class="text-[11px] text-amber-800/80 mt-0.5 tabular-nums">Incl. Will Renew &amp; ≤14d</p>
         </button>
 
-        <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/50 px-4 py-3">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/70 px-4 py-3">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Monthly/Active Fee (IDR)</p>
           <p id="kpiActiveFeeIDR" class="text-lg sm:text-xl font-bold text-emerald-700 mt-1 tabular-nums">Rp 0</p>
-          <p class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Active &amp; scheduled contracts</p>
+          <p class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Running &amp; Ending Soon contracts</p>
         </div>
       </div>
 
       <!-- Primary Navigation Tabs -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-        <nav class="flex flex-wrap items-center gap-1.5 bg-lavender-50 p-1 rounded-xl border border-lavender-200/80" aria-label="Primary workspace tabs">
+        <nav class="flex flex-wrap items-center gap-1.5 bg-brand-50 p-1 rounded-xl border border-brand-200/80" aria-label="Primary workspace tabs">
           <button
             id="tabBtnDatabase"
             type="button"
             onclick="switchTab('database')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-lavender-800 shadow-2xs border border-lavender-200/70 transition inline-flex items-center gap-1.5"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-brand-800 shadow-2xs border border-brand-200/70 transition inline-flex items-center gap-1.5"
           >
             <span>Freelancer Database</span>
-            <span id="tabBadgeDatabase" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-lavender-100 text-lavender-800 tabular-nums">0</span>
+            <span id="tabBadgeDatabase" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-brand-100 text-brand-800 tabular-nums">0</span>
           </button>
 
           <button
@@ -200,15 +199,15 @@
        VIEW 1: FREELANCER DATABASE
        ========================================================= -->
   <main id="viewDatabase" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
-    <section class="bg-white rounded-2xl border border-lavender-200/80 shadow-xs overflow-hidden">
-      <div class="p-4 border-b border-lavender-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <section class="bg-white rounded-2xl border border-brand-200/80 shadow-xs overflow-hidden">
+      <div class="p-4 border-b border-brand-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex-1 max-w-lg">
           <input
             type="text"
             id="dbSearchInput"
             oninput="renderDatabase()"
             placeholder="Search name, ID, specialty, WhatsApp, project, company..."
-            class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
 
@@ -217,7 +216,7 @@
           <select
             id="dbSpecialtyFilter"
             onchange="renderDatabase()"
-            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="ALL">All Spesialis</option>
           </select>
@@ -226,7 +225,7 @@
           <select
             id="dbStatusFilter"
             onchange="renderDatabase()"
-            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="ALL">All Status</option>
             <option value="Active">Active</option>
@@ -236,18 +235,17 @@
           <button
             type="button"
             onclick="resetDatabaseFilters()"
-            class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-lavender-50/60 hover:bg-lavender-100/70 border border-lavender-200 transition"
+            class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition"
           >
             Reset
           </button>
         </div>
       </div>
 
-      <!-- Compact Table: Nama Freelance | Spesialis | Kontak WA | Jumlah Kontrak | Aksi (⋮) -->
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-lavender-100 bg-lavender-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <tr class="border-b border-brand-100 bg-brand-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <th class="py-3 px-4">Nama Freelance</th>
               <th class="py-3 px-4">Spesialis</th>
               <th class="py-3 px-4">Kontak WA</th>
@@ -264,7 +262,7 @@
         <p class="text-xs text-slate-500 mt-1">Adjust search/filters or click <strong>+ Add Freelancer</strong>.</p>
       </div>
 
-      <div class="px-4 py-3 bg-lavender-50/40 border-t border-lavender-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="px-4 py-3 bg-brand-50/50 border-t border-brand-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <span id="databaseFooterCount" class="tabular-nums">Showing 0 freelancers</span>
         <span>Click Nama Freelance to open full profile &amp; contracts</span>
       </div>
@@ -275,12 +273,12 @@
        VIEW 2: ENDING & RENEWAL
        ========================================================= -->
   <main id="viewReminders" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
-    <section class="bg-white rounded-2xl border border-lavender-200/80 shadow-xs p-4 sm:p-5 print-card">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-lavender-100">
+    <section class="bg-white rounded-2xl border border-brand-200/80 shadow-xs p-4 sm:p-5 print-card">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-brand-100">
         <div>
           <h2 class="text-base font-bold text-slate-900">Ending &amp; Renewal</h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Strict lifecycle order: <strong>All Contract</strong>, <strong>Running Soon</strong>, <strong>Running</strong>, <strong>Ending Soon</strong> (incl. <strong>Will Renew</strong>), and <strong>Expired</strong>.
+            Lifecycle order: <strong>All Contract</strong>, <strong>Running Soon</strong>, <strong>Running</strong>, <strong>Ending Soon</strong> (incl. <strong>Will Renew</strong>), and <strong>Expired</strong>.
           </p>
         </div>
 
@@ -288,7 +286,7 @@
           <button
             type="button"
             onclick="copyReminderList()"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-lavender-50/70 hover:bg-lavender-100/70 border border-lavender-200 transition"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition"
           >
             Copy Reminder List
           </button>
@@ -296,21 +294,21 @@
           <button
             type="button"
             onclick="window.print()"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-lavender-50/70 hover:bg-lavender-100/70 border border-lavender-200 transition"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition"
           >
             Print
           </button>
         </div>
       </div>
 
-      <!-- Strict Tab Order: All Contract, Running Soon, Running, Ending Soon, Expired -->
+      <!-- Ordered Tabs: All Contract, Running Soon, Running, Ending Soon, Expired -->
       <div class="pt-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Contract lifecycle stages">
           <button
             id="scopeTabALL_CONTRACT"
             type="button"
             onclick="setReminderScope('ALL_CONTRACT')"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-lavender-700 text-white transition inline-flex items-center gap-1.5"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white transition inline-flex items-center gap-1.5"
           >
             <span>All Contract</span>
             <span id="scopeBadgeALL_CONTRACT" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-white/20 text-white tabular-nums">0</span>
@@ -364,14 +362,14 @@
             id="reminderSearchInput"
             oninput="renderReminders()"
             placeholder="Search talent, project, contract no..."
-            class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-500 w-44 sm:w-52"
+            class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 w-44 sm:w-52"
           />
 
           <select
             id="reminderEntityFilter"
             onchange="renderReminders()"
             aria-label="Filter by Company"
-            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="ALL">All Company</option>
           </select>
@@ -380,7 +378,7 @@
             id="reminderPositionFilter"
             onchange="renderReminders()"
             aria-label="Filter by Posisi"
-            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="ALL">All Posisi</option>
           </select>
@@ -389,7 +387,7 @@
             id="reminderDecisionFilter"
             onchange="renderReminders()"
             aria-label="Filter by Renewal Decision"
-            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="px-3 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="ALL">All Renewal Decision</option>
             <option value="Pending">Pending</option>
@@ -398,12 +396,12 @@
             <option value="Not Renewed">Not Renewed</option>
           </select>
 
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium bg-lavender-50/60 border border-lavender-200 text-slate-700 cursor-pointer select-none">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium bg-brand-50 border border-brand-200 text-slate-700 cursor-pointer select-none">
             <input
               type="checkbox"
               id="reminderShowNonaktifToggle"
               onchange="renderReminders()"
-              class="rounded border-slate-300 text-lavender-600 focus:ring-lavender-500"
+              class="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
             />
             <span>Show Nonaktif</span>
           </label>
@@ -422,13 +420,13 @@
       <div class="mt-4 overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-lavender-100 bg-lavender-50/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <tr class="border-b border-brand-100 bg-brand-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <th class="py-3 px-3">Nama &amp; Kontak</th>
               <th class="py-3 px-3">Project &amp; Posisi</th>
               <th class="py-3 px-3">Company Entity</th>
-              <th class="py-3 px-3">Contract &amp; Period</th>
-              <th class="py-3 px-3">Lifecycle &amp; Decision</th>
-              <th class="py-3 px-3">Rating (1–5)</th>
+              <th class="py-3 px-3">Contract &amp; End Date</th>
+              <th class="py-3 px-3">Renewal Decision</th>
+              <th class="py-3 px-3">Rating (1-5)</th>
               <th class="py-3 px-3 text-right no-print">Action</th>
             </tr>
           </thead>
@@ -448,27 +446,27 @@
        ========================================================= -->
   <main id="viewRates" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-white rounded-2xl border border-lavender-200/80 p-4 shadow-xs">
+      <div class="bg-white rounded-2xl border border-brand-200/80 p-4 shadow-xs">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Monthly Retainers (IDR)</p>
         <p id="rateMonthlyTotalIDR" class="text-xl sm:text-2xl font-bold text-emerald-700 mt-1 tabular-nums">Rp 0</p>
-        <p class="text-[11px] text-slate-500 mt-0.5">Monthly cycle active/upcoming contracts</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">Monthly cycle active contracts</p>
       </div>
 
-      <div class="bg-white rounded-2xl border border-lavender-200/80 p-4 shadow-xs">
+      <div class="bg-white rounded-2xl border border-brand-200/80 p-4 shadow-xs">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Project &amp; Retainer Fees (IDR)</p>
-        <p id="rateProjectTotalIDR" class="text-xl sm:text-2xl font-bold text-lavender-700 mt-1 tabular-nums">Rp 0</p>
+        <p id="rateProjectTotalIDR" class="text-xl sm:text-2xl font-bold text-brand-700 mt-1 tabular-nums">Rp 0</p>
         <p class="text-[11px] text-slate-500 mt-0.5">Per Project &amp; Retainer contracts</p>
       </div>
 
-      <div class="bg-white rounded-2xl border border-lavender-200/80 p-4 shadow-xs">
+      <div class="bg-white rounded-2xl border border-brand-200/80 p-4 shadow-xs">
         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Combined Active Fee Total</p>
         <p id="rateCombinedTotalIDR" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 tabular-nums">Rp 0</p>
         <p id="rateFilteredTalentCount" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">0 talent cards displayed</p>
       </div>
     </section>
 
-    <section class="bg-white rounded-2xl border border-lavender-200/80 shadow-xs p-4 sm:p-5">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-lavender-100">
+    <section class="bg-white rounded-2xl border border-brand-200/80 shadow-xs p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-brand-100">
         <div>
           <h2 class="text-base font-bold text-slate-900">Fee &amp; Client Rate Sheets</h2>
           <p class="text-xs text-slate-500 mt-0.5">
@@ -500,7 +498,6 @@
         </div>
       </div>
 
-      <!-- Filter by Nama, Spesialis & Show Nonaktif -->
       <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div class="lg:col-span-2">
           <input
@@ -508,7 +505,7 @@
             id="rateFilterNameInput"
             oninput="renderRates()"
             placeholder="Filter by Nama, brand, project, or pitch notes..."
-            class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="w-full px-3.5 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
 
@@ -517,19 +514,19 @@
             id="rateFilterSpecialty"
             onchange="renderRates()"
             aria-label="Filter rate cards by Spesialis"
-            class="w-full px-3 py-2 text-xs sm:text-sm font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="w-full px-3 py-2 text-xs sm:text-sm font-medium bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="ALL">All Spesialis</option>
           </select>
         </div>
 
         <div>
-          <label class="w-full h-full inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-lavender-50/60 border border-lavender-200 text-slate-700 cursor-pointer select-none">
+          <label class="w-full h-full inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-brand-50 border border-brand-200 text-slate-700 cursor-pointer select-none">
             <input
               type="checkbox"
               id="rateShowNonaktifToggle"
               onchange="renderRates()"
-              class="rounded border-slate-300 text-lavender-600 focus:ring-lavender-500"
+              class="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
             />
             <span>Show Nonaktif</span>
           </label>
@@ -556,14 +553,14 @@
   </main>
 
   <!-- =========================================================
-       DETAIL DRAWER (OPENS ON CLICKING NAMA FREELANCE)
+       DETAIL DRAWER
        ========================================================= -->
   <div id="detailDrawer" class="hidden fixed inset-0 z-40 bg-slate-900/45 flex justify-end">
-    <div class="bg-white w-full max-w-2xl h-full shadow-2xl border-l border-lavender-200 flex flex-col animate-fade-in">
-      <div class="px-6 py-4 border-b border-lavender-100 flex items-center justify-between bg-lavender-50/50 gap-3">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl border-l border-brand-200 flex flex-col animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70 gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span id="drawerCode" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-lavender-100 text-lavender-800 border border-lavender-200 shrink-0">FL-001</span>
+            <span id="drawerCode" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-brand-100 text-brand-800 border border-brand-200 shrink-0">FL-001</span>
             <h3 id="drawerName" class="text-base sm:text-lg font-bold text-slate-900 truncate">Freelancer Name</h3>
           </div>
           <p id="drawerMeta" class="text-xs text-slate-500 mt-0.5 truncate"></p>
@@ -573,7 +570,7 @@
           <button
             type="button"
             onclick="editFromDetailDrawer(activeDrawerFreelancerId)"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-lavender-800 bg-lavender-100 hover:bg-lavender-200/80 border border-lavender-200 transition"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-brand-800 bg-brand-100 hover:bg-brand-200/80 border border-brand-200 transition"
           >
             Edit
           </button>
@@ -600,8 +597,8 @@
        ADD / EDIT FREELANCER MODAL
        ========================================================= -->
   <div id="freelancerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl border border-lavender-200 shadow-xl w-full max-w-3xl my-8 overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 border-b border-lavender-100 flex items-center justify-between bg-lavender-50/50">
+    <div class="bg-white rounded-2xl border border-brand-200 shadow-xl w-full max-w-3xl my-8 overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70">
         <div>
           <h3 id="freelancerModalTitle" class="text-base sm:text-lg font-bold text-slate-900">+ Add Freelancer</h3>
           <p id="freelancerModalSubtitle" class="text-xs text-slate-500">Select specialties and manage 1–5+ contracts per freelancer</p>
@@ -622,7 +619,6 @@
       <form id="freelancerForm" onsubmit="handleFreelancerFormSubmit(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
         <input type="hidden" id="editingFreelancerId" />
 
-        <!-- ID, Name, WhatsApp, Email -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label for="fFreelancerId" class="block text-xs font-semibold text-slate-700 mb-1">Freelancer ID</label>
@@ -630,7 +626,7 @@
               type="text"
               id="fFreelancerId"
               required
-              class="w-full px-3 py-2 text-sm font-mono font-semibold bg-lavender-50/50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-2 text-sm font-mono font-semibold bg-brand-50/60 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -640,8 +636,8 @@
               type="text"
               id="fFullName"
               required
-              placeholder="e.g., Nadia Putri Kusuma"
-              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              placeholder="e.g., Lanny Rahma Kusumawati"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -652,7 +648,7 @@
               id="fWhatsApp"
               required
               placeholder="+62 812-xxxx-xxxx"
-              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -662,12 +658,11 @@
               type="email"
               id="fEmail"
               placeholder="name@email.com"
-              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
         </div>
 
-        <!-- Portfolio URL & Edit-Mode Active/Nonaktif Status + Alasan Nonaktif -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label for="fPortfolioUrl" class="block text-xs font-semibold text-slate-700 mb-1">Portfolio Link</label>
@@ -675,7 +670,7 @@
               type="url"
               id="fPortfolioUrl"
               placeholder="https://behance.net/..."
-              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -684,7 +679,7 @@
             <select
               id="fStatus"
               onchange="toggleModalInactiveReason()"
-              class="w-full px-3 py-2 text-sm font-medium bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-2 text-sm font-medium bg-white border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               <option value="Active">Active</option>
               <option value="Nonaktif">Nonaktif</option>
@@ -697,32 +692,32 @@
               type="text"
               id="fInactiveReason"
               placeholder="e.g., Cuti / sabbatical / project selesai"
-              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
         </div>
 
         <!-- Multi-Select Specialty Chips + '+ Tambah Spesialis Baru' -->
-        <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/40 p-4 space-y-3">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/50 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <label class="block text-xs font-bold text-slate-800">Specialties (Multi-select)</label>
               <p class="text-[11px] text-slate-500">Select one or more specialties (e.g., SMO + Copywriter)</p>
             </div>
-            <span id="modalSpecialtyCountBadge" class="text-[11px] font-semibold text-lavender-800 bg-lavender-100 border border-lavender-200 px-2.5 py-0.5 rounded-full">
+            <span id="modalSpecialtyCountBadge" class="text-[11px] font-semibold text-brand-800 bg-brand-100 border border-brand-200 px-2.5 py-0.5 rounded-full">
               0 selected
             </span>
           </div>
 
           <div id="modalSpecialtyChips" class="flex flex-wrap gap-2"></div>
 
-          <div class="pt-2 border-t border-lavender-200/60 flex flex-col sm:flex-row gap-2">
+          <div class="pt-2 border-t border-brand-200/60 flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               id="modalNewSpecialtyInput"
               placeholder="+ Tambah Spesialis Baru (e.g., TikTok Ads, SEO)..."
               onkeydown="if(event.key==='Enter'){event.preventDefault();addNewSpecialtyInline();}"
-              class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <button
               type="button"
@@ -735,26 +730,26 @@
         </div>
 
         <!-- Brands / Entities Multi-Select Chips + Custom Brand -->
-        <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/40 p-4 space-y-3">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/50 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <label class="block text-xs font-bold text-slate-800">Brands / Entities Worked With</label>
               <p class="text-[11px] text-slate-500">Select company entities or add custom brands</p>
             </div>
-            <span id="modalBrandsCountBadge" class="text-[11px] font-semibold text-lavender-800 bg-lavender-100 border border-lavender-200 px-2.5 py-0.5 rounded-full">
+            <span id="modalBrandsCountBadge" class="text-[11px] font-semibold text-brand-800 bg-brand-100 border border-brand-200 px-2.5 py-0.5 rounded-full">
               0 selected
             </span>
           </div>
 
           <div id="modalBrandChips" class="flex flex-wrap gap-2"></div>
 
-          <div class="pt-2 border-t border-lavender-200/60 flex flex-col sm:flex-row gap-2">
+          <div class="pt-2 border-t border-brand-200/60 flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               id="modalCustomBrandInput"
               placeholder="+ Add custom brand or entity..."
               onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomBrandTag();}"
-              class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <button
               type="button"
@@ -767,13 +762,13 @@
         </div>
 
         <!-- Client Pitch & Scope Notes (Edit Mode with Copy Support) -->
-        <div id="editPitchNotesSection" class="hidden rounded-2xl border border-lavender-200 bg-lavender-50/60 p-4 space-y-2">
+        <div id="editPitchNotesSection" class="hidden rounded-2xl border border-brand-200 bg-brand-50/70 p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label for="fPitchScopeNotes" class="text-xs font-bold text-lavender-800">Client Pitch &amp; Scope Notes</label>
+            <label for="fPitchScopeNotes" class="text-xs font-bold text-brand-800">Client Pitch &amp; Scope Notes</label>
             <button
               type="button"
               onclick="copyPitchFromEditor()"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-lavender-700 border border-lavender-200 hover:bg-lavender-100/60 transition"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-brand-700 border border-brand-200 hover:bg-brand-100/60 transition"
             >
               Copy Pitch Notes
             </button>
@@ -785,7 +780,7 @@
             id="fPitchScopeNotes"
             rows="3"
             placeholder="Pitch summary, key strengths, deliverables, and scope notes..."
-            class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-lavender-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-brand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
           ></textarea>
         </div>
 
@@ -799,7 +794,7 @@
             <button
               type="button"
               onclick="addContractRow()"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold text-lavender-800 bg-lavender-100 hover:bg-lavender-200/80 border border-lavender-200 transition"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold text-brand-800 bg-brand-100 hover:bg-brand-200/80 border border-brand-200 transition"
             >
               + Add Contract
             </button>
@@ -812,7 +807,7 @@
           <button type="button" onclick="closeFreelancerModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-lavender-600 hover:bg-lavender-700 transition">
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition">
             Save Freelancer
           </button>
         </div>
@@ -824,8 +819,8 @@
        MODAL: UPDATE RENEWAL & 1–5 STAR RATING
        ========================================================= -->
   <div id="renewalModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl border border-lavender-200 shadow-xl w-full max-w-lg my-8 overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 border-b border-lavender-100 flex items-center justify-between bg-lavender-50/50">
+    <div class="bg-white rounded-2xl border border-brand-200 shadow-xl w-full max-w-lg my-8 overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70">
         <div>
           <h3 class="text-base font-bold text-slate-900">Update Renewal &amp; Rating</h3>
           <p id="renewalModalSubtitle" class="text-xs text-slate-500"></p>
@@ -852,7 +847,7 @@
           <select
             id="renewalModalDecision"
             onchange="onRenewalModalDecisionChange()"
-            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
           >
             <option value="Pending">Pending</option>
             <option value="Will Renew">Will Renew</option>
@@ -878,7 +873,7 @@
               <input
                 type="date"
                 id="renewalModalNewStartDate"
-                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -889,7 +884,7 @@
               <input
                 type="date"
                 id="renewalModalNewEndDate"
-                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+                class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -902,7 +897,7 @@
               type="url"
               id="renewalModalNewLink"
               placeholder="https://drive.google.com/..."
-              class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -914,7 +909,7 @@
               type="text"
               id="renewalModalNewNumber"
               placeholder="e.g., PKWT-2026-ADD-01"
-              class="w-full px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="w-full px-3 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
         </div>
@@ -958,7 +953,7 @@
             id="renewalModalNote"
             rows="2"
             placeholder="Reason for non-renewal or renewal notes..."
-            class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+            class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
           ></textarea>
         </div>
 
@@ -966,7 +961,7 @@
           <button type="button" onclick="closeRenewalModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
             Cancel
           </button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-lavender-600 hover:bg-lavender-700 transition">
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition">
             Save Update
           </button>
         </div>
@@ -1023,8 +1018,8 @@
        SETTINGS MODAL (APPS SCRIPT SYNC, CODE.GS, LEAD DAYS, ENTITIES)
        ========================================================= -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl border border-lavender-200 shadow-xl w-full max-w-3xl my-8 overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 border-b border-lavender-100 flex items-center justify-between bg-lavender-50/50">
+    <div class="bg-white rounded-2xl border border-brand-200 shadow-xl w-full max-w-3xl my-8 overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-brand-100 flex items-center justify-between bg-brand-50/70">
         <div>
           <h3 class="text-base font-bold text-slate-900">Settings</h3>
           <p class="text-xs text-slate-500">Google Sheets Apps Script sync, lead days, company entities, backup &amp; sample reset</p>
@@ -1043,10 +1038,9 @@
       </div>
 
       <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-        <!-- Google Apps Script Web App Sync -->
-        <div class="rounded-2xl border border-lavender-200 bg-lavender-50/40 p-4 space-y-3">
+        <div class="rounded-2xl border border-brand-200 bg-brand-50/50 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label for="settingsAppsScriptUrl" class="text-xs font-bold uppercase tracking-wider text-lavender-800">
+            <label for="settingsAppsScriptUrl" class="text-xs font-bold uppercase tracking-wider text-brand-800">
               Google Apps Script Web App URL (.../exec)
             </label>
             <span id="settingsLastSyncText" class="text-[11px] font-medium text-slate-600 tabular-nums">Not synced yet</span>
@@ -1057,7 +1051,7 @@
               type="url"
               id="settingsAppsScriptUrl"
               placeholder="https://script.google.com/macros/s/.../exec"
-              class="flex-1 px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+              class="flex-1 px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <button
               type="button"
@@ -1074,7 +1068,7 @@
                 type="checkbox"
                 id="settingsAutoSyncToggle"
                 onchange="toggleAutoSync(this.checked)"
-                class="rounded border-slate-300 text-lavender-600 focus:ring-lavender-500"
+                class="rounded border-slate-300 text-brand-600 focus:ring-brand-500"
               />
               <span>Auto-Sync on Changes</span>
             </label>
@@ -1101,7 +1095,7 @@
                 type="button"
                 id="settingsPushBtn"
                 onclick="pushToSheets(false)"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-lavender-600 text-white hover:bg-lavender-700 transition"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition"
               >
                 Push to Sheets
               </button>
@@ -1111,9 +1105,8 @@
           <p id="settingsSyncFeedback" class="text-xs text-slate-600 min-h-[18px]"></p>
         </div>
 
-        <!-- Reminder Lead Days & Backup/Sample Reset -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/30 p-4 space-y-4">
+          <div class="rounded-2xl border border-brand-200/80 bg-brand-50/40 p-4 space-y-4">
             <div>
               <label for="settingsLeadDaysInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
                 Reminder Lead Days
@@ -1127,7 +1120,7 @@
                   max="365"
                   value="14"
                   onchange="updateLeadDays(this.value)"
-                  class="w-24 px-3 py-2 text-sm font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500 tabular-nums"
+                  class="w-24 px-3 py-2 text-sm font-bold text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 tabular-nums"
                 />
                 <span class="text-xs font-medium text-slate-600">days</span>
               </div>
@@ -1158,8 +1151,7 @@
             </div>
           </div>
 
-          <!-- Company Entities -->
-          <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/30 p-4 space-y-3">
+          <div class="rounded-2xl border border-brand-200/80 bg-brand-50/40 p-4 space-y-3">
             <div>
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Company Entities</h4>
               <p class="text-[11px] text-slate-500 mt-0.5">Manage company entities used in contracts &amp; filters.</p>
@@ -1171,7 +1163,7 @@
                 id="settingsNewEntityInput"
                 placeholder="Add company entity..."
                 onkeydown="if(event.key==='Enter'){event.preventDefault();addCompanyEntity();}"
-                class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-lavender-500"
+                class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
               <button
                 type="button"
@@ -1211,9 +1203,9 @@
 
     const DEFAULT_SPECIALTIES = [
       "SMO",
+      "Graphic Designer",
       "Copywriter",
       "Video Editor",
-      "Graphic Designer",
       "Content Strategist",
       "Paid Ads"
     ];
@@ -1229,8 +1221,8 @@
       5: "5 ★★★★★ — Excellent"
     };
 
-    const STORAGE_KEY = "freelance_manager_state_v4";
-    const SHEETS_KEY = "freelance_manager_sheets_v4";
+    const STORAGE_KEY = "freelance_manager_state_v5";
+    const SHEETS_KEY = "freelance_manager_sheets_v5";
 
     let state = {
       reminderLeadDays: 14,
@@ -1278,7 +1270,18 @@
         return Array.from(new Set(raw.map((item) => String(item || "").trim()).filter(Boolean)));
       }
       if (typeof raw === "string") {
-        return Array.from(new Set(raw.split(",").map((item) => item.trim()).filter(Boolean)));
+        const trimmed = raw.trim();
+        if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+          try {
+            const arr = JSON.parse(trimmed);
+            if (Array.isArray(arr)) {
+              return Array.from(new Set(arr.map((item) => String(item || "").trim()).filter(Boolean)));
+            }
+          } catch (_) {
+            // Fall through to comma split
+          }
+        }
+        return Array.from(new Set(trimmed.split(",").map((item) => item.trim()).filter(Boolean)));
       }
       return [];
     }
@@ -1312,12 +1315,12 @@
         ? raw.contracts.map((c) => makeContract(c))
         : [makeContract()];
 
-      let specs = parseList(raw.specialties);
+      let specs = parseList(raw.specialties ?? raw.specialtiesJson);
       if (specs.length === 0 && raw.specialty) {
         specs = parseList(raw.specialty);
       }
 
-      const brands = parseList(raw.brands ?? raw.brandsWorkedWith);
+      const brands = parseList(raw.brands ?? raw.brandsWorkedWith ?? raw.brandsJson);
 
       specs.forEach((sp) => {
         if (!state.specialties.includes(sp)) state.specialties.push(sp);
@@ -1337,7 +1340,6 @@
         inactiveReason: String(raw.inactiveReason ?? raw.statusNote ?? "").trim(),
         waContact: String(raw.waContact || raw.whatsapp || raw.contact || "").trim(),
         email: String(raw.email || "").trim(),
-        specialties: specs,
         portfolioLink: String(raw.portfolioLink || raw.portfolio || "").trim(),
         brands,
         pitchNotes: String(raw.pitchNotes || "").trim(),
@@ -1399,13 +1401,6 @@
       return `https://wa.me/${normalized}`;
     }
 
-    /**
-     * Evaluates lifecycle stage:
-     * - Running Soon: startDate > today (shifts automatically to Running once today >= startDate)
-     * - Ending Soon: daysRemaining <= reminderLeadDays OR renewalDecision === "Will Renew"
-     * - Expired: endDate < today OR a linked successor contract in the same chain has reached Running Soon / Running
-     * - Running: currently active contract
-     */
     function evaluateContract(contract, allContracts = []) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -1499,7 +1494,7 @@
         ? []
         : evaluated.filter(
             (c) =>
-              (c.lifecycleStage === "Running" || c.lifecycleStage === "Running Soon" || c.lifecycleStage === "Ending Soon") &&
+              (c.lifecycleStage === "Running" || c.lifecycleStage === "Ending Soon") &&
               c.renewalDecision !== "Not Renewed"
           );
 
@@ -1532,196 +1527,226 @@
     }
 
     // =========================================================
-    // SEED DATA
+    // SEED DATA (INDONESIAN TALENT & CONTRACTS)
     // =========================================================
     function createSeedFreelancers() {
       return [
         makeFreelancer({
           id: "fl-seed-1",
           freelancerId: "FL-001",
-          fullName: "Nadia Putri Kusuma",
+          fullName: "Lanny Rahma Kusumawati",
           status: "Active",
           inactiveReason: "",
-          waContact: "+62 812-8840-2190",
-          email: "nadia.kusuma@gmail.com",
+          waContact: "+62 812-2410-8831",
+          email: "lanny.rahma@gmail.com",
           portfolioLink: "https://www.behance.net",
-          specialties: ["SMO", "Copywriter", "Content Strategist"],
-          brands: ["PT. Shankara Kreatif Semesta", "PT. Ruang Daya Kreasi", "PT. Pijar Ilmu Nuswantara"],
-          pitchNotes: "Full-funnel social media management, persuasive copywriting, and campaign content calendars.",
+          specialties: ["SMO", "Copywriter"],
+          brands: ["PT. Shankara Kreatif Semesta", "SIG", "Divilabs"],
+          pitchNotes: "Social media operations, editorial calendars, and campaign copy across SIG & Divilabs.",
           contracts: [
             makeContract({
-              id: "ctr-s1-prev",
-              chainId: "chain-shankara-smo",
-              projectName: "Shankara Social Growth",
+              id: "ctr-lanny-prev",
+              chainId: "chain-lanny-sig",
+              projectName: "SIG Social Media Operations",
               position: "SMO",
               companyEntity: "PT. Shankara Kreatif Semesta",
-              contractNumber: "PKWT-2026-010",
-              startDate: shiftISO(-65),
+              contractNumber: "PKWT-2026-004",
+              startDate: shiftISO(-60),
               endDate: shiftISO(-1),
               contractLink: "https://drive.google.com",
-              feeAmount: 4000000,
+              feeAmount: 2000000,
               billingCycle: "Monthly",
               renewalDecision: "Renewed",
               projectRating: 5,
-              renewalNote: "Predecessor contract in renewal chain; automatically expired upon successor Running Soon / Running."
+              renewalNote: "Predecessor contract automatically expired upon successor Running Soon / Running."
             }),
             makeContract({
-              id: "ctr-s1-soon",
-              chainId: "chain-shankara-smo",
-              renewedFromId: "ctr-s1-prev",
-              projectName: "Shankara Social Growth",
+              id: "ctr-lanny-soon",
+              chainId: "chain-lanny-sig",
+              renewedFromId: "ctr-lanny-prev",
+              projectName: "SIG Social Media Operations",
               position: "SMO",
               companyEntity: "PT. Shankara Kreatif Semesta",
-              contractNumber: "PKWT-2026-011",
-              startDate: shiftISO(3),
-              endDate: shiftISO(63),
+              contractNumber: "PKWT-2026-012",
+              startDate: shiftISO(4),
+              endDate: shiftISO(64),
               contractLink: "https://drive.google.com",
-              feeAmount: 4400000,
+              feeAmount: 2200000,
               billingCycle: "Monthly",
               renewalDecision: "Renewed",
               projectRating: 5,
-              renewalNote: "Renewed contract in Running Soon; transitions to Running on start date."
+              renewalNote: "Scheduled renewal entering Running Soon until start date."
             }),
             makeContract({
-              id: "ctr-s1-will-renew",
-              chainId: "chain-ruang-daya-copy",
-              projectName: "Ruang Daya Launch Copy",
-              position: "Copywriter",
-              companyEntity: "PT. Ruang Daya Kreasi",
-              contractNumber: "PKWT-2026-018",
-              startDate: shiftISO(-42),
-              endDate: shiftISO(8),
+              id: "ctr-lanny-divilabs",
+              chainId: "chain-lanny-divilabs",
+              projectName: "Divilabs Content Push",
+              position: "SMO",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-015",
+              startDate: shiftISO(-25),
+              endDate: shiftISO(35),
               contractLink: "https://drive.google.com",
-              feeAmount: 3600000,
+              feeAmount: 1000000,
               billingCycle: "Monthly",
-              renewalDecision: "Will Renew",
+              renewalDecision: "Pending",
               projectRating: 4,
-              renewalNote: "Marked Will Renew under Ending Soon."
+              renewalNote: ""
             })
           ]
         }),
         makeFreelancer({
           id: "fl-seed-2",
           freelancerId: "FL-002",
-          fullName: "Bagas Aditya Pratama",
+          fullName: "Muhammad Masro Ainun Najib",
           status: "Active",
           inactiveReason: "",
-          waContact: "+62 857-9120-5541",
-          email: "bagas.aditya@outlook.com",
-          portfolioLink: "https://vimeo.com",
-          specialties: ["Video Editor", "Paid Ads"],
-          brands: ["PT. Jaring Semesta Berdaya", "PT. Javas Teknologi Integrator"],
-          pitchNotes: "Short-form Reels/TikTok video editing and paid campaign creative variants.",
+          waContact: "+62 856-4812-9034",
+          email: "masro.najib@gmail.com",
+          portfolioLink: "https://www.dribbble.com",
+          specialties: ["Graphic Designer"],
+          brands: ["PT. Shankara Kreatif Semesta", "OCBC"],
+          pitchNotes: "Key visuals, social carousels, and brand assets tailored to financial & lifestyle campaigns.",
           contracts: [
             makeContract({
-              id: "ctr-s2-running",
-              chainId: "chain-jaring-vid",
-              projectName: "Jaring Semesta Reels Batch",
-              position: "Video Editor",
-              companyEntity: "PT. Jaring Semesta Berdaya",
-              contractNumber: "PKWT-2026-021",
-              startDate: shiftISO(-22),
-              endDate: shiftISO(38),
+              id: "ctr-masro-ocbc",
+              chainId: "chain-masro-ocbc",
+              projectName: "OCBC Campaign Visuals",
+              position: "Graphic Designer",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-019",
+              startDate: shiftISO(-30),
+              endDate: shiftISO(30),
               contractLink: "https://drive.google.com",
-              feeAmount: 3900000,
+              feeAmount: 2000000,
               billingCycle: "Monthly",
               renewalDecision: "Pending",
               projectRating: 4,
               renewalNote: ""
-            }),
-            makeContract({
-              id: "ctr-s2-not-renewed",
-              chainId: "chain-javas-ads",
-              projectName: "Javas Lead Generation Sprint",
-              position: "Paid Ads",
-              companyEntity: "PT. Javas Teknologi Integrator",
-              contractNumber: "PKWT-2025-109",
-              startDate: shiftISO(-90),
-              endDate: shiftISO(-6),
-              contractLink: "https://drive.google.com",
-              feeAmount: 5500000,
-              billingCycle: "Per Project",
-              renewalDecision: "Not Renewed",
-              projectRating: 3,
-              renewalNote: "Project sprint completed; scope moved to internal team."
             })
           ]
         }),
         makeFreelancer({
           id: "fl-seed-3",
           freelancerId: "FL-003",
-          fullName: "Rani Permatasari",
+          fullName: "Saeful Rahman",
           status: "Active",
           inactiveReason: "",
-          waContact: "+62 813-4429-8801",
-          email: "rani.design@gmail.com",
-          portfolioLink: "https://www.dribbble.com",
-          specialties: ["Graphic Designer", "Content Strategist"],
-          brands: ["PT. RWE Bhinda", "PT. Ruang Berkarya Mulia"],
-          pitchNotes: "Visual identity systems, carousel templates, and campaign lookbooks.",
+          waContact: "+62 813-2091-4458",
+          email: "saeful.rahman@gmail.com",
+          portfolioLink: "https://www.behance.net",
+          specialties: ["Graphic Designer"],
+          brands: ["PT. Shankara Kreatif Semesta", "SIG"],
+          pitchNotes: "Fast turnaround design production and corporate campaign visual adaptation.",
           contracts: [
             makeContract({
-              id: "ctr-s3-ending",
-              chainId: "chain-rwe-design",
-              projectName: "RWE Seasonal Visual Kit",
+              id: "ctr-saeful-sig",
+              chainId: "chain-saeful-sig",
+              projectName: "SIG Visual Production",
               position: "Graphic Designer",
-              companyEntity: "PT. RWE Bhinda",
-              contractNumber: "PKWT-2026-014",
-              startDate: shiftISO(-48),
-              endDate: shiftISO(6),
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-022",
+              startDate: shiftISO(-40),
+              endDate: shiftISO(7),
               contractLink: "https://drive.google.com",
-              feeAmount: 3750000,
+              feeAmount: 2800000,
               billingCycle: "Monthly",
-              renewalDecision: "Pending",
-              projectRating: 5,
-              renewalNote: ""
-            }),
-            makeContract({
-              id: "ctr-s3-retainer",
-              chainId: "chain-berkarya-retainer",
-              projectName: "Berkarya Brand Retainer",
-              position: "Content Strategist",
-              companyEntity: "PT. Ruang Berkarya Mulia",
-              contractNumber: "PKWT-2026-019",
-              startDate: shiftISO(-15),
-              endDate: shiftISO(45),
-              contractLink: "https://drive.google.com",
-              feeAmount: 4500000,
-              billingCycle: "Retainer",
               renewalDecision: "Will Renew",
-              projectRating: 4,
-              renewalNote: "Aligned for next retainer cycle."
+              projectRating: 5,
+              renewalNote: "Marked Will Renew under Ending Soon."
             })
           ]
         }),
         makeFreelancer({
           id: "fl-seed-4",
           freelancerId: "FL-004",
-          fullName: "Dimas Wijaya Santoso",
-          status: "Nonaktif",
-          inactiveReason: "On sabbatical until next quarter",
-          waContact: "+62 821-3309-7740",
-          email: "dimas.wijaya@yahoo.com",
+          fullName: "Gabriela Mutiara Andravina",
+          status: "Active",
+          inactiveReason: "",
+          waContact: "+62 819-7721-3302",
+          email: "gabriela.andravina@gmail.com",
           portfolioLink: "https://www.behance.net",
-          specialties: ["Copywriter", "SMO"],
-          brands: ["PT. Pijar Ilmu Nuswantara"],
-          pitchNotes: "Educational articles, landing page copy, and campaign messaging.",
+          specialties: ["SMO"],
+          brands: ["PT. Shankara Kreatif Semesta", "Fungiderm"],
+          pitchNotes: "Community management, health-care social engagement, and monthly reporting.",
           contracts: [
             makeContract({
-              id: "ctr-s4-pijar",
-              chainId: "chain-pijar-copy",
-              projectName: "Pijar Course Copywriting",
-              position: "Copywriter",
-              companyEntity: "PT. Pijar Ilmu Nuswantara",
-              contractNumber: "PKWT-2025-088",
-              startDate: shiftISO(-110),
-              endDate: shiftISO(-12),
+              id: "ctr-gabriela-fungiderm",
+              chainId: "chain-gabriela-fungiderm",
+              projectName: "Fungiderm Social & Community",
+              position: "SMO",
+              companyEntity: "PT. Shankara Kreatif Semesta",
+              contractNumber: "PKWT-2026-025",
+              startDate: shiftISO(-18),
+              endDate: shiftISO(42),
               contractLink: "https://drive.google.com",
-              feeAmount: 3400000,
+              feeAmount: 1000000,
               billingCycle: "Monthly",
-              renewalDecision: "Not Renewed",
+              renewalDecision: "Pending",
               projectRating: 4,
-              renewalNote: "Freelancer currently Nonaktif due to sabbatical."
+              renewalNote: ""
+            })
+          ]
+        }),
+        makeFreelancer({
+          id: "fl-seed-5",
+          freelancerId: "FL-005",
+          fullName: "Novia Intan Hikmawati",
+          status: "Active",
+          inactiveReason: "",
+          waContact: "+62 821-1904-6612",
+          email: "novia.hikmawati@gmail.com",
+          portfolioLink: "https://www.linkedin.com",
+          specialties: ["SMO", "Content Strategist"],
+          brands: ["PT. Ruang Daya Kreasi", "PT. SMI"],
+          pitchNotes: "Institutional social media strategy, stakeholder messaging, and monthly analytics.",
+          contracts: [
+            makeContract({
+              id: "ctr-novia-smi",
+              chainId: "chain-novia-smi",
+              projectName: "PT. SMI Social Management",
+              position: "SMO",
+              companyEntity: "PT. Ruang Daya Kreasi",
+              contractNumber: "PKWT-2026-030",
+              startDate: shiftISO(-45),
+              endDate: shiftISO(10),
+              contractLink: "https://drive.google.com",
+              feeAmount: 2500000,
+              billingCycle: "Monthly",
+              renewalDecision: "Pending",
+              projectRating: 4,
+              renewalNote: ""
+            })
+          ]
+        }),
+        makeFreelancer({
+          id: "fl-seed-6",
+          freelancerId: "FL-006",
+          fullName: "Indra Gunawan",
+          status: "Nonaktif",
+          inactiveReason: "Paused after campaign wrap-up",
+          waContact: "+62 852-9011-3420",
+          email: "indra.gunawan@gmail.com",
+          portfolioLink: "https://www.behance.net",
+          specialties: ["SMO"],
+          brands: ["PT. Ruang Daya Kreasi", "PT SMI"],
+          pitchNotes: "Social media campaign execution and channel coordination.",
+          contracts: [
+            makeContract({
+              id: "ctr-indra-smi",
+              chainId: "chain-indra-smi",
+              projectName: "PT SMI Campaign Operations",
+              position: "SMO",
+              companyEntity: "PT. Ruang Daya Kreasi",
+              contractNumber: "PKWT-2026-031",
+              startDate: shiftISO(-50),
+              endDate: shiftISO(5),
+              contractLink: "https://drive.google.com",
+              feeAmount: 4000000,
+              billingCycle: "Monthly",
+              renewalDecision: "Will Renew",
+              projectRating: 4,
+              renewalNote: "Freelancer currently marked Nonaktif."
             })
           ]
         })
@@ -1744,10 +1769,10 @@
           const lead = parseInt(parsed.reminderLeadDays, 10);
           state.reminderLeadDays = Number.isFinite(lead) && lead >= 1 && lead <= 365 ? lead : 14;
           state.entities = Array.isArray(parsed.entities) && parsed.entities.length > 0
-            ? Array.from(new Set(parsed.entities.map((e) => String(e || "").trim()).filter(Boolean)))
+            ? Array.from(new Set([...DEFAULT_ENTITIES, ...parsed.entities.map((e) => String(e || "").trim()).filter(Boolean)]))
             : [...DEFAULT_ENTITIES];
           state.specialties = Array.isArray(parsed.specialties) && parsed.specialties.length > 0
-            ? Array.from(new Set(parsed.specialties.map((s) => String(s || "").trim()).filter(Boolean)))
+            ? Array.from(new Set([...DEFAULT_SPECIALTIES, ...parsed.specialties.map((s) => String(s || "").trim()).filter(Boolean)]))
             : [...DEFAULT_SPECIALTIES];
           state.freelancers = Array.isArray(parsed.freelancers)
             ? parsed.freelancers.map((f, i) => makeFreelancer(f, i))
@@ -1840,7 +1865,9 @@
         email: fl.email || "",
         portfolio: fl.portfolioLink || "",
         specialties: Array.isArray(fl.specialties) ? fl.specialties : [],
+        specialtiesJson: JSON.stringify(Array.isArray(fl.specialties) ? fl.specialties : []),
         brands: Array.isArray(fl.brands) ? fl.brands : [],
+        brandsJson: JSON.stringify(Array.isArray(fl.brands) ? fl.brands : []),
         pitchNotes: fl.pitchNotes || "",
         contracts: (fl.contracts || []).map((ct) => ({
           id: ct.id || "",
@@ -1882,6 +1909,20 @@
           throw new Error(data && data.error ? data.error : "Invalid response from Apps Script");
         }
 
+        if (data.settings && typeof data.settings === "object") {
+          const lead = parseInt(data.settings.reminderLeadDays, 10);
+          if (Number.isFinite(lead) && lead >= 1 && lead <= 365) {
+            state.reminderLeadDays = lead;
+          }
+          if (Array.isArray(data.settings.entities) && data.settings.entities.length > 0) {
+            state.entities = Array.from(new Set([...DEFAULT_ENTITIES, ...data.settings.entities.map((e) => String(e || "").trim()).filter(Boolean)]));
+          }
+        }
+
+        if (Array.isArray(data.specialties) && data.specialties.length > 0) {
+          state.specialties = Array.from(new Set([...DEFAULT_SPECIALTIES, ...data.specialties.map((s) => String(s || "").trim()).filter(Boolean)]));
+        }
+
         state.freelancers = data.freelancers.map((item, idx) =>
           makeFreelancer(
             {
@@ -1893,8 +1934,8 @@
               waContact: item.whatsapp || "",
               email: item.email || "",
               portfolioLink: item.portfolio || "",
-              specialties: Array.isArray(item.specialties) ? item.specialties : [],
-              brands: Array.isArray(item.brands) ? item.brands : [],
+              specialties: item.specialties || item.specialtiesJson || [],
+              brands: item.brands || item.brandsJson || [],
               pitchNotes: item.pitchNotes || "",
               contracts: Array.isArray(item.contracts) ? item.contracts : []
             },
@@ -1935,7 +1976,14 @@
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ freelancers: serializeForSheets() }),
+          body: JSON.stringify({
+            freelancers: serializeForSheets(),
+            specialties: state.specialties,
+            settings: {
+              reminderLeadDays: state.reminderLeadDays,
+              entities: state.entities
+            }
+          }),
           redirect: "follow"
         });
         const data = await res.json();
@@ -1959,41 +2007,58 @@
     function copyAppsScriptTemplate() {
       const code = `const SHEET_FREELANCERS = "Freelancers_DB";
 const SHEET_CONTRACTS = "Contracts_Detail";
+const SHEET_META = "Meta_Config";
+
+function parseJsonArray(val) {
+  if (Array.isArray(val)) return val.map(String).map(function(s){return s.trim();}).filter(Boolean);
+  var s = String(val || "").trim();
+  if (!s) return [];
+  if (s.charAt(0) === "[") {
+    try {
+      var arr = JSON.parse(s);
+      if (Array.isArray(arr)) return arr.map(String).map(function(x){return x.trim();}).filter(Boolean);
+    } catch (e) {}
+  }
+  return s.split(",").map(function(x){return x.trim();}).filter(Boolean);
+}
 
 function doGet(e) {
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const flSheet = ss.getSheetByName(SHEET_FREELANCERS);
-    const ctSheet = ss.getSheetByName(SHEET_CONTRACTS);
-    const flMap = new Map();
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var flSheet = ss.getSheetByName(SHEET_FREELANCERS);
+    var ctSheet = ss.getSheetByName(SHEET_CONTRACTS);
+    var metaSheet = ss.getSheetByName(SHEET_META);
+    var flMap = {};
+    var orderedIds = [];
 
     if (flSheet && flSheet.getLastRow() > 1) {
-      const rows = flSheet.getRange(2, 1, flSheet.getLastRow() - 1, 10).getValues();
-      rows.forEach((r) => {
-        const id = String(r[0] || "").trim();
+      var rows = flSheet.getRange(2, 1, flSheet.getLastRow() - 1, 12).getValues();
+      rows.forEach(function(r) {
+        var id = String(r[0] || "").trim();
         if (!id) return;
-        flMap.set(id, {
-          id,
+        flMap[id] = {
+          id: id,
           name: String(r[1] || "").trim(),
           status: String(r[2] || "Active").trim(),
           inactiveReason: String(r[3] || "").trim(),
           whatsapp: String(r[4] || "").trim(),
           email: String(r[5] || "").trim(),
           portfolio: String(r[6] || "").trim(),
-          specialties: String(r[7] || "").split(",").map((s) => s.trim()).filter(Boolean),
-          brands: String(r[8] || "").split(",").map((s) => s.trim()).filter(Boolean),
+          specialties: parseJsonArray(r[7]),
+          brands: parseJsonArray(r[8]),
           pitchNotes: String(r[9] || "").trim(),
           contracts: []
-        });
+        };
+        orderedIds.push(id);
       });
     }
 
     if (ctSheet && ctSheet.getLastRow() > 1) {
-      const cRows = ctSheet.getRange(2, 1, ctSheet.getLastRow() - 1, 16).getValues();
-      cRows.forEach((r) => {
-        const flId = String(r[1] || "").trim();
-        if (!flId || !flMap.has(flId)) return;
-        flMap.get(flId).contracts.push({
+      var cRows = ctSheet.getRange(2, 1, ctSheet.getLastRow() - 1, 16).getValues();
+      cRows.forEach(function(r) {
+        var flId = String(r[1] || "").trim();
+        if (!flId || !flMap[flId]) return;
+        flMap[flId].contracts.push({
           id: String(r[0] || "").trim(),
           chainId: String(r[2] || "").trim(),
           renewedFromId: String(r[3] || "").trim(),
@@ -2013,8 +2078,28 @@ function doGet(e) {
       });
     }
 
+    var settings = { reminderLeadDays: 14, entities: [] };
+    var specialties = [];
+    if (metaSheet && metaSheet.getLastRow() > 1) {
+      var mRows = metaSheet.getRange(2, 1, metaSheet.getLastRow() - 1, 2).getValues();
+      mRows.forEach(function(mr) {
+        var k = String(mr[0] || "").trim();
+        var v = String(mr[1] || "").trim();
+        if (k === "reminderLeadDays") settings.reminderLeadDays = Number(v) || 14;
+        if (k === "entitiesJson") settings.entities = parseJsonArray(v);
+        if (k === "specialtiesJson") specialties = parseJsonArray(v);
+      });
+    }
+
+    var freelancers = orderedIds.map(function(id) { return flMap[id]; });
+
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, freelancers: Array.from(flMap.values()) }))
+      .createTextOutput(JSON.stringify({
+        ok: true,
+        freelancers: freelancers,
+        specialties: specialties,
+        settings: settings
+      }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -2025,23 +2110,37 @@ function doGet(e) {
 
 function doPost(e) {
   try {
-    const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-    const list = Array.isArray(body.freelancers) ? body.freelancers : [];
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    var body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    var list = Array.isArray(body.freelancers) ? body.freelancers : [];
+    var specialties = Array.isArray(body.specialties) ? body.specialties : [];
+    var settings = body.settings && typeof body.settings === "object" ? body.settings : {};
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
 
-    let flSheet = ss.getSheetByName(SHEET_FREELANCERS) || ss.insertSheet(SHEET_FREELANCERS);
-    let ctSheet = ss.getSheetByName(SHEET_CONTRACTS) || ss.insertSheet(SHEET_CONTRACTS);
+    var flSheet = ss.getSheetByName(SHEET_FREELANCERS) || ss.insertSheet(SHEET_FREELANCERS);
+    var ctSheet = ss.getSheetByName(SHEET_CONTRACTS) || ss.insertSheet(SHEET_CONTRACTS);
+    var metaSheet = ss.getSheetByName(SHEET_META) || ss.insertSheet(SHEET_META);
 
     flSheet.clearContents();
     ctSheet.clearContents();
+    metaSheet.clearContents();
 
-    flSheet.appendRow(["Freelancer ID", "Name", "Status", "Inactive Reason", "WhatsApp", "Email", "Portfolio", "Specialties", "Brands", "Pitch & Scope Notes"]);
-    ctSheet.appendRow(["Contract ID", "Freelancer ID", "Chain ID", "Renewed From ID", "Project", "Position", "Company", "Contract No.", "Start Date", "End Date", "Contract Link", "Fee Amount", "Billing Cycle", "Renewal Decision", "Rating", "Renewal Note"]);
+    flSheet.appendRow([
+      "Freelancer ID", "Name", "Status", "Inactive Reason", "WhatsApp", "Email",
+      "Portfolio", "SpecialtiesJson", "BrandsJson", "Pitch & Scope Notes", "Specialties", "Brands"
+    ]);
+    ctSheet.appendRow([
+      "Contract ID", "Freelancer ID", "Chain ID", "Renewed From ID", "Project", "Position",
+      "Company", "Contract No.", "Start Date", "End Date", "Contract Link", "Fee Amount",
+      "Billing Cycle", "Renewal Decision", "Rating", "Renewal Note"
+    ]);
+    metaSheet.appendRow(["Key", "Value"]);
 
-    const flOut = [];
-    const ctOut = [];
+    var flOut = [];
+    var ctOut = [];
 
-    list.forEach((f) => {
+    list.forEach(function(f) {
+      var specs = parseJsonArray(f.specialtiesJson || f.specialties);
+      var brands = parseJsonArray(f.brandsJson || f.brands);
       flOut.push([
         f.id || "",
         f.name || "",
@@ -2050,11 +2149,13 @@ function doPost(e) {
         f.whatsapp || "",
         f.email || "",
         f.portfolio || "",
-        Array.isArray(f.specialties) ? f.specialties.join(", ") : "",
-        Array.isArray(f.brands) ? f.brands.join(", ") : "",
-        f.pitchNotes || ""
+        JSON.stringify(specs),
+        JSON.stringify(brands),
+        f.pitchNotes || "",
+        specs.join(", "),
+        brands.join(", ")
       ]);
-      (f.contracts || []).forEach((c) => {
+      (f.contracts || []).forEach(function(c) {
         ctOut.push([
           c.id || "",
           f.id || "",
@@ -2076,11 +2177,23 @@ function doPost(e) {
       });
     });
 
-    if (flOut.length > 0) flSheet.getRange(2, 1, flOut.length, 10).setValues(flOut);
+    if (flOut.length > 0) flSheet.getRange(2, 1, flOut.length, 12).setValues(flOut);
     if (ctOut.length > 0) ctSheet.getRange(2, 1, ctOut.length, 16).setValues(ctOut);
 
+    var metaOut = [
+      ["reminderLeadDays", String(settings.reminderLeadDays || 14)],
+      ["entitiesJson", JSON.stringify(settings.entities || [])],
+      ["specialtiesJson", JSON.stringify(specialties)],
+      ["updatedAt", new Date().toISOString()]
+    ];
+    metaSheet.getRange(2, 1, metaOut.length, 2).setValues(metaOut);
+
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, freelancersCount: flOut.length, syncedAt: new Date().toISOString() }))
+      .createTextOutput(JSON.stringify({
+        ok: true,
+        freelancersCount: flOut.length,
+        syncedAt: new Date().toISOString()
+      }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -2112,7 +2225,7 @@ function doPost(e) {
         if (key === tabName) {
           pair.view.classList.remove("hidden");
           pair.btn.className =
-            "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-lavender-800 shadow-2xs border border-lavender-200/70 transition inline-flex items-center gap-1.5";
+            "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-brand-800 shadow-2xs border border-brand-200/70 transition inline-flex items-center gap-1.5";
         } else {
           pair.view.classList.add("hidden");
           pair.btn.className =
@@ -2289,7 +2402,7 @@ function doPost(e) {
           const sum = summarizeFreelancer(fl);
           const specBadges = sum.specialties.length > 0
             ? sum.specialties
-                .map((sp) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-lavender-50 text-lavender-800 border border-lavender-200">${escapeHtml(sp)}</span>`)
+                .map((sp) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-800 border border-brand-200">${escapeHtml(sp)}</span>`)
                 .join(" ")
             : `<span class="text-xs text-slate-400">—</span>`;
 
@@ -2303,13 +2416,13 @@ function doPost(e) {
             : `<span class="text-slate-700 tabular-nums">${escapeHtml(fl.waContact || "—")}</span>`;
 
           return `
-            <tr class="${sum.isNonaktif ? "bg-slate-50/80 opacity-85 hover:opacity-100" : "hover:bg-lavender-50/30"} transition">
+            <tr class="${sum.isNonaktif ? "bg-slate-50/80 opacity-85 hover:opacity-100" : "hover:bg-brand-50/35"} transition">
               <td class="py-3.5 px-4">
                 <div class="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onclick="openDetailDrawer('${escapeAttr(fl.id)}')"
-                    class="text-left font-semibold ${sum.isNonaktif ? "text-slate-600 hover:text-slate-900" : "text-lavender-700 hover:text-lavender-900"} hover:underline underline-offset-2 transition"
+                    class="text-left font-semibold ${sum.isNonaktif ? "text-slate-600 hover:text-slate-900" : "text-brand-700 hover:text-brand-900"} hover:underline underline-offset-2 transition"
                   >
                     ${escapeHtml(fl.fullName || "Unnamed")}
                   </button>
@@ -2324,7 +2437,7 @@ function doPost(e) {
                 ${waDisplay}
               </td>
               <td class="py-3.5 px-4">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-lavender-50 text-lavender-900 border border-lavender-200/70 tabular-nums">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-50 text-brand-900 border border-brand-200/70 tabular-nums">
                   ${sum.contractCount} Kontrak
                 </span>
               </td>
@@ -2335,7 +2448,7 @@ function doPost(e) {
                     aria-label="Aksi"
                     aria-expanded="false"
                     onclick="toggleRowMenu(event, '${escapeAttr(fl.id)}')"
-                    class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-lavender-100/70 border border-transparent hover:border-lavender-200 transition inline-flex items-center justify-center"
+                    class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-brand-100/70 border border-transparent hover:border-brand-200 transition inline-flex items-center justify-center"
                   >
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <circle cx="12" cy="5" r="2"></circle>
@@ -2347,13 +2460,13 @@ function doPost(e) {
                   <div
                     id="rowMenu-${escapeAttr(fl.id)}"
                     role="menu"
-                    class="row-action-menu hidden absolute right-0 mt-1.5 w-32 rounded-xl bg-white border border-lavender-200 shadow-lg py-1 z-30 text-left animate-fade-in"
+                    class="row-action-menu hidden absolute right-0 mt-1.5 w-32 rounded-xl bg-white border border-brand-200 shadow-lg py-1 z-30 text-left animate-fade-in"
                   >
                     <button
                       type="button"
                       role="menuitem"
                       onclick="closeAllRowMenus(); openDetailDrawer('${escapeAttr(fl.id)}')"
-                      class="w-full px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-lavender-50 block text-left transition"
+                      class="w-full px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-brand-50 block text-left transition"
                     >
                       Detail
                     </button>
@@ -2361,7 +2474,7 @@ function doPost(e) {
                       type="button"
                       role="menuitem"
                       onclick="closeAllRowMenus(); openFreelancerModal('${escapeAttr(fl.id)}')"
-                      class="w-full px-3.5 py-2 text-xs font-semibold text-lavender-700 hover:bg-lavender-50 block text-left transition"
+                      class="w-full px-3.5 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 block text-left transition"
                     >
                       Edit
                     </button>
@@ -2413,7 +2526,7 @@ function doPost(e) {
     });
 
     // =========================================================
-    // ENDING & RENEWAL (ALL, RUNNING SOON, RUNNING, ENDING SOON, EXPIRED)
+    // ENDING & RENEWAL
     // =========================================================
     function setReminderScope(scope) {
       reminderScope = scope;
@@ -2423,7 +2536,7 @@ function doPost(e) {
     function updateReminderScopeTabStyles(counts) {
       const order = ["ALL_CONTRACT", "RUNNING_SOON", "RUNNING", "ENDING_SOON", "EXPIRED"];
       const inactiveClasses = {
-        ALL_CONTRACT: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-lavender-50/80 text-slate-700 border border-lavender-200/80 hover:bg-lavender-100/70 transition inline-flex items-center gap-1.5",
+        ALL_CONTRACT: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-slate-700 border border-brand-200/80 hover:bg-brand-100/70 transition inline-flex items-center gap-1.5",
         RUNNING_SOON: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition inline-flex items-center gap-1.5",
         RUNNING: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition inline-flex items-center gap-1.5",
         ENDING_SOON: "px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition inline-flex items-center gap-1.5",
@@ -2437,7 +2550,7 @@ function doPost(e) {
         if (!btn) return;
 
         if (key === reminderScope) {
-          btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-lavender-700 text-white shadow-2xs transition inline-flex items-center gap-1.5";
+          btn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-2xs transition inline-flex items-center gap-1.5";
           if (badge) badge.className = "px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-white/20 text-white tabular-nums";
         } else {
           btn.className = inactiveClasses[key];
@@ -2561,7 +2674,7 @@ function doPost(e) {
 
           const safeLink = sanitizeUrl(r.contractLink);
           const linkHtml = safeLink
-            ? `<a href="${escapeAttr(safeLink)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 ml-1 text-[11px] font-semibold text-lavender-700 hover:underline">Contract ↗</a>`
+            ? `<a href="${escapeAttr(safeLink)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 ml-1 text-[11px] font-semibold text-brand-700 hover:underline">Contract ↗</a>`
             : "";
 
           const starsHtml = r.projectRating >= 1 && r.projectRating <= 5
@@ -2569,13 +2682,13 @@ function doPost(e) {
             : `<span class="text-xs text-slate-400">—</span>`;
 
           return `
-            <tr class="${r.freelancerStatus === "Nonaktif" ? "bg-slate-50/70 opacity-85 hover:opacity-100" : "hover:bg-lavender-50/25"} transition">
+            <tr class="${r.freelancerStatus === "Nonaktif" ? "bg-slate-50/70 opacity-85 hover:opacity-100" : "hover:bg-brand-50/30"} transition">
               <td class="py-3 px-3">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onclick="openDetailDrawer('${escapeAttr(r.freelancerId)}')"
-                    class="font-semibold text-lavender-700 hover:underline text-left"
+                    class="font-semibold text-brand-700 hover:underline text-left"
                   >
                     ${escapeHtml(r.fullName)}
                   </button>
@@ -2585,7 +2698,7 @@ function doPost(e) {
               </td>
               <td class="py-3 px-3">
                 <p class="font-semibold text-slate-900">${escapeHtml(r.projectName || "Untitled Project")}</p>
-                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-lavender-50 text-lavender-800 border border-lavender-200/70">
+                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-brand-50 text-brand-800 border border-brand-200/70">
                   ${escapeHtml(r.position || "—")}
                 </span>
               </td>
@@ -2597,12 +2710,12 @@ function doPost(e) {
                 <p class="text-[11px] text-slate-500">${formatDate(r.startDate)} → ${formatDate(r.endDate)}</p>
               </td>
               <td class="py-3 px-3">
-                <div>
+                <div>${getRenewalBadge(r.renewalDecision)}</div>
+                <div class="mt-1">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${stageBadgeClass}">
                     ${escapeHtml(stageText)}
                   </span>${willRenewBadge}${linkHtml}
                 </div>
-                <div class="mt-1">${getRenewalBadge(r.renewalDecision)}</div>
                 ${r.renewalNote ? `<p class="text-[11px] text-slate-500 mt-1 max-w-[220px] truncate" title="${escapeAttr(r.renewalNote)}">${escapeHtml(r.renewalNote)}</p>` : ""}
               </td>
               <td class="py-3 px-3">${starsHtml}</td>
@@ -2610,7 +2723,7 @@ function doPost(e) {
                 <button
                   type="button"
                   onclick="openRenewalModal('${escapeAttr(r.freelancerId)}', '${escapeAttr(r.id)}')"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-lavender-50 text-lavender-800 hover:bg-lavender-100 border border-lavender-200 transition"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 text-brand-800 hover:bg-brand-100 border border-brand-200 transition"
                 >
                   Update
                 </button>
@@ -2700,7 +2813,7 @@ function doPost(e) {
             : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Active</span>`;
 
           return `
-            <div class="rounded-2xl border border-lavender-200/80 ${sum.isNonaktif ? "bg-slate-50/80 opacity-85 hover:opacity-100" : "bg-white"} p-4 shadow-xs flex flex-col justify-between gap-4 transition">
+            <div class="rounded-2xl border border-brand-200/80 ${sum.isNonaktif ? "bg-slate-50/80 opacity-85 hover:opacity-100" : "bg-white"} p-4 shadow-xs flex flex-col justify-between gap-4 transition">
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
@@ -2709,11 +2822,11 @@ function doPost(e) {
                       ${statusBadge}
                     </div>
                     <h3 class="text-sm font-bold text-slate-900 mt-0.5">
-                      <button type="button" onclick="openDetailDrawer('${escapeAttr(fl.id)}')" class="hover:text-lavender-700 hover:underline text-left">
+                      <button type="button" onclick="openDetailDrawer('${escapeAttr(fl.id)}')" class="hover:text-brand-700 hover:underline text-left">
                         ${escapeHtml(fl.fullName)}
                       </button>
                     </h3>
-                    <p class="text-xs text-lavender-700 font-medium">${escapeHtml(sum.specialties.join(" • ") || "—")}</p>
+                    <p class="text-xs text-brand-700 font-medium">${escapeHtml(sum.specialties.join(" • ") || "—")}</p>
                   </div>
                   <div class="text-right">
                     <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Active Fee</span>
@@ -2723,17 +2836,17 @@ function doPost(e) {
 
                 ${sum.brands.length > 0 ? `<p class="text-[11px] text-slate-500"><strong class="text-slate-700">Brands:</strong> ${escapeHtml(sum.brands.join(", "))}</p>` : ""}
 
-                <div class="rounded-xl bg-lavender-50/40 border border-lavender-100 px-3 py-1">
+                <div class="rounded-xl bg-brand-50/50 border border-brand-100 px-3 py-1">
                   ${rowsHtml}
                 </div>
 
-                ${fl.pitchNotes ? `<p class="text-xs text-slate-600 bg-lavender-50/60 border border-lavender-200/70 rounded-xl p-2.5">${escapeHtml(fl.pitchNotes)}</p>` : ""}
+                ${fl.pitchNotes ? `<p class="text-xs text-slate-600 bg-brand-50/70 border border-brand-200/70 rounded-xl p-2.5">${escapeHtml(fl.pitchNotes)}</p>` : ""}
               </div>
 
               <button
                 type="button"
                 onclick="copyRateAndPitchCard('${escapeAttr(fl.id)}')"
-                class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-lavender-700 text-white hover:bg-lavender-800 transition"
+                class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition"
               >
                 Copy Rate &amp; Pitch Card
               </button>
@@ -2777,7 +2890,7 @@ function doPost(e) {
 
       const safePortfolio = sanitizeUrl(fl.portfolioLink);
       const specBadges = sum.specialties.length > 0
-        ? sum.specialties.map((s) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-lavender-50 text-lavender-800 border border-lavender-200">${escapeHtml(s)}</span>`).join(" ")
+        ? sum.specialties.map((s) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-800 border border-brand-200">${escapeHtml(s)}</span>`).join(" ")
         : `<span class="text-slate-400">—</span>`;
 
       const brandBadges = sum.brands.length > 0
@@ -2798,7 +2911,7 @@ function doPost(e) {
                   <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Contract #${idx + 1}</span>
                   <h5 class="text-sm font-bold text-slate-900">${escapeHtml(ct.projectName || "Untitled Project")}</h5>
                   <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-lavender-50 text-lavender-800">${escapeHtml(ct.position || "—")}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-brand-50 text-brand-800">${escapeHtml(ct.position || "—")}</span>
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(ct.companyEntity || "—")}</span>
                     <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-50 text-slate-700 border border-slate-200">${escapeHtml(ct.lifecycleStage)}</span>
                     ${getRenewalBadge(ct.renewalDecision)}
@@ -2830,7 +2943,7 @@ function doPost(e) {
                 <div><span class="text-slate-500">Rating:</span> ${ratingHtml}</div>
               </div>
 
-              ${safeContractLink ? `<a href="${escapeAttr(safeContractLink)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-lavender-700 hover:underline">Open Contract Link ↗</a>` : ""}
+              ${safeContractLink ? `<a href="${escapeAttr(safeContractLink)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-brand-700 hover:underline">Open Contract Link ↗</a>` : ""}
               ${ct.renewalNote ? `<p class="text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5"><strong>Renewal / Reason Note:</strong> ${escapeHtml(ct.renewalNote)}</p>` : ""}
             </div>
           `;
@@ -2842,7 +2955,7 @@ function doPost(e) {
           <button
             type="button"
             onclick="editFromDetailDrawer('${escapeAttr(fl.id)}')"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-lavender-800 bg-lavender-100 hover:bg-lavender-200/80 border border-lavender-200 transition"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-brand-800 bg-brand-100 hover:bg-brand-200/80 border border-brand-200 transition"
           >
             Edit
           </button>
@@ -2850,7 +2963,7 @@ function doPost(e) {
           <button
             type="button"
             onclick="openFreelancerModal('${escapeAttr(fl.id)}', true)"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-lavender-600 hover:bg-lavender-700 transition"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition"
           >
             + Add Contract
           </button>
@@ -2864,7 +2977,7 @@ function doPost(e) {
           </button>
         </div>
 
-        <div class="rounded-2xl border border-lavender-200/80 bg-lavender-50/40 p-4 space-y-3 text-xs">
+        <div class="rounded-2xl border border-brand-200/80 bg-brand-50/50 p-4 space-y-3 text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div><span class="text-slate-500">ID:</span> <strong class="font-mono text-slate-900">${escapeHtml(fl.freelancerId)}</strong></div>
             <div>
@@ -2874,26 +2987,26 @@ function doPost(e) {
             </div>
             <div><span class="text-slate-500">Kontak WA:</span> <strong class="text-slate-900 tabular-nums">${escapeHtml(fl.waContact || "—")}</strong></div>
             <div><span class="text-slate-500">Email:</span> <strong class="text-slate-900">${escapeHtml(fl.email || "—")}</strong></div>
-            <div><span class="text-slate-500">Portfolio:</span> ${safePortfolio ? `<a href="${escapeAttr(safePortfolio)}" target="_blank" rel="noopener noreferrer" class="text-lavender-700 font-semibold hover:underline">${escapeHtml(fl.portfolioLink)}</a>` : `<span class="text-slate-400">—</span>`}</div>
+            <div><span class="text-slate-500">Portfolio:</span> ${safePortfolio ? `<a href="${escapeAttr(safePortfolio)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 font-semibold hover:underline">${escapeHtml(fl.portfolioLink)}</a>` : `<span class="text-slate-400">—</span>`}</div>
           </div>
 
-          <div class="pt-2 border-t border-lavender-200/60 space-y-1.5">
+          <div class="pt-2 border-t border-brand-200/60 space-y-1.5">
             <span class="block text-[11px] font-semibold text-slate-500">Spesialis</span>
             <div class="flex flex-wrap gap-1.5">${specBadges}</div>
           </div>
 
-          <div class="pt-2 border-t border-lavender-200/60 space-y-1.5">
+          <div class="pt-2 border-t border-brand-200/60 space-y-1.5">
             <span class="block text-[11px] font-semibold text-slate-500">Brands / Entities</span>
             <div class="flex flex-wrap gap-1.5">${brandBadges}</div>
           </div>
 
-          <div class="pt-2 border-t border-lavender-200/60 space-y-1.5">
+          <div class="pt-2 border-t border-brand-200/60 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="block text-[11px] font-bold uppercase tracking-wider text-lavender-800">Client Pitch &amp; Scope Notes</span>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-800">Client Pitch &amp; Scope Notes</span>
               <button
                 type="button"
                 onclick="copyPitchNotes('${escapeAttr(fl.id)}')"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-lavender-700 border border-lavender-200 hover:bg-lavender-100/60 transition"
+                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white text-brand-700 border border-brand-200 hover:bg-brand-100/60 transition"
               >
                 Copy Pitch Notes
               </button>
@@ -3027,8 +3140,8 @@ function doPost(e) {
               onclick="toggleModalSpecialty('${escapeAttr(sp)}')"
               class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
                 active
-                  ? "bg-lavender-600 text-white border-lavender-600 shadow-2xs"
-                  : "bg-white text-slate-700 border-slate-200 hover:border-lavender-300"
+                  ? "bg-brand-600 text-white border-brand-600 shadow-2xs"
+                  : "bg-white text-slate-700 border-slate-200 hover:border-brand-300"
               }"
             >
               ${escapeHtml(sp)} ${active ? "✓" : ""}
@@ -3084,8 +3197,8 @@ function doPost(e) {
               onclick="toggleModalBrand('${escapeAttr(br)}')"
               class="px-3 py-1 rounded-full text-xs font-medium border transition ${
                 active
-                  ? "bg-lavender-700 text-white border-lavender-700 shadow-2xs"
-                  : "bg-white text-slate-700 border-slate-200 hover:border-lavender-300"
+                  ? "bg-brand-700 text-white border-brand-700 shadow-2xs"
+                  : "bg-white text-slate-700 border-slate-200 hover:border-brand-300"
               }"
             >
               ${escapeHtml(br)} ${active ? "✓" : ""}
@@ -3145,7 +3258,7 @@ function doPost(e) {
       const isRenewed = ct.renewalDecision === "Renewed";
 
       const row = document.createElement("div");
-      row.className = "modal-contract-row rounded-2xl border border-lavender-200/80 bg-lavender-50/30 p-4 space-y-3";
+      row.className = "modal-contract-row rounded-2xl border border-brand-200/80 bg-brand-50/40 p-4 space-y-3";
       row.dataset.contractId = ct.id;
       row.dataset.chainId = ct.chainId || ("chain-" + ct.id);
       row.dataset.renewedFromId = ct.renewedFromId || "";
@@ -3169,7 +3282,7 @@ function doPost(e) {
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-700 mb-1">Position / Role *</label>
-            <input type="text" class="mc-position w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.position)}" placeholder="e.g., SMO, Copywriter" required />
+            <input type="text" class="mc-position w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl" value="${escapeAttr(ct.position)}" placeholder="e.g., SMO, Graphic Designer" required />
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-700 mb-1">Company Entity</label>
