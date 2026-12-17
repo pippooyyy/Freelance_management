@@ -1497,7 +1497,9 @@
       return `https://wa.me/${intl}`;
     }
 
-    function computeBaseLifecycleStage(contract, todayMidnight) {
+    function evaluateContractLifecycle(contract, allContracts = []) {
+      const todayMidnight = getTodayLocalMidnight();
+      const list = Array.isArray(allContracts) ? allContracts : [];
       const startDt = parseLocalDate(contract.startDate);
       const endDt = parseLocalDate(contract.endDate);
       const renewalStatus = normalizeRenewalStatus(contract.renewalStatus);
@@ -1509,69 +1511,66 @@
         ? Math.round((endDt.getTime() - todayMidnight.getTime()) / 86400000)
         : null;
 
-      let stage = "Running";
-      if (startDt && daysUntilStart !== null && daysUntilStart > 0) {
-        stage = "Running Soon";
-      } else if (endDt && daysUntilEnd !== null && daysUntilEnd < 0) {
-        stage = "Expired";
-      } else if (renewalStatus === "Not Renewed" && endDt && daysUntilEnd !== null && daysUntilEnd <= 0) {
-        stage = "Expired";
-      } else if ((endDt && daysUntilEnd !== null && daysUntilEnd <= state.reminderLeadDays) || renewalStatus === "Will Renew") {
-        stage = "Ending Soon";
-      } else {
-        stage = "Running";
-      }
-
-      return { stage, startDt, endDt, daysUntilStart, daysUntilEnd, renewalStatus };
-    }
-
-    function evaluateContractLifecycle(contract, allContracts = []) {
-      const todayMidnight = getTodayLocalMidnight();
-      const list = Array.isArray(allContracts) ? allContracts : [];
-      const baseInfo = computeBaseLifecycleStage(contract, todayMidnight);
-
-      const hasSuccessorContract = list.some((candidate) => {
+      // Check whether a successor contract has actually begun (startDate <= today)
+      // so contracts with renewalStatus === "Renewed" remain in Running / Ending Soon
+      // until their own endDate passes or their successor contract actually starts.
+      const successorHasStarted = list.some((candidate) => {
         if (!candidate || candidate.id === contract.id) return false;
-        const candBase = computeBaseLifecycleStage(candidate, todayMidnight);
-        if (candBase.renewalStatus === "Not Renewed") return false;
+        const candStart = parseLocalDate(candidate.startDate);
+        if (!candStart) return false;
+        const candStarted = candStart.getTime() <= todayMidnight.getTime();
+        if (!candStarted) return false;
 
         const linkedById = Boolean(candidate.renewedFromId && candidate.renewedFromId === contract.id);
         const linkedByChain = Boolean(
           contract.chainId &&
           candidate.chainId &&
           contract.chainId === candidate.chainId &&
-          candBase.startDt &&
           (
-            (baseInfo.startDt && candBase.startDt.getTime() >= baseInfo.startDt.getTime()) ||
-            (baseInfo.endDt && candBase.startDt.getTime() >= baseInfo.endDt.getTime()) ||
-            baseInfo.renewalStatus === "Renewed"
+            (startDt && candStart.getTime() >= startDt.getTime()) ||
+            (endDt && candStart.getTime() >= endDt.getTime()) ||
+            renewalStatus === "Renewed"
           )
         );
         const linkedByRole = Boolean(
           !contract.chainId &&
           !candidate.chainId &&
-          baseInfo.renewalStatus === "Renewed" &&
+          renewalStatus === "Renewed" &&
           toSafeString(candidate.projectName).toLowerCase() === toSafeString(contract.projectName).toLowerCase() &&
           toSafeString(candidate.position).toLowerCase() === toSafeString(contract.position).toLowerCase() &&
-          candBase.startDt &&
-          ((baseInfo.startDt && candBase.startDt.getTime() > baseInfo.startDt.getTime()) ||
-            (baseInfo.endDt && candBase.startDt.getTime() >= baseInfo.endDt.getTime()))
+          ((startDt && candStart.getTime() > startDt.getTime()) ||
+            (endDt && candStart.getTime() >= endDt.getTime()))
         );
 
         return linkedById || linkedByChain || linkedByRole;
       });
 
-      const lifecycleStage =
-        hasSuccessorContract && baseInfo.stage !== "Running Soon"
-          ? "Expired"
-          : baseInfo.stage;
+      let lifecycleStage = "Running";
+      let expiredReason = "";
+
+      if (renewalStatus === "Not Renewed") {
+        lifecycleStage = "Expired";
+        expiredReason = "Not Renewed";
+      } else if (endDt && daysUntilEnd !== null && daysUntilEnd < 0) {
+        lifecycleStage = "Expired";
+        expiredReason = `Ended ${Math.abs(daysUntilEnd)}d ago`;
+      } else if (successorHasStarted) {
+        lifecycleStage = "Expired";
+        expiredReason = "Successor contract started";
+      } else if (startDt && daysUntilStart !== null && daysUntilStart > 0) {
+        lifecycleStage = "Running Soon";
+      } else if (renewalStatus === "Will Renew" || (daysUntilEnd !== null && daysUntilEnd <= state.reminderLeadDays)) {
+        lifecycleStage = "Ending Soon";
+      } else {
+        lifecycleStage = "Running";
+      }
 
       return {
         ...contract,
-        renewalStatus: baseInfo.renewalStatus,
-        daysUntilStart: baseInfo.daysUntilStart,
-        daysUntilEnd: baseInfo.daysUntilEnd,
-        expiredBySuccessor: hasSuccessorContract && lifecycleStage === "Expired",
+        renewalStatus,
+        daysUntilStart,
+        daysUntilEnd,
+        expiredReason,
         lifecycleStage
       };
     }
@@ -1645,13 +1644,16 @@
               company: "PT. Shankara Kreatif Semesta",
               contractNumber: "PKWT-2026-004",
               startDate: shiftLocalISO(-60),
-              endDate: shiftLocalISO(-2),
+              endDate: shiftLocalISO(14),
+              newStartDate: shiftLocalISO(15),
+              newEndDate: shiftLocalISO(75),
+              newContractLink: "https://drive.google.com",
               contractLink: "https://drive.google.com",
               feeAmount: 2000000,
               feeUnit: "Per Month",
               renewalStatus: "Renewed",
               projectRating: 5,
-              renewalNote: "Replaced by successor contract."
+              renewalNote: "Renewed for next cycle starting after current end date."
             }),
             makeContract({
               id: "ctr-sample-1b",
@@ -1661,14 +1663,14 @@
               position: "SMO",
               company: "PT. Shankara Kreatif Semesta",
               contractNumber: "PKWT-2026-012",
-              startDate: shiftLocalISO(5),
-              endDate: shiftLocalISO(65),
+              startDate: shiftLocalISO(15),
+              endDate: shiftLocalISO(75),
               contractLink: "https://drive.google.com",
               feeAmount: 2200000,
               feeUnit: "Per Month",
-              renewalStatus: "Renewed",
+              renewalStatus: "Pending",
               projectRating: 5,
-              renewalNote: "Upcoming successor contract."
+              renewalNote: ""
             }),
             makeContract({
               id: "ctr-sample-1c",
@@ -2761,11 +2763,9 @@
           } else if (r.lifecycleStage === "Expired") {
             stageCls = "bg-rose-50 text-rose-800 border-rose-200";
             stageLabel = "Expired";
-            daysNote = r.expiredBySuccessor
-              ? "Expired (successor exists)"
-              : r.daysUntilEnd !== null && r.daysUntilEnd < 0
-                ? `Ended ${Math.abs(r.daysUntilEnd)}d ago`
-                : "Expired";
+            daysNote = r.expiredReason || (r.daysUntilEnd !== null && r.daysUntilEnd < 0
+              ? `Ended ${Math.abs(r.daysUntilEnd)}d ago`
+              : "Expired");
           } else {
             stageCls = "bg-emerald-50 text-emerald-800 border-emerald-200";
             stageLabel = "Running";
@@ -3356,9 +3356,9 @@
         .join("");
 
       const isRenewed = ct.renewalStatus === "Renewed";
-      const defNewStart = ct.newStartDate || ct.startDate;
-      const defNewEnd = ct.newEndDate || ct.endDate;
-      const defNewLink = ct.newContractLink || ct.contractLink;
+      const defNewStart = ct.newStartDate || "";
+      const defNewEnd = ct.newEndDate || "";
+      const defNewLink = ct.newContractLink || "";
       const defNewNo = ct.newContractNumber || "";
 
       const row = document.createElement("div");
@@ -3470,18 +3470,6 @@
       const isRenewed = normalizeRenewalStatus(selectEl.value) === "Renewed";
       const box = row.querySelector(".mc-renewed-box");
       if (box) box.classList.toggle("hidden", !isRenewed);
-
-      if (isRenewed) {
-        const sVal = row.querySelector(".mc-start")?.value || "";
-        const eVal = row.querySelector(".mc-end")?.value || "";
-        const lVal = row.querySelector(".mc-link")?.value || "";
-        const ns = row.querySelector(".mc-new-start");
-        const ne = row.querySelector(".mc-new-end");
-        const nl = row.querySelector(".mc-new-link");
-        if (ns && !ns.value && sVal) ns.value = sVal;
-        if (ne && !ne.value && eVal) ne.value = eVal;
-        if (nl && !nl.value && lVal) nl.value = lVal;
-      }
     }
 
     function removeContractRow(btn) {
@@ -3580,8 +3568,14 @@
             const scheduleChanged = Boolean(
               prev && (prev.startDate !== newStartDate || prev.endDate !== newEndDate || prev.contractLink !== newContractLink)
             );
+            const successorExists = Boolean(
+              existingFl &&
+              (existingFl.contracts || []).some(
+                (other) => other.renewedFromId === prev.id && other.startDate === newStartDate && other.endDate === newEndDate
+              )
+            );
 
-            if (hasPriorSchedule && scheduleChanged) {
+            if (hasPriorSchedule && scheduleChanged && !successorExists) {
               builtContracts.push(
                 makeContract({
                   ...prev,
@@ -3713,9 +3707,9 @@
         `${fl.fullName} • ${ct.projectName || "Untitled Project"} (${ct.position || "—"})`;
 
       document.getElementById("renewalModalStatus").value = normalizeRenewalStatus(ct.renewalStatus);
-      document.getElementById("renewalModalNewStartDate").value = ct.newStartDate || ct.startDate || "";
-      document.getElementById("renewalModalNewEndDate").value = ct.newEndDate || ct.endDate || "";
-      document.getElementById("renewalModalNewLink").value = ct.newContractLink || ct.contractLink || "";
+      document.getElementById("renewalModalNewStartDate").value = ct.newStartDate || "";
+      document.getElementById("renewalModalNewEndDate").value = ct.newEndDate || "";
+      document.getElementById("renewalModalNewLink").value = ct.newContractLink || "";
       document.getElementById("renewalModalNewNumber").value = ct.newContractNumber || "";
       document.getElementById("renewalModalNote").value = ct.renewalNote || "";
 
